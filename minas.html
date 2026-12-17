@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; connect-src https://*.googleapis.com https://jogos-facil.firebaseapp.com; frame-src https://jogos-facil.firebaseapp.com https://accounts.google.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https://*.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Minas Fácil</title>
 <meta name="claude:search" content="Campo minado clássico no visual de sonar, com um desafio diário em quatro níveis e um modo livre personalizável. O jogador abre blocos, marca bandeiras e delimita áreas com bombas. Também conhecido como Minesweeper.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400..700&amp;family=Atkinson+Hyperlegible+Next:wght@400..800&amp;display=swap">
@@ -1291,5 +1291,6 @@ mobileTools([['open','Abrir','<svg viewBox="0 0 24 24" fill="none" stroke="curre
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pan.hidden){close();btn.focus();}});
 })();
 </script>
+<script type="module" src="conta.js"></script>
 </body>
 </html>
