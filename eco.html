@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eco</title>
+<meta name="claude:search" content="Jogo de dedução no visual de sonar: submarinos escondidos num mar quadriculado. O jogador manda pulsos de sonar que mostram a distância até o submarino mais próximo e tenta achar todos com o menor número de pulsos. Tem desafio diário em quatro níveis e modo livre, no estilo de jogos diários como Wordle e Battleship.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400..700&family=Atkinson+Hyperlegible+Next:wght@400..800&display=swap">
+<style>
+/* Mundo Sonar (o mesmo do Minas Fácil e do Frota Fácil). O Eco é o sonar em si:
+   cada clique é um pulso, e o número é a distância até o submarino mais próximo. */
+:root{color-scheme:dark;--font:'Atkinson Hyperlegible Next',system-ui,sans-serif;--num:'Atkinson Hyperlegible Mono',ui-monospace,monospace;--curva:cubic-bezier(.45,0,.2,1);
+  --bg:#07131C;--bar:#0A1B27;--surface:#0E2130;--ink:#E6F3F5;--muted:#9BB7C2;--line:#1E3D50;--line2:#5C8296;--accent:#35E0C2;--accent-ink:#04201B;--start:#FFB547;--start-ink:#2A1800;--bad:#FF8A7A;--seg-on:#1F4259}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 var(--font)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+.app{height:100%;display:flex}
+nav{flex:none;width:240px;display:flex;flex-direction:column;gap:4px;padding:14px 12px;background:var(--bar);border-right:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;height:44px;padding:0 6px;margin-bottom:12px}
+.brand i{width:32px;height:32px;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center}
+.brand b{font:800 20px/1 var(--num)}
+.rl{display:flex;align-items:center;gap:12px;width:100%;height:48px;padding:0 14px;border:0;border-radius:14px;background:none;font-weight:700;color:var(--muted);text-align:left;text-decoration:none}
+.rl:hover,.ib:hover{background:#12293A}
+.rl[aria-current="page"]{background:var(--seg-on);color:var(--ink)}
+.col{flex:1;min-width:0;display:flex;flex-direction:column}
+header{height:60px;flex:none;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:0 16px;border-bottom:1px solid var(--line)}
+.tag{padding:4px 10px;border-radius:10px;background:rgba(255,181,71,.15);color:var(--start);font-weight:700;font-size:13px}
+main{flex:1;min-height:0;overflow:auto;padding:16px 24px}
+.btn{height:48px;border-radius:14px;font-weight:700;border:2px solid transparent;padding:0 16px;white-space:nowrap}
+.btn:hover{filter:brightness(1.1)}
+.go{background:var(--start);color:var(--start-ink)}.sec{background:none;border-color:var(--line2)}.del{background:#B3362B;color:#fff}.pri{background:var(--accent);color:var(--accent-ink)}
+.ib{width:44px;height:44px;padding:0;border:0;background:none;border-radius:12px;display:flex;align-items:center;justify-content:center}
+
+/* Jogo */
+.play{display:flex;flex-direction:column;align-items:center;gap:12px}
+.seg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.dseg{width:100%;max-width:560px}
+.sg{flex:1 1 90px;height:44px;padding:0 10px;border:0;border-radius:10px;background:none;font-weight:700;font-size:14px;color:var(--muted);transition:background .28s,color .28s}
+.sg[aria-pressed="true"]{background:var(--seg-on);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.sg .ck{margin-left:6px;color:var(--accent)}
+.top{display:flex;align-items:flex-end;justify-content:center;gap:28px}
+.cap{font-size:12.5px;font-weight:700;color:var(--muted);text-align:center;margin-bottom:4px}
+.led{min-width:104px;height:48px;padding:0 12px;border-radius:10px;display:flex;align-items:center;justify-content:center;font:700 28px/1 var(--num);letter-spacing:2px;background:#04121A;color:var(--accent);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.face{position:relative;width:68px;height:68px;padding:0;border:0;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:transform .15s;box-shadow:0 0 0 3px #7C929D,0 0 0 4px #C9D6DC,0 0 0 7px #1C2B34,0 5px 12px rgba(0,0,0,.65),inset 0 0 16px #000;background:linear-gradient(#35E0C2,#35E0C2) center/100% 1px no-repeat,linear-gradient(#35E0C2,#35E0C2) center/1px 100% no-repeat,radial-gradient(circle,transparent 0 21%,rgba(53,224,194,.55) 21% 23%,transparent 23% 44%,rgba(53,224,194,.5) 44% 46%,transparent 46% 67%,rgba(53,224,194,.45) 67% 69%,transparent 69%),radial-gradient(circle at 38% 30%,#1B4E57,#06171D 72%)}
+.face.won{background:radial-gradient(circle,transparent 0 44%,rgba(110,231,160,.5) 44% 46%,transparent 46% 67%,rgba(110,231,160,.45) 67% 69%,transparent 69%),radial-gradient(circle at 38% 30%,#1F6A4A,#06200F 72%)}
+.face::after{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;background:linear-gradient(145deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,0) 40%)}
+.face:hover{transform:scale(1.06)}.face:active{transform:scale(.93)}
+.face svg{position:relative;width:40px;height:40px;color:#C9FFE0;filter:drop-shadow(0 0 5px #3DDC84)}
+.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(53,224,194,0) 0deg,rgba(53,224,194,0) 245deg,rgba(53,224,194,.9) 360deg);animation:sw 2.4s linear infinite}
+.face.idle .sweep{animation-play-state:paused}
+@keyframes sw{to{transform:rotate(360deg)}}
+.bw{position:relative;padding:8px;overflow:hidden;border-radius:14px}
+.bd{--cs:52px;position:relative;display:grid;gap:4px;grid-template-columns:repeat(var(--n),var(--cs));grid-auto-rows:var(--cs);user-select:none;-webkit-user-select:none}
+.c{position:relative;padding:0;border:0;border-radius:9px;display:flex;align-items:center;justify-content:center;font:800 calc(var(--cs)*.46)/1 var(--font);text-shadow:0 1px 0 rgba(0,0,0,.7)}
+.c::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:rgba(190,235,255,.17);transition:opacity .09s ease-out}
+.c:hover::before{opacity:1}
+.k{background:linear-gradient(165deg,#3F7898 0%,#285570 55%,#1D4259 100%);box-shadow:inset 0 2px 0 #6BA9C9,inset 2px 0 0 rgba(130,190,220,.3),inset -2px 0 0 rgba(0,0,0,.22),inset 0 -5px 0 #0E2838}
+.k:active{transform:translateY(3px);box-shadow:inset 0 1px 0 #6BA9C9,inset 0 -2px 0 #0E2838}
+.x{background:#0A1E2A;box-shadow:inset 0 2px 4px rgba(0,0,0,.6),inset 0 0 0 1px #12303F}
+.x .wvs{width:52%;height:52%;color:#2C6377;opacity:.7}
+.o{background:#07141D;box-shadow:inset 0 4px 6px rgba(0,0,0,.85),inset 0 0 0 1px #133041,inset 0 -1px 0 rgba(130,190,220,.22);cursor:default}
+.hit{background:radial-gradient(circle,#0F4A45,#06201E 80%);box-shadow:inset 0 0 0 2px #35E0C2,0 0 14px rgba(53,224,194,.45);cursor:default}
+.hit svg{width:78%;height:78%;animation:pop .3s cubic-bezier(.2,.8,.3,1.15)}
+.won .c.sub{background:radial-gradient(circle,#0F4A45,#06201E 80%)}
+.rg{outline:2px solid #FFE14D;outline-offset:-2px}
+.rg.k{box-shadow:inset 0 2px 0 #6BA9C9,inset 0 -5px 0 #0E2838,0 0 10px rgba(255,225,77,.45)}
+.cur{outline:3px solid #fff;outline-offset:-3px}
+.mk{position:absolute;width:34%;height:34%;border-radius:4px;background:var(--start);transform:rotate(45deg);box-shadow:0 0 0 2px #2A1800}
+.d1{color:#FF4747;text-shadow:0 0 10px rgba(255,71,71,.7)}.d2{color:#FF8038;text-shadow:0 0 8px rgba(255,128,56,.55)}.d3{color:#FFB52E}.d4{color:#FFE14D}.d5{color:#B4E66E}.d6{color:#86E3CB}.d7{color:#A9DFF5}
+.rip{position:absolute;z-index:3;pointer-events:none;border:3px solid #9CF5E6;border-radius:12px;box-shadow:0 0 18px rgba(53,224,194,.6),inset 0 0 18px rgba(53,224,194,.35);animation:rip .7s cubic-bezier(.2,.7,.3,1) both}
+@keyframes rip{0%{transform:scale(.08);opacity:1}80%{opacity:.9}100%{transform:scale(1);opacity:0}}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.wv{animation:wv .7s cubic-bezier(.37,0,.63,1) backwards}
+@keyframes wv{50%{transform:translateY(-6px);filter:brightness(1.4)}}
+.hint{margin:0;min-height:1.4em;color:var(--muted);font-size:14px;text-align:center;max-width:620px}
+.wvs{pointer-events:none}
+
+/* Páginas de texto */
+.page{width:100%;max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.page h1{margin:0;font:800 28px/1.2 var(--font)}
+.page>p{margin:0;color:var(--muted)}
+.h2r{margin:10px 0 0;font:800 20px/1.3 var(--font)}
+.gs{display:flex;flex-wrap:wrap;gap:20px;align-items:center;padding:18px;border-radius:20px;background:var(--surface);border:1px solid var(--line)}
+.gi{flex:none;display:flex;gap:4px;align-items:center;justify-content:center;width:232px;min-height:96px;padding:14px;border-radius:14px;background:#06141C;--cs:40px}
+.gi .c{width:40px;height:40px;flex:none}
+.gn{flex:none;width:32px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:800;background:var(--seg-on)}
+.gs .tx{flex:1 1 260px}.gs h2{margin:0;font:800 18px/1.25 var(--font)}.gs p{margin:6px 0 0;color:var(--muted)}
+kbd{margin:0 2px;padding:1px 7px;border-radius:6px;border:1px solid var(--line2);font:700 14px/1.4 var(--num);color:var(--ink)}
+.rec{list-style:none;margin:0;padding:0 18px;border-radius:20px;background:var(--surface);border:1px solid var(--line)}
+.rec li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px;border-top:1px solid var(--line)}
+.rec li:first-child{border-top:0}.rec span{display:block;font-size:14px;color:var(--muted)}.rec b.t{font:700 26px/1 var(--num);color:var(--accent)}
+
+/* Janela e aviso */
+.scrim{position:fixed;inset:0;z-index:85;background:rgba(0,0,0,.62);animation:fi .6s var(--curva)}
+.dgw{position:fixed;inset:0;z-index:86;display:flex;align-items:center;justify-content:center;padding:16px;pointer-events:none}
+.dg{pointer-events:auto;width:100%;max-width:460px;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:14px;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:up .6s var(--curva)}
+.out.scrim{animation:fo .6s var(--curva) forwards}.out .dg{animation:dn .6s var(--curva) forwards}
+.dg h2{margin:0;font:800 21px/1.2 var(--font)}.dg p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.dgh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.dgf{display:flex;gap:8px}.dgf .btn{flex:1}
+.dg p.dres{margin:0;font-weight:800;font-size:18px;color:var(--ink)}
+.st4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}.stb{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:14px;background:#06141C;text-align:center}.stb b{font:700 24px/1 var(--num);color:var(--accent)}.stb span{font-size:12.5px;line-height:1.2;color:var(--muted)}
+.dg p.nxt{margin:12px 0 0}.nxt b{font:700 15px/1 var(--num);color:var(--ink)}
+.trail{margin:12px 0 0;font-size:20px;letter-spacing:2px;line-height:1.3;word-break:break-all}
+.ta{width:100%;min-height:112px;margin-top:10px;padding:10px 12px;border-radius:12px;border:2px solid var(--line2);background:#04121A;color:var(--ink);font:600 15px/1.45 var(--num);resize:none}
+.toast{position:fixed;left:50%;bottom:28px;z-index:90;transform:translateX(-50%);margin:0;padding:12px 18px;border-radius:14px;background:#12293A;border:1px solid var(--line2);box-shadow:0 8px 24px rgba(0,0,0,.5);font-size:14px;animation:tin .3s ease-out;max-width:calc(100% - 32px)}
+@keyframes tin{from{opacity:0;transform:translate(-50%,10px)}}
+@keyframes up{from{transform:translateY(100vh)}}@keyframes dn{to{transform:translateY(100vh)}}@keyframes fi{from{opacity:0}}@keyframes fo{to{opacity:0}}
+
+/* Padrão do site: menu recolhível, Novo jogo com ícone, barra de níveis numa linha */
+nav{transition:width .3s var(--curva);overflow:hidden}
+nav .rl{white-space:nowrap;overflow:hidden}
+nav .ntg{margin-top:auto}
+nav .ntg .chev{transform-box:fill-box;transform-origin:center;transition:transform .3s var(--curva)}
+#b-new{display:flex;align-items:center;justify-content:center;gap:8px;overflow:hidden}
+.app.nm nav{width:72px}
+.app.nm nav .rl,.app.nm #b-new{font-size:0;gap:0;justify-content:center;padding:0}
+.app.nm nav .rl span{font-size:0}
+.app.nm .brand b{display:none}
+.app.nm nav .ntg .chev{transform:rotate(180deg)}
+.dseg{width:520px!important;max-width:100%!important;flex-wrap:nowrap!important}
+.dseg .sg{flex:1 1 0;min-width:0;white-space:nowrap;font-size:14px}
+.dgf .btn{white-space:normal;line-height:1.2;min-height:48px;height:auto;padding:8px 12px}
+@media(max-width:860px){
+  html,body{height:auto}
+  .app{flex-direction:column;height:auto;min-height:100%}
+  nav{position:sticky;top:0;z-index:20;width:auto;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:2px;padding:6px 8px;border-right:0;border-bottom:1px solid var(--line)}
+  .brand{margin:0;height:44px;padding:0 2px;flex:none}.brand b{display:none}
+  nav .rl{width:44px;height:44px;flex:none;padding:0;justify-content:center;gap:0;font-size:0;margin:0!important}
+  nav .btn{flex:none;width:44px;height:44px;margin:0!important;padding:0;font-size:0;border-radius:12px;display:flex;align-items:center;justify-content:center}
+  nav .btn::before{content:'+';font:800 28px/1 var(--font)}
+  header{display:none}
+  .bw{overflow:auto;max-width:100%}
+  main{overflow:visible;padding:12px 10px 28px}
+  .top{gap:12px}
+  .led{min-width:70px;height:42px;font-size:22px;letter-spacing:1px}
+  .face{width:56px;height:56px}
+  .dseg .sg{flex:1 1 0;min-width:0;padding:0 2px;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sg .ck{margin-left:2px}
+  .dgf{flex-wrap:wrap}
+  .st4{gap:6px}.stb b{font-size:20px}
+  .gs{padding:14px}.gi{width:100%}
+  .page h1{font-size:24px}
+  #bd{-webkit-touch-callout:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- Celular mínimo ---------- */
+.mbar,.mb-p{display:none}
+@media(max-width:860px){
+  body{padding-top:48px}
+  nav,.nav{display:none!important}
+  .mbar{display:flex;position:fixed;top:0;left:0;right:0;height:48px;z-index:40;align-items:center;justify-content:space-between;padding:0 2px;background:#0A1B27;border-bottom:1px solid #1E3D50}
+  .mb-h,.mb-m{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:none;color:#9BB7C2;border-radius:10px;cursor:pointer}
+  .mb-t{font:800 16px/1 'Atkinson Hyperlegible Next',system-ui,sans-serif;color:#E6F3F5}
+  .mb-p:not([hidden]){display:flex;flex-direction:column;position:fixed;top:52px;right:6px;z-index:60;min-width:210px;padding:6px;border-radius:14px;background:#0E2130;border:1px solid #5C8296;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+  .mb-p[hidden]{display:none!important}
+  .mb-p button{display:flex;align-items:center;gap:12px;height:46px;padding:0 12px;border:0;border-radius:10px;background:none;color:#E6F3F5;font:700 15px/1 'Atkinson Hyperlegible Next',system-ui,sans-serif;text-align:left;cursor:pointer}
+  .mb-p button.on{background:#1F4259}
+  .mb-p svg{width:22px;height:22px;flex:none;color:#9BB7C2}
+  .dseg{position:fixed!important;top:5px;left:48px;right:48px;width:auto!important;max-width:none!important;height:38px;z-index:45;margin:0!important;padding:2px!important;flex-wrap:nowrap!important}
+  .dseg .sg{height:32px;padding:0 2px;font-size:12.5px;border-radius:8px}
+  .cap{margin:0!important;font-size:11px!important}
+  .top{gap:20px!important;align-items:center!important}
+  .top>div,div:has(>.led){display:flex!important;flex-direction:row!important;align-items:baseline!important;gap:6px!important}
+  .led{min-width:0!important;height:auto!important;padding:0!important;background:none!important;border:0!important;font-size:20px!important;letter-spacing:1px}
+  .face{width:40px!important;height:40px!important;box-shadow:0 0 0 2px #7C929D,0 0 0 3px #1C2B34!important}
+  .face svg{width:24px!important;height:24px!important}
+}
+@media(max-width:860px){
+  main{padding:10px 8px 24px}
+  .play{gap:8px}
+  .hint{display:none}
+}
+
+.mtb{display:none}
+@media(max-width:860px){
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  .mtb:not([hidden]){display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;align-items:center;justify-content:center;gap:4px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:#0A1B27;border-top:1px solid #1E3D50}
+  .mtb button{flex:1 1 0;max-width:86px;min-width:0;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;border-radius:12px;background:none;color:#9BB7C2;font:700 11.5px/1 'Atkinson Hyperlegible Next',system-ui,sans-serif;cursor:pointer}
+  .mtb button svg{width:24px;height:24px}
+  .mtb button[aria-pressed="true"]{background:#1F4259;color:#E6F3F5;box-shadow:inset 0 0 0 2px #35E0C2}
+  .mtb button:disabled{opacity:.35}
+  .mtb i{flex:none;width:1px;height:36px;background:#1E3D50;margin:0 2px}
+}
+
+/* Lupa de zoom do tabuleiro (cabeçalho, em todos os jogos) */
+.zm{display:flex;align-items:center;gap:2px;margin-right:auto;padding:2px;border-radius:14px;border:1px solid #1E3D50}
+.zm .zv{min-width:58px;height:40px;padding:0 6px;border:0;border-radius:10px;background:none;color:#E6F3F5;font:700 14px/1 'Atkinson Hyperlegible Mono',ui-monospace,monospace;cursor:pointer}
+.zm .zv:hover,.zm .ib:hover{background:#12293A}
+.zm .ib{width:40px;height:40px}
+.zm .ib:disabled{opacity:.35;cursor:default}
+.bw{overflow:auto!important;max-width:100%}
+</style>
+</head>
+<body>
+<div class="app">
+<nav aria-label="Navegação principal">
+  <div class="brand"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg></i><b>Eco</b></div>
+  <a class="rl" href="index.html" style="margin-bottom:8px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></svg>Início</a>
+  <button class="btn go" id="b-new" style="margin-bottom:12px"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Novo jogo</button>
+  <button class="rl" data-v="dia"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg><span id="nav-dia">Diário</span></button>
+  <button class="rl" data-v="livre"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16"/></svg>Modo livre</button>
+  <button class="rl" data-v="rec"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7"/></svg>Recordes</button>
+  <button class="rl" data-v="como"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.5-1.2 1-1.2 1.9M12 17h.01"/></svg>Como jogar</button>
+  <button class="rl ntg" id="nav-tg" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path class="chev" d="M16 9.5l-2.5 2.5 2.5 2.5"/></svg><span>Recolher menu</span></button>
+</nav>
+<div class="col">
+<header><div class="zm" role="group" aria-label="Zoom do tabuleiro"><button class="ib" id="z-out" type="button" aria-label="Diminuir o tabuleiro" title="Diminuir"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20M8 10.5h5"/></svg></button><button class="zv" id="z-v" type="button" title="Voltar ao tamanho automático">100%</button><button class="ib" id="z-in" type="button" aria-label="Aumentar o tabuleiro" title="Aumentar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20M8 10.5h5M10.5 8v5"/></svg></button></div>
+<span class="tag">Protótipo</span>
+  <button class="ib soon" aria-label="Sincronização: desligada"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.5-7.97A6 6 0 0 1 18 9.5 4.25 4.25 0 0 1 17.5 18H7z"/><path d="M4 4l16 16"/></svg></button>
+  <button class="ib soon" aria-label="Mande um presente para o criador"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13"/><path d="M12 8c-1.5-3-5-3.5-5-1.2C7 8 9.5 8 12 8zM12 8c1.5-3 5-3.5 5-1.2C17 8 14.5 8 12 8z"/></svg></button>
+  <button class="ib soon" aria-label="Avaliação e feedback"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></button>
+</header>
+<main id="main">
+
+<div class="play" id="v-jogo">
+  <div class="seg dseg" id="dseg" role="group" aria-label="Nível do Diário"></div>
+  <div class="top">
+    <div><div class="cap">Submarinos</div><div class="led" id="led-s" role="img">3</div></div>
+    <button class="face idle" id="face" aria-label="Sonar"><span class="sweep" aria-hidden="true"></span></button>
+    <div><div class="cap">Pulsos</div><div class="led" id="led-p" role="img">0</div></div>
+  </div>
+  <div class="bw"><div class="bd" id="bd" role="group" aria-label="Mar"></div></div>
+  <p class="hint" id="hint" role="status"></p>
+</div>
+
+<div class="page" id="v-rec" hidden>
+  <h1>Recordes</h1>
+  <p>Menos pulsos é melhor. Tudo fica guardado neste navegador.</p>
+  <h2 class="h2r">Diário</h2>
+  <ul class="rec" id="rec-d"></ul>
+  <h2 class="h2r">Modo livre</h2>
+  <ul class="rec" id="rec-l"></ul>
+</div>
+
+<div class="page" id="v-como" hidden>
+  <h1>Como jogar</h1>
+  <p>O jogo inteiro em sete passos.</p>
+  <div id="como" style="display:flex;flex-direction:column;gap:14px"></div>
+</div>
+
+</main>
+</div>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<div class="dgw" id="dgw" hidden>
+  <div class="dg" id="dg" role="dialog" aria-modal="true" aria-labelledby="dg-t" tabindex="-1">
+    <div class="dgh"><div><h2 id="dg-t"></h2><p id="dg-s"></p></div>
+    <button class="ib" id="dg-x" aria-label="Fechar"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div id="dg-b"></div>
+    <div class="dgf" id="dg-f"></div>
+  </div>
+</div>
+<p class="toast" id="toast" role="status" hidden></p>
+
+<script>
+
+/* Lupa de zoom: multiplica o tamanho automático dos blocos (50% a 300%). */
+var ZOOM=1;try{var _z=JSON.parse(localStorage.getItem('eco:'+'zoom-f'));if(typeof _z==='number'&&_z>=.5&&_z<=3)ZOOM=_z;}catch(e){}
+function setZoom(d){
+  ZOOM=d===0?1:Math.round(Math.max(.5,Math.min(3,ZOOM+d*.1))*10)/10;
+  try{localStorage.setItem('eco:'+'zoom-f',JSON.stringify(ZOOM));}catch(e){}
+  paintZoom();dispatchEvent(new Event('resize'));
+}
+function paintZoom(){
+  var v=document.getElementById('z-v');if(!v)return;
+  v.textContent=Math.round(ZOOM*100)+'%';
+  document.getElementById('z-out').disabled=ZOOM<=.5;document.getElementById('z-in').disabled=ZOOM>=3;
+}
+document.getElementById('z-out').onclick=function(){setZoom(-1);};
+document.getElementById('z-in').onclick=function(){setZoom(1);};
+document.getElementById('z-v').onclick=function(){setZoom(0);};
+paintZoom();
+{
+'use strict';
+const LV = {
+  // Mesmas medidas do Minas Fácil (colunas × linhas).
+  facil: { nome: 'Fácil', w: 9, h: 9, s: 3 },
+  medio: { nome: 'Médio', w: 16, h: 16, s: 5 },
+  dificil: { nome: 'Difícil', w: 30, h: 16, s: 7 },
+  expert: { nome: 'Especialista', w: 40, h: 20, s: 9 }
+};
+const ORD = ['facil', 'medio', 'dificil', 'expert'];
+const KEY = 'eco:', INICIO = Date.UTC(2026, 11, 9);
+const $ = (s) => document.querySelector(s);
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(KEY + k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch (e) { /* só na memória */ } } };
+const dd2 = (v) => String(v).padStart(2, '0');
+const dayKey = (d) => { d = d || new Date(); return d.getFullYear() + '-' + dd2(d.getMonth() + 1) + '-' + dd2(d.getDate()); };
+const dayNum = (k) => { const p = k.split('-').map(Number); return Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - INICIO) / 864e5) + 1; };
+const dayLabel = (k) => { const p = k.split('-'); return p[2] + '/' + p[1]; };
+const dayLong = (k) => { const p = k.split('-').map(Number); try { return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) { return dayLabel(k); } };
+const prevKey = (k) => { const p = k.split('-').map(Number), d = new Date(Date.UTC(p[0], p[1] - 1, p[2] - 1)); return d.getUTCFullYear() + '-' + dd2(d.getUTCMonth() + 1) + '-' + dd2(d.getUTCDate()); };
+function sorteio(txt) {
+  let h = 1779033703 ^ txt.length;
+  for (let i = 0; i < txt.length; i++) { h = Math.imul(h ^ txt.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
+  let a = h >>> 0;
+  return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const SUB = '<svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1F7F7"/><stop offset=".3" stop-color="#A9C0C7"/><stop offset=".7" stop-color="#5E7C87"/><stop offset="1" stop-color="#223945"/></linearGradient></defs><rect x="17" y="9" width="7" height="10" rx="2" fill="url(#hl)"/><path d="M21 9V5h4" stroke="#A9C0C7" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="4" y="17" width="32" height="12" rx="6" fill="url(#hl)"/><circle cx="12" cy="23" r="1.6" fill="#35E0C2"/><circle cx="18" cy="23" r="1.6" fill="#35E0C2"/><circle cx="24" cy="23" r="1.6" fill="#35E0C2"/></svg>';
+const WAVE = '<svg class="wvs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>';
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+
+let mode = null, dlv = 'medio', level = 'medio', G = null, cells = [], cur = 0, hov = -1, cdT = null, view = 'jogo';
+const dist = (a, b) => Math.max(Math.abs(Math.floor(a / G.n) - Math.floor(b / G.n)), Math.abs(a % G.n - b % G.n));
+
+/* ---------- partida ---------- */
+// Submarinos sorteados com pelo menos 2 blocos de mar entre eles, para os ecos não se confundirem demais.
+function make(lv, rnd) {
+  const L = LV[lv], n = L.w, N = L.w * L.h;
+  for (;;) {
+    const subs = []; let t = 0;
+    while (subs.length < L.s && t++ < 2000) {
+      const i = Math.floor(rnd() * N), r = Math.floor(i / n), c = i % n;
+      if (subs.every((j) => Math.max(Math.abs(Math.floor(j / n) - r), Math.abs(j % n - c)) >= 3)) subs.push(i);
+    }
+    if (subs.length === L.s) return { lv, n, h: L.h, subs: subs.sort((a, b) => a - b), pings: [], marks: [], done: false };
+  }
+}
+function ok(sv, lv) { return sv && LV[sv.lv] && (!lv || sv.lv === lv) && sv.n === LV[sv.lv].w && sv.h === LV[sv.lv].h && Array.isArray(sv.subs) && sv.subs.length === LV[sv.lv].s && Array.isArray(sv.pings) && Array.isArray(sv.marks); }
+function save() {
+  if (!G) return;
+  const o = { lv: G.lv, n: G.n, h: G.h, subs: G.subs, pings: G.pings, marks: G.marks, done: G.done };
+  if (G.daily) { o.key = G.daily; store.set('dia-' + G.lv, o); } else store.set('jogo', G.done ? null : o);
+}
+function setGame(g) { G = g; cur = Math.min(cur, g.n * g.h - 1); build(); draw(); fit(); }
+function loadDaily(lv) {
+  dlv = lv; store.set('dia-nivel', lv);
+  const key = dayKey(), sv = store.get('dia-' + lv);
+  const g = ok(sv, lv) && sv.key === key ? sv : make(lv, sorteio('eco|' + key + '|' + lv));
+  g.daily = key; setGame(g); save(); drawSeg();
+  hint(g.done ? 'Você já jogou este Diário hoje. Clique no sonar para ver o resultado.' : 'Clique num bloco para mandar um pulso de sonar.');
+}
+function loadFree(fresh) {
+  const sv = store.get('jogo');
+  setGame(!fresh && ok(sv) ? sv : make(level, Math.random));
+  hint('Modo livre · ' + LV[G.lv].nome + '. Clique num bloco para mandar um pulso.');
+}
+function setMode(m) {
+  if (mode === m && G) return;
+  save(); mode = m;
+  if (m === 'dia') loadDaily(dlv); else loadFree(false);
+}
+function setDay(lv) {
+  if (!LV[lv]) return;
+  if (mode !== 'dia') { dlv = lv; go('dia'); return; }
+  if (lv === dlv && G) return;
+  save(); loadDaily(lv);
+}
+const pinged = (i) => G.pings.find((p) => p[0] === i);
+const found = () => G.pings.filter((p) => p[2]).length;
+// Água limpa: blocos mais perto de um pulso do que o eco dele. Ali não pode haver submarino.
+function clear(i) { return G.pings.some((p) => !p[2] && dist(p[0], i) < p[1]); }
+function ping(i) {
+  if (!G || G.done || pinged(i)) return;
+  const d = Math.min(...G.subs.map((s) => dist(i, s))), hit = d === 0;
+  G.pings.push([i, d, hit ? 1 : 0]);
+  const m = G.marks.indexOf(i); if (m >= 0) G.marks.splice(m, 1);
+  draw(); ripple(i, hit ? 1 : d);
+  if (hit) hint(found() === G.subs.length ? '' : 'Submarino achado! Faltam ' + (G.subs.length - found()) + '.');
+  else hint('Eco ' + d + ': o submarino mais próximo está no anel ' + d + ' em volta deste bloco. Passe o ponteiro no número para ver o anel.');
+  if (found() === G.subs.length) win();
+  save();
+}
+function mark(i) {
+  if (!G || G.done || pinged(i)) return;
+  const m = G.marks.indexOf(i); if (m >= 0) G.marks.splice(m, 1); else G.marks.push(i);
+  draw(); save();
+}
+function win() {
+  G.done = true; draw();
+  const n = G.n; cells.forEach((b, j) => { const r = Math.floor(j / n), c = j % n; b.style.animationDelay = Math.round(Math.hypot(r - (G.h - 1) / 2, c - (n - 1) / 2) * 55) + 'ms'; b.classList.add('wv'); });
+  const p = G.pings.length;
+  hint('Frota inimiga localizada com ' + p + (p === 1 ? ' pulso.' : ' pulsos.'));
+  if (G.daily) { dayEnd(); drawSeg(); const me = G; setTimeout(() => { if (G === me && $('#dgw').hidden) daySheet(); }, 1500); }
+  else { const r = store.get('recordes') || {}; if (!r[G.lv] || p < r[G.lv]) { r[G.lv] = p; store.set('recordes', r); toast('Novo recorde: ' + p + ' pulsos!'); } }
+}
+
+/* ---------- desenho ---------- */
+function build() {
+  const bd = $('#bd'), n = G.n; bd.style.setProperty('--n', n); bd.innerHTML = '';
+  cells = [];
+  for (let i = 0; i < n * G.h; i++) { const b = document.createElement('button'); b.dataset.i = i; b.tabIndex = i === cur ? 0 : -1; cells.push(b); bd.appendChild(b); }
+}
+function draw() {
+  const n = G.n, ring = hov >= 0 ? pinged(hov) : null;
+  for (let i = 0; i < n * G.h; i++) {
+    const b = cells[i], p = pinged(i), sub = G.done && G.subs.indexOf(i) >= 0;
+    let cls = 'c ', html = '', lab;
+    if (p && p[2]) { cls += 'hit'; html = SUB; lab = 'submarino achado'; }
+    else if (p) { cls += 'o d' + Math.min(7, p[1]); html = String(p[1]); lab = 'eco ' + p[1]; }
+    else if (sub) { cls += 'hit'; html = SUB; lab = 'submarino'; }
+    else if (clear(i) || G.done) { cls += 'x'; html = WAVE; lab = 'água limpa'; }
+    else { cls += 'k'; lab = 'mar desconhecido'; }
+    if (G.marks.indexOf(i) >= 0 && !p) { html += '<i class="mk" aria-hidden="true"></i>'; lab += ', com suspeita'; }
+    if (ring && !ring[2] && dist(ring[0], i) === ring[1]) cls += ' rg';
+    if (b.className.indexOf(' wv') >= 0 && G.done) cls += ' wv';
+    // Só mexe no bloco quando ele muda de verdade: assim a animação do submarino não recomeça a cada movimento do ponteiro.
+    if (b.className !== cls) b.className = cls;
+    if (b._h !== html) { b._h = html; b.innerHTML = html; }
+    b.setAttribute('aria-label', 'Linha ' + (Math.floor(i / n) + 1) + ', coluna ' + (i % n + 1) + ': ' + lab);
+  }
+  $('#led-s').textContent = G.subs.length - found(); $('#led-s').setAttribute('aria-label', (G.subs.length - found()) + ' submarinos a achar');
+  $('#led-p').textContent = G.pings.length; $('#led-p').setAttribute('aria-label', G.pings.length + ' pulsos usados');
+  const f = $('#face');
+  if (G.done) { f.className = 'face won'; f.innerHTML = CHECK; f.setAttribute('aria-label', G.daily ? 'Ver o resultado do Diário' : 'Começar outro mar'); }
+  else { f.className = 'face' + (G.pings.length ? '' : ' idle'); f.innerHTML = '<span class="sweep" aria-hidden="true"></span>'; f.setAttribute('aria-label', G.daily ? 'Sonar do Diário' : 'Sonar: começar outro mar'); }
+}
+function ripple(i, d) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const n = G.n, r = Math.floor(i / n), c = i % n, el = document.createElement('span');
+  el.className = 'rip';
+  el.style.cssText = 'left:calc(' + (c - d) + ' * (var(--cs) + 4px) - 3px);top:calc(' + (r - d) + ' * (var(--cs) + 4px) - 3px);width:calc(' + (2 * d + 1) + ' * (var(--cs) + 4px) + 2px);height:calc(' + (2 * d + 1) + ' * (var(--cs) + 4px) + 2px)';
+  $('#bd').appendChild(el); setTimeout(() => el.remove(), 760);
+}
+function fit() {
+  const bd = $('#bd'), m = $('#main'); if (!bd || !G) return;
+  const u = G.n, gaps = 4 * (G.n - 1);
+  // Como no Minas Fácil: o mar ocupa toda a altura livre abaixo dos mostradores (blocos até 64 px).
+  const top = bd.getBoundingClientRect().top - m.getBoundingClientRect().top + m.scrollTop;
+  const h = (m.clientHeight - top - 14 - 16 - 28 - 4 * (G.h - 1)) / G.h, w = (m.clientWidth - 48 - 16 - gaps) / u;
+  const mob = innerWidth <= 860, wm = (m.clientWidth - 36 - gaps) / u;
+  const base = mob ? Math.max(22, Math.min(64, wm)) : Math.max(20, Math.min(64, Math.min(h, w)));
+  bd.style.setProperty('--cs', Math.max(10, Math.floor(base * ZOOM)) + 'px');
+}
+addEventListener('resize', fit);
+let hintT = null;
+function hint(t) { $('#hint').textContent = t; }
+function toast(t) { const el = $('#toast'); el.hidden = true; el.textContent = t; void el.offsetWidth; el.hidden = false; clearTimeout(hintT); hintT = setTimeout(() => { el.hidden = true; }, 3600); }
+
+/* ---------- entradas ---------- */
+const bd = $('#bd');
+bd.addEventListener('contextmenu', (e) => { e.preventDefault(); const b = e.target.closest('[data-i]'); if (b) mark(+b.dataset.i); });
+let tool = 'ping';
+bd.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b) return; const i = +b.dataset.i; if (G && pinged(i)) { hov = i; draw(); return; } if (tool === 'mark') { mark(i); return; } ping(i); });
+bd.addEventListener('pointerover', (e) => { const b = e.target.closest('[data-i]'); const i = b ? +b.dataset.i : -1; if (i !== hov) { hov = i; if (G) draw(); } });
+bd.addEventListener('pointerleave', () => { hov = -1; if (G) draw(); });
+bd.addEventListener('keydown', (e) => {
+  const b = e.target.closest('[data-i]'); if (!b || !G) return;
+  const i = +b.dataset.i, n = G.n, r = Math.floor(i / n), c = i % n; let t = -1;
+  if (e.key === 'ArrowLeft' && c > 0) t = i - 1; else if (e.key === 'ArrowRight' && c < n - 1) t = i + 1; else if (e.key === 'ArrowUp' && r > 0) t = i - n; else if (e.key === 'ArrowDown' && r < G.h - 1) t = i + n;
+  if (t >= 0) { e.preventDefault(); b.tabIndex = -1; cells[t].tabIndex = 0; cells[t].focus(); cur = t; hov = t; draw(); return; }
+  if (e.key === 'm' || e.key === 'M') { e.preventDefault(); mark(i); }
+});
+bd.addEventListener('focusin', (e) => { const b = e.target.closest('[data-i]'); if (b) { cur = +b.dataset.i; hov = cur; draw(); } });
+
+/* ---------- Diário: estatísticas e resultado ---------- */
+function dstats(lv) { const v = store.get('diario-' + lv); return v && typeof v === 'object' && v.hist ? v : { played: 0, sum: 0, best: null, streak: 0, max: 0, lastWin: '', hist: {} }; }
+function curStreak(lv) { const s = dstats(lv), k = dayKey(); return s.lastWin === k || s.lastWin === prevKey(k) ? s.streak : 0; }
+function dayEnd() {
+  const s = dstats(G.lv), k = G.daily, p = G.pings.length; if (s.hist[k]) return;
+  s.hist[k] = { n: p }; s.played++; s.sum += p; s.streak = s.lastWin === prevKey(k) ? s.streak + 1 : 1; s.lastWin = k;
+  if (s.streak > (s.max || 0)) s.max = s.streak; if (s.best === null || s.best === undefined || p < s.best) s.best = p;
+  store.set('diario-' + G.lv, s);
+}
+const trail = () => G.pings.map((p) => (p[2] ? '🎯' : '🟦')).join('');
+function shareText() {
+  const p = G.pings.length, st = curStreak(G.lv);
+  return 'Eco · ' + LV[G.lv].nome + ' #' + dayNum(G.daily) + ' · ' + dayLabel(G.daily) + '\n🔊 ' + G.subs.length + ' submarinos em ' + p + ' pulsos\n' + trail() + (st > 1 ? '\n🔥 ' + st + ' dias seguidos' : '');
+}
+function daySheet() {
+  if (!G || !G.daily || !G.done) return;
+  const s = dstats(G.lv), key = G.daily, p = G.pings.length, body = document.createElement('div'), nx = nextDaily('eco', G.lv);
+  body.innerHTML = '<p class="dres">' + G.subs.length + ' submarinos achados com ' + p + ' pulsos.</p><p class="trail" aria-hidden="true">' + trail() + '</p><div class="st4">' +
+    [[s.played, 'Jogados'], [s.played ? (s.sum / s.played).toFixed(1).replace('.', ',') : '—', 'Média de pulsos'], [s.best === null || s.best === undefined ? '—' : s.best, 'Melhor'], [curStreak(G.lv), 'Sequência']].map((x) => '<div class="stb"><b>' + x[0] + '</b><span>' + x[1] + '</span></div>').join('') +
+    '</div><p class="nxt" id="dg-cd"></p><div id="dg-man"></div>';
+  const cd = () => { const el = $('#dg-cd'); if (!el) return; const now = new Date(), nx = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1), l = Math.max(0, Math.floor((nx - now) / 1000));
+    el.innerHTML = key !== dayKey(now) ? 'O mar novo já está disponível. Feche esta janela para jogar.' : 'Próximo mar em <b>' + Math.floor(l / 3600) + ':' + dd2(Math.floor(l / 60) % 60) + ':' + dd2(l % 60) + '</b>'; };
+  openDg({ title: 'Diário #' + dayNum(key) + ' · ' + LV[G.lv].nome, sub: dayLong(key), body, actions: [
+    { label: 'Compartilhar resultado', cls: 'pri', run(e) { share(e.currentTarget); } },
+    { label: nx.label, cls: 'sec', run() { closeDg(); if (nx.same) { setDay(nx.lv); go('jogo'); } else location.href = nx.href; } }] });
+  cd(); cdT = setInterval(cd, 1000);
+}
+function share(btn) {
+  const txt = shareText();
+  const okk = () => { btn.textContent = 'Copiado!'; setTimeout(() => { btn.textContent = 'Compartilhar resultado'; }, 2200); };
+  const manual = () => { const m = $('#dg-man'); if (!m) return; m.innerHTML = '<p class="nxt">Não deu para copiar sozinho. Selecione o texto abaixo e copie:</p><textarea class="ta" readonly aria-label="Resultado para compartilhar"></textarea>'; const t = m.querySelector('textarea'); t.value = txt; t.select(); };
+  try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(okk, manual); else manual(); } catch (e) { manual(); }
+}
+
+/* ---------- janela ---------- */
+let dgOpener = null, dgT = null;
+function openDg(o) {
+  clearTimeout(dgT); dgOpener = document.activeElement;
+  $('#dg-t').textContent = o.title; $('#dg-s').textContent = o.sub || '';
+  const b = $('#dg-b'), f = $('#dg-f'); b.innerHTML = ''; f.innerHTML = '';
+  if (o.body) b.appendChild(o.body);
+  (o.actions || []).forEach((a) => { const x = document.createElement('button'); x.className = 'btn ' + a.cls; x.textContent = a.label; x.onclick = a.run; f.appendChild(x); });
+  $('#scrim').classList.remove('out'); $('#dgw').classList.remove('out'); $('#scrim').hidden = false; $('#dgw').hidden = false; $('#dg').focus();
+}
+function closeDg() {
+  clearInterval(cdT); cdT = null;
+  if ($('#dgw').hidden) return;
+  $('#scrim').classList.add('out'); $('#dgw').classList.add('out');
+  dgT = setTimeout(() => { $('#scrim').hidden = true; $('#dgw').hidden = true; }, 600);
+  if (dgOpener && dgOpener.focus) dgOpener.focus();
+}
+$('#dg-x').onclick = closeDg; $('#scrim').onclick = closeDg;
+$('#dg').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); closeDg(); } });
+
+/* ---------- telas e navegação ---------- */
+function go(v) {
+  if (v === 'dia' || v === 'livre') { setMode(v); v = 'jogo'; }
+  view = v;
+  $('#v-jogo').hidden = v !== 'jogo'; $('#v-rec').hidden = v !== 'rec'; $('#v-como').hidden = v !== 'como';
+  const c = v === 'jogo' ? mode : v;
+  document.querySelectorAll('.rl[data-v]').forEach((b) => { if (b.dataset.v === c) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  if (v === 'rec') drawRec();
+  if (v === 'jogo') { drawSeg(); fit(); }
+}
+document.querySelectorAll('.rl[data-v]').forEach((b) => { b.onclick = () => go(b.dataset.v); });
+function drawSeg() {
+  const el = $('#dseg'); el.hidden = mode !== 'dia';
+  el.innerHTML = ORD.map((k) => { const sv = store.get('dia-' + k), done = sv && sv.key === dayKey() && sv.done; return '<button class="sg" data-k="' + k + '" aria-pressed="' + (k === dlv) + '" aria-label="' + LV[k].nome + (done ? ', resolvido hoje' : '') + '">' + LV[k].nome + (done ? '<span class="ck" aria-hidden="true">✓</span>' : '') + '</button>'; }).join('');
+  $('#nav-dia').textContent = 'Diário #' + dayNum(dayKey());
+}
+$('#dseg').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) setDay(b.dataset.k); });
+function drawRec() {
+  const r = store.get('recordes') || {};
+  $('#rec-d').innerHTML = ORD.map((k) => { const s = dstats(k); return '<li><div><b>' + LV[k].nome + '</b><span>' + (s.played ? s.played + (s.played === 1 ? ' jogo' : ' jogos') + ', média ' + (s.sum / s.played).toFixed(1).replace('.', ',') + ' pulsos, sequência ' + curStreak(k) + ' (melhor ' + (s.max || 0) + ')' : 'Ainda não jogado') + '</span></div>' + (s.best !== null && s.best !== undefined ? '<b class="t">' + s.best + '</b>' : '<span>—</span>') + '</li>'; }).join('');
+  $('#rec-l').innerHTML = ORD.map((k) => '<li><div><b>' + LV[k].nome + '</b><span>' + LV[k].w + ' × ' + LV[k].h + ', ' + LV[k].s + ' submarinos</span></div>' + (r[k] ? '<b class="t">' + r[k] + '</b>' : '<span>Ainda sem recorde</span>') + '</li>').join('');
+}
+$('#face').onclick = () => {
+  if (!G) return;
+  if (G.daily) { if (G.done) daySheet(); else toast('O Diário tem um mar por dia. Para jogar outros, use o Modo livre.'); return; }
+  if (G.done || !G.pings.length) { G = null; loadFree(true); save(); return; }
+  openDg({ title: 'Começar outro mar?', sub: 'O mar atual será descartado. Não dá para desfazer.', actions: [{ label: 'Descartar mar', cls: 'del', run() { closeDg(); loadFree(true); save(); } }] });
+};
+$('#b-new').onclick = () => {
+  let sel = level; const body = document.createElement('div'), seg = document.createElement('div'), note = document.createElement('p');
+  seg.className = 'seg'; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Nível');
+  const paint = () => { seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === sel))); note.textContent = LV[sel].w + ' × ' + LV[sel].h + ', ' + LV[sel].s + ' submarinos.'; };
+  ORD.forEach((k) => { const b = document.createElement('button'); b.className = 'sg'; b.dataset.k = k; b.textContent = LV[k].nome; b.onclick = () => { sel = k; paint(); }; seg.appendChild(b); });
+  note.style.marginTop = '12px'; body.appendChild(seg); body.appendChild(note); paint();
+  openDg({ title: 'Novo jogo', sub: 'Abre no Modo livre.', body, actions: [{ label: 'Começar jogo', cls: 'go', run() { closeDg(); level = sel; store.set('nivel', level); save(); mode = 'livre'; loadFree(true); save(); go('jogo'); } }] });
+};
+
+document.querySelectorAll('.soon').forEach((b) => { b.onclick = () => toast('Disponível quando o jogo for publicado.'); });
+
+/* ---------- Como jogar ---------- */
+{
+  const k = '<span class="c k"></span>', x = '<span class="c x">' + WAVE + '</span>', n = (d) => '<span class="c o d' + d + '">' + d + '</span>', h = '<span class="c hit">' + SUB + '</span>';
+  const steps = [
+    [k + k + h, 'Ache os submarinos', 'O mar esconde alguns submarinos, cada um num bloco. Eles nunca ficam colados: sempre há pelo menos dois blocos de mar entre eles.'],
+    [k + n(3) + k, 'Mande um pulso', 'Clique num bloco. Se houver um submarino ali, você o achou. Se não, aparece o eco: a distância até o submarino mais próximo.'],
+    ['<span style="display:grid;grid-template-columns:repeat(5,22px);gap:2px">' + Array.from({ length: 25 }, (_, i) => { const r = Math.floor(i / 5), c = i % 5, d = Math.max(Math.abs(r - 2), Math.abs(c - 2)); return '<span style="width:22px;height:22px;border-radius:4px;font:700 12px/22px var(--num);text-align:center;background:' + (d === 0 ? '#07141D' : d === 1 ? '#285570' : '#1D4259') + ';color:' + (d === 2 ? '#FFE14D' : '#E6F3F5') + '">' + (d === 0 ? '·' : d) + '</span>'; }).join('') + '</span>', 'Leia o eco em anéis', 'A distância conta em anéis quadrados. Os 8 blocos em volta estão a 1, o anel seguinte a 2, e assim por diante. Diagonal conta igual.'],
+    [n(2) + '<span class="c k rg"></span><span class="c k rg"></span>', 'Veja o anel', 'Passe o ponteiro sobre um eco, ou toque nele no celular: os blocos daquele anel acendem em amarelo. O submarino mais próximo está em algum deles.'],
+    [n(2) + x + x, 'Água limpa', 'Tudo que fica mais perto do pulso do que o eco dele vira água limpa. Ali não há submarino, então não gaste pulsos nesses blocos.'],
+    ['<span class="c k"><i class="mk"></i></span>' + k, 'Marque suspeitas', 'Botão direito, ou segurar o dedo no celular, marca um losango onde você acha que há um submarino. É só uma anotação. Pelo teclado: setas para andar, Enter para o pulso e M para marcar.'],
+    ['<span style="font-size:22px;letter-spacing:2px">🟦🟦🎯🟦🎯</span>', 'Use poucos pulsos', 'O placar é o número de pulsos, contando os acertos. No Diário, o mar é o mesmo para todo mundo em cada nível: compare os pulsos com os amigos.']
+  ];
+  $('#como').innerHTML = steps.map((s, i) => '<section class="gs"><div class="gi" aria-hidden="true">' + s[0] + '</div><span class="gn" aria-hidden="true">' + (i + 1) + '</span><div class="tx"><h2>' + s[1] + '</h2><p>' + s[2] + '</p></div></section>').join('');
+}
+
+/* ---------- início ---------- */
+function route() { let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { h = ''; } const m = /^diario-(\w+)$/.exec(h); if (m && LV[m[1]]) return { m: 'dia', lv: m[1] }; if (h === 'livre') return { m: 'livre' }; if (h === 'diario') return { m: 'dia' }; return null; }
+addEventListener('hashchange', () => { const r = route(); if (!r) return; closeDg(); if (r.m === 'livre') go('livre'); else { if (r.lv) setDay(r.lv); go('dia'); } });
+setInterval(() => { $('#nav-dia').textContent = 'Diário #' + dayNum(dayKey()); if (mode === 'dia' && G && G.daily !== dayKey() && (G.done || !G.pings.length) && $('#dgw').hidden) loadDaily(dlv); }, 20000);
+const nl = store.get('nivel'); if (LV[nl]) level = nl;
+const r0 = route(), dl0 = store.get('dia-nivel'); dlv = r0 && r0.lv ? r0.lv : (LV[dl0] ? dl0 : 'medio');
+go(r0 && r0.m === 'livre' ? 'livre' : 'dia');
+
+/* Celular: barra de ferramentas no rodapé. ITEMS: [id, rótulo, svg, 'tool' | 'act'] ou '|' para separador. */
+function mobileTools(items, api){
+  var tb=document.createElement('div');tb.className='mtb';tb.setAttribute('role','toolbar');tb.setAttribute('aria-label','Ferramentas');
+  tb.innerHTML=items.map(function(x){return x==='|'?'<i aria-hidden="true"></i>':'<button type="button" data-id="'+x[0]+'" data-k="'+x[3]+'"'+(x[3]==='tool'?' aria-pressed="false"':'')+'>'+x[2]+'<span>'+x[1]+'</span></button>';}).join('');
+  document.body.appendChild(tb);
+  function paint(){
+    tb.hidden=!api.visible();
+    var t=api.tool();
+    tb.querySelectorAll('button[data-k="tool"]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.id===t));});
+    if(api.disabled)tb.querySelectorAll('button').forEach(function(b){b.disabled=!!api.disabled(b.dataset.id);});
+  }
+  tb.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.k==='tool')api.setTool(b.dataset.id);else api.act(b.dataset.id);paint();});
+  paint();setInterval(paint,400);
+}
+mobileTools([['ping','Pulso','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4"/></svg>','tool'],['mark','Suspeita','<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" transform="rotate(45 12 12)" fill="#FFB547"/></svg>','tool'],'|',['zout','Menor','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20M8 10.5h5"/></svg>','act'],['zin','Maior','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20M8 10.5h5M10.5 8v5"/></svg>','act']], { visible: () => view === 'jogo' && $('#dgw').hidden, tool: () => tool, setTool: (t) => { tool = t; }, act: (id) => setZoom(id === 'zin' ? 1 : -1) });
+window.__eco = { get G() { return G; }, ping, mark };
+}
+
+/* Celular: segurar o dedo num bloco faz o papel do botão direito. */
+(function(){
+  var t=null,sx=0,sy=0,eat=0,lp='mouse';
+  addEventListener('pointerdown',function(e){
+    lp=e.pointerType;if(e.pointerType==='mouse')return;
+    var c=e.target.closest&&e.target.closest('#bd [data-i]');if(!c)return;
+    sx=e.clientX;sy=e.clientY;clearTimeout(t);
+    t=setTimeout(function(){t=null;eat=Date.now();if(navigator.vibrate)try{navigator.vibrate(15);}catch(x){}
+      c.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true,button:2,clientX:sx,clientY:sy}));},450);
+  },true);
+  addEventListener('pointermove',function(e){if(t&&Math.hypot(e.clientX-sx,e.clientY-sy)>10){clearTimeout(t);t=null;}},true);
+  addEventListener('pointerup',function(){clearTimeout(t);t=null;},true);
+  addEventListener('pointercancel',function(){clearTimeout(t);t=null;},true);
+  addEventListener('click',function(e){if(Date.now()-eat<600){e.stopPropagation();e.preventDefault();eat=0;}},true);
+  addEventListener('contextmenu',function(e){if(e.isTrusted&&lp!=='mouse'&&e.target.closest&&e.target.closest('#bd [data-i]')){e.preventDefault();e.stopPropagation();}},true);
+})();
+
+/* Celular: barra mínima com Início, nome do jogo e um menu com o resto. */
+(function(){
+  var bar=document.createElement('div');bar.className='mbar';
+  bar.innerHTML='<a class="mb-h" href="index.html" aria-label="Início"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></svg></a><span class="mb-t">Eco</span><button class="mb-m" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>';
+  var pan=document.createElement('div');pan.className='mb-p';pan.hidden=true;pan.setAttribute('role','menu');
+  document.body.appendChild(bar);document.body.appendChild(pan);
+  var btn=bar.querySelector('.mb-m');
+  function close(){pan.hidden=true;btn.setAttribute('aria-expanded','false');}
+  btn.onclick=function(e){
+    e.stopPropagation();if(!pan.hidden){close();return;}
+    var els=[].slice.call(document.querySelectorAll('nav button, nav a')).filter(function(el){return !el.classList.contains('tg')&&el.id!=='nav-tg'&&el.getAttribute('href')!=='index.html';});
+    pan.innerHTML='';
+    els.forEach(function(el){
+      var b=document.createElement('button');b.type='button';b.setAttribute('role','menuitem');
+      var sv=el.querySelector('svg');if(sv)b.appendChild(sv.cloneNode(true));
+      var t=document.createElement('span');t.textContent=(el.textContent||'').replace(/\s+/g,' ').trim();b.appendChild(t);
+      if(el.getAttribute('aria-current')==='page')b.className='on';
+      b.onclick=function(){close();el.click();};pan.appendChild(b);
+    });
+    pan.hidden=false;btn.setAttribute('aria-expanded','true');
+    var f=pan.querySelector('button');if(f)f.focus();
+  };
+  document.addEventListener('click',function(e){if(!pan.hidden&&!pan.contains(e.target))close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pan.hidden){close();btn.focus();}});
+})();
+
+function nextDaily(cur, lv){
+  var G=[['minas','minas.html','minas-facil:','Minas'],['frota','frota.html','frota-facil:','Frota'],['eco','eco.html','eco:','Eco'],['eco2','eco2.html','eco2:','Eco 2']];
+  var L=['facil','medio','dificil','expert'],N={facil:'Fácil',medio:'Médio',dificil:'Difícil',expert:'Especialista'};
+  var d=new Date(),key=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+  function done(g,l){try{var s=JSON.parse(localStorage.getItem(g[2]+'diario-'+l));return !!(s&&s.hist&&s.hist[key]);}catch(e){return false;}}
+  var gi=0,k,j;for(k=0;k<G.length;k++)if(G[k][0]===cur)gi=k;
+  var li=L.indexOf(lv);
+  for(j=1;j<4;j++){var l=L[(li+j)%4];if(!done(G[gi],l))return {same:true,lv:l,label:'Próximo: '+N[l]};}
+  for(k=1;k<G.length;k++){var g=G[(gi+k)%G.length];for(j=0;j<4;j++)if(!done(g,L[j]))return {href:g[1]+'#diario-'+L[j],label:'Próximo: '+g[3]+' · '+N[L[j]]};}
+  return {href:'index.html',label:'Tudo feito hoje · Início'};
+}
+
+/* Menu lateral recolhível (o mesmo do Minas Fácil). */
+(function(){
+  var app=document.querySelector('.app'),tg=document.getElementById('nav-tg'),k='eco:'+'menu',v=null;
+  try{v=JSON.parse(localStorage.getItem(k));}catch(e){}
+  function set(x,save){
+    app.classList.toggle('nm',x);tg.setAttribute('aria-expanded',String(!x));
+    tg.querySelector('span').textContent=x?'Expandir menu':'Recolher menu';tg.title=x?'Expandir menu':'';
+    document.querySelectorAll('nav .rl, #b-new').forEach(function(b){if(x)b.title=(b.textContent||'').trim();else b.removeAttribute('title');});
+    if(save)try{localStorage.setItem(k,JSON.stringify(x));}catch(e){}
+    setTimeout(function(){dispatchEvent(new Event('resize'));},330);
+  }
+  tg.onclick=function(){set(!app.classList.contains('nm'),true);};
+  set(v===true||v===false?v:innerWidth<1500,false);
+})();
+</script>
+</body>
+</html>
