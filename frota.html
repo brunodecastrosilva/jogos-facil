@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; connect-src https://*.googleapis.com https://jogos-facil.firebaseapp.com; frame-src https://jogos-facil.firebaseapp.com https://accounts.google.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https://*.googleusercontent.com; worker-src blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; connect-src https://*.googleapis.com https://jogos-facil.firebaseapp.com; frame-src https://jogos-facil.firebaseapp.com https://accounts.google.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.googleusercontent.com; worker-src blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Frota Fácil</title>
 <meta name="claude:search" content="Batalha naval solitária no visual de sonar, com um desafio diário em quatro níveis e um modo livre. O jogador deduz onde está a frota pelos números de cada linha e coluna, marcando navio e água. Também conhecido como Bimaru ou Battleship Solitaire.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400..700&family=Atkinson+Hyperlegible+Next:wght@400..800&display=swap">
@@ -264,11 +264,31 @@ nav .ntg .chev{transform-box:fill-box;transform-origin:center;transition:transfo
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#07131C">
+<style id="sonar-padrao">
+/* Sonar padrão do site: mesmo desenho do ícone (aro verde-água, tela de vidro, anéis, ponto âmbar) */
+.brand i,.brand-sonar{background:none!important;border-radius:0!important}
+.face{background:linear-gradient(180deg,#8CFFEA 0%,#22C7A9 35%,#0B7F6C 75%,#05473D 100%)!important;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 5px 12px rgba(0,0,0,.6)!important}
+.face::before{content:'';position:absolute;inset:5px;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle at 70% 29%,#FFF3C4 0 3.5%,#FFB547 4.5% 7%,rgba(255,181,71,.38) 8% 12.5%,transparent 13.5%),
+ radial-gradient(circle,#B8FFF1 0 6%,transparent 7% 23%,rgba(53,224,194,.4) 23% 25.5%,transparent 25.5% 48%,rgba(53,224,194,.4) 48% 50.5%,transparent 50.5% 73%,rgba(53,224,194,.4) 73% 75.5%,transparent 75.5%),
+ linear-gradient(transparent calc(50% - .5px),rgba(53,224,194,.25) 0 calc(50% + .5px),transparent 0),
+ linear-gradient(90deg,transparent calc(50% - .5px),rgba(53,224,194,.25) 0 calc(50% + .5px),transparent 0),
+ radial-gradient(circle at 50% 40%,#0F4A47,#082A2E 60%,#03121A);
+ box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.55),inset 0 0 10px rgba(0,0,0,.6)}
+.face.won::before{background:radial-gradient(circle,#C9FFE0 0 6%,transparent 7% 23%,rgba(110,231,160,.5) 23% 25.5%,transparent 25.5% 48%,rgba(110,231,160,.5) 48% 50.5%,transparent 50.5% 73%,rgba(110,231,160,.45) 73% 75.5%,transparent 75.5%),radial-gradient(circle at 50% 40%,#1F6A4A,#06200F 72%)}
+.face.lost::before{background:radial-gradient(circle,#FFE1DC 0 6%,transparent 7% 23%,rgba(255,138,122,.5) 23% 25.5%,transparent 25.5% 48%,rgba(255,138,122,.5) 48% 50.5%,transparent 50.5% 73%,rgba(255,138,122,.45) 73% 75.5%,transparent 75.5%),radial-gradient(circle at 50% 40%,#6A2018,#210806 72%)}
+.face .sweep{inset:5px!important;background:conic-gradient(from 0deg,rgba(53,224,194,0) 0deg,rgba(53,224,194,0) 190deg,rgba(53,224,194,.16) 270deg,rgba(53,224,194,.62) 350deg,rgba(210,255,246,.95) 357.5deg,rgba(53,224,194,0) 360deg)!important}
+.face::after{inset:5px!important;background:linear-gradient(160deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,0) 45%)!important}
+.face.won .sweep,.face.lost .sweep{display:none}
+.face svg{z-index:1}
+@media (max-width:860px){.face::before,.face .sweep,.face::after{inset:3px!important}}
+@media (prefers-reduced-motion:reduce){.face .sweep{animation-duration:6s!important}}
+</style>
 </head>
 <body>
 <div class="app">
 <nav aria-label="Navegação principal">
-  <div class="brand"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h18l-2.5 5h-13zM7 14V9h7l3 5M10 9V5"/></svg></i><b>Frota Fácil</b></div>
+  <div class="brand"><i aria-hidden="true"><img src="icone.svg" alt="" width="32" height="32" style="width:100%;height:100%;display:block"></i><b>Frota Fácil</b></div>
   <a class="rl" href="index.html" style="margin-bottom:8px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></svg>Início</a>
   <button class="btn go" id="b-new" style="margin-bottom:12px"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Novo jogo</button>
   <button class="rl" data-v="dia" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg><span id="nav-dia">Diário</span></button>

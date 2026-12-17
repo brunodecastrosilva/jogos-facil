@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; connect-src https://*.googleapis.com https://jogos-facil.firebaseapp.com; frame-src https://jogos-facil.firebaseapp.com https://accounts.google.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https://*.googleusercontent.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; connect-src https://*.googleapis.com https://jogos-facil.firebaseapp.com; frame-src https://jogos-facil.firebaseapp.com https://accounts.google.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.googleusercontent.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Minas Fácil</title>
 <meta name="claude:search" content="Campo minado clássico no visual de sonar, com um desafio diário em quatro níveis e um modo livre personalizável. O jogador abre blocos, marca bandeiras e delimita áreas com bombas. Também conhecido como Minesweeper.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400..700&amp;family=Atkinson+Hyperlegible+Next:wght@400..800&amp;display=swap">
@@ -219,6 +219,26 @@ a.rl{text-decoration:none}
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#07131C">
+<style id="sonar-padrao">
+/* Sonar padrão do site: mesmo desenho do ícone (aro verde-água, tela de vidro, anéis, ponto âmbar) */
+.brand i,.brand-sonar{background:none!important;border-radius:0!important}
+.face{background:linear-gradient(180deg,#8CFFEA 0%,#22C7A9 35%,#0B7F6C 75%,#05473D 100%)!important;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 5px 12px rgba(0,0,0,.6)!important}
+.face::before{content:'';position:absolute;inset:5px;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle at 70% 29%,#FFF3C4 0 3.5%,#FFB547 4.5% 7%,rgba(255,181,71,.38) 8% 12.5%,transparent 13.5%),
+ radial-gradient(circle,#B8FFF1 0 6%,transparent 7% 23%,rgba(53,224,194,.4) 23% 25.5%,transparent 25.5% 48%,rgba(53,224,194,.4) 48% 50.5%,transparent 50.5% 73%,rgba(53,224,194,.4) 73% 75.5%,transparent 75.5%),
+ linear-gradient(transparent calc(50% - .5px),rgba(53,224,194,.25) 0 calc(50% + .5px),transparent 0),
+ linear-gradient(90deg,transparent calc(50% - .5px),rgba(53,224,194,.25) 0 calc(50% + .5px),transparent 0),
+ radial-gradient(circle at 50% 40%,#0F4A47,#082A2E 60%,#03121A);
+ box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.55),inset 0 0 10px rgba(0,0,0,.6)}
+.face.won::before{background:radial-gradient(circle,#C9FFE0 0 6%,transparent 7% 23%,rgba(110,231,160,.5) 23% 25.5%,transparent 25.5% 48%,rgba(110,231,160,.5) 48% 50.5%,transparent 50.5% 73%,rgba(110,231,160,.45) 73% 75.5%,transparent 75.5%),radial-gradient(circle at 50% 40%,#1F6A4A,#06200F 72%)}
+.face.lost::before{background:radial-gradient(circle,#FFE1DC 0 6%,transparent 7% 23%,rgba(255,138,122,.5) 23% 25.5%,transparent 25.5% 48%,rgba(255,138,122,.5) 48% 50.5%,transparent 50.5% 73%,rgba(255,138,122,.45) 73% 75.5%,transparent 75.5%),radial-gradient(circle at 50% 40%,#6A2018,#210806 72%)}
+.face .sweep{inset:5px!important;background:conic-gradient(from 0deg,rgba(53,224,194,0) 0deg,rgba(53,224,194,0) 190deg,rgba(53,224,194,.16) 270deg,rgba(53,224,194,.62) 350deg,rgba(210,255,246,.95) 357.5deg,rgba(53,224,194,0) 360deg)!important}
+.face::after{inset:5px!important;background:linear-gradient(160deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,0) 45%)!important}
+.face.won .sweep,.face.lost .sweep{display:none}
+.face svg{z-index:1}
+@media (max-width:860px){.face::before,.face .sweep,.face::after{inset:3px!important}}
+@media (prefers-reduced-motion:reduce){.face .sweep{animation-duration:6s!important}}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -227,7 +247,7 @@ a.rl{text-decoration:none}
 
 <nav class="nav" aria-label="Navegação principal">
 <div style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 8px; margin-bottom: 12px; flex: none">
-<span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 9px; background: var(--accent); color: var(--accent-ink); display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"></path></svg></span>
+<span aria-hidden="true" class="brand-sonar" style="width: 32px; height: 32px; display: flex"><img src="icone.svg" alt="" width="32" height="32" style="width:100%;height:100%;display:block"></span>
 <span class="tx" style="font: 800 20px/1 var(--num)">Minas Fácil</span>
 </div>
 <a class="rl" href="index.html" title="{{tHome}}" style="margin-bottom: 8px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"></path></svg><span class="tx">Início</span></a>

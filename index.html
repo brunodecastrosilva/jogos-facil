@@ -41,6 +41,26 @@ a{color:inherit}
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#07131C">
+<style id="sonar-padrao">
+/* Sonar padrão do site: mesmo desenho do ícone (aro verde-água, tela de vidro, anéis, ponto âmbar) */
+.brand i,.brand-sonar{background:none!important;border-radius:0!important}
+.face{background:linear-gradient(180deg,#8CFFEA 0%,#22C7A9 35%,#0B7F6C 75%,#05473D 100%)!important;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 5px 12px rgba(0,0,0,.6)!important}
+.face::before{content:'';position:absolute;inset:5px;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle at 70% 29%,#FFF3C4 0 3.5%,#FFB547 4.5% 7%,rgba(255,181,71,.38) 8% 12.5%,transparent 13.5%),
+ radial-gradient(circle,#B8FFF1 0 6%,transparent 7% 23%,rgba(53,224,194,.4) 23% 25.5%,transparent 25.5% 48%,rgba(53,224,194,.4) 48% 50.5%,transparent 50.5% 73%,rgba(53,224,194,.4) 73% 75.5%,transparent 75.5%),
+ linear-gradient(transparent calc(50% - .5px),rgba(53,224,194,.25) 0 calc(50% + .5px),transparent 0),
+ linear-gradient(90deg,transparent calc(50% - .5px),rgba(53,224,194,.25) 0 calc(50% + .5px),transparent 0),
+ radial-gradient(circle at 50% 40%,#0F4A47,#082A2E 60%,#03121A);
+ box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.55),inset 0 0 10px rgba(0,0,0,.6)}
+.face.won::before{background:radial-gradient(circle,#C9FFE0 0 6%,transparent 7% 23%,rgba(110,231,160,.5) 23% 25.5%,transparent 25.5% 48%,rgba(110,231,160,.5) 48% 50.5%,transparent 50.5% 73%,rgba(110,231,160,.45) 73% 75.5%,transparent 75.5%),radial-gradient(circle at 50% 40%,#1F6A4A,#06200F 72%)}
+.face.lost::before{background:radial-gradient(circle,#FFE1DC 0 6%,transparent 7% 23%,rgba(255,138,122,.5) 23% 25.5%,transparent 25.5% 48%,rgba(255,138,122,.5) 48% 50.5%,transparent 50.5% 73%,rgba(255,138,122,.45) 73% 75.5%,transparent 75.5%),radial-gradient(circle at 50% 40%,#6A2018,#210806 72%)}
+.face .sweep{inset:5px!important;background:conic-gradient(from 0deg,rgba(53,224,194,0) 0deg,rgba(53,224,194,0) 190deg,rgba(53,224,194,.16) 270deg,rgba(53,224,194,.62) 350deg,rgba(210,255,246,.95) 357.5deg,rgba(53,224,194,0) 360deg)!important}
+.face::after{inset:5px!important;background:linear-gradient(160deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,0) 45%)!important}
+.face.won .sweep,.face.lost .sweep{display:none}
+.face svg{z-index:1}
+@media (max-width:860px){.face::before,.face .sweep,.face::after{inset:3px!important}}
+@media (prefers-reduced-motion:reduce){.face .sweep{animation-duration:6s!important}}
+</style>
 </head>
 <body>
 
@@ -61,7 +81,7 @@ a{color:inherit}
 </style>
 <div class="page">
 <header class="top">
-  <a class="brand" href="index.html"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-6"/></svg></i>Jogos Fácil</a>
+  <a class="brand" href="index.html"><i aria-hidden="true"><img src="icone.svg" alt="" width="32" height="32" style="width:100%;height:100%;display:block"></i>Jogos Fácil</a>
   <span class="mday" id="mday"></span>
   <div class="tr">
     <p class="day" id="day"><b>Diário #1</b> · próximos desafios em <span class="cd" id="cd">--:--:--</span></p>
