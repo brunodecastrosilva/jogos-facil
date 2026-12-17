@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#07131C"/><path d="M32 32L32 9A23 23 0 0 1 52 20.5Z" fill="#35E0C2" opacity=".35"/><circle cx="32" cy="32" r="23" fill="none" stroke="#35E0C2" stroke-width="3.5" opacity=".55"/><circle cx="32" cy="32" r="13" fill="none" stroke="#35E0C2" stroke-width="3.5" opacity=".8"/><circle cx="44" cy="22" r="5" fill="#FFB547"/><circle cx="32" cy="32" r="4" fill="#35E0C2"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<path d="M128 72V38A20 20 0 0 1 148 18H166" fill="none" stroke="#FFB13B" stroke-width="26"/>
+<path d="M88 71H175V118H78Z" fill="#0E8F79" stroke="#0E8F79" stroke-width="8" stroke-linejoin="round"/>
+<path d="M11 121H28L50 148V216L28 243H11Z" fill="#14B89C" stroke="#14B89C" stroke-width="12" stroke-linejoin="round"/>
+<path d="M90 113H182A69 69 0 0 1 182 251H90C60 251 44 225 44 182C44 139 60 113 90 113Z" fill="#14B89C"/>
+<circle cx="93.5" cy="182" r="26.5" fill="#FFFFFF"/><circle cx="170.5" cy="182" r="26.5" fill="#FFFFFF"/></svg>
