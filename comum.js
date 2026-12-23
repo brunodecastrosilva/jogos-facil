@@ -10,8 +10,7 @@ const CURTO = { facil: 'Fácil', medio: 'Médio', dificil: 'Difícil', expert: '
 const JOGOS = [
   { id: 'minas', nome: 'Minas Fácil', curto: 'Minas', page: 'minas.html', pre: 'minas-facil:' },
   { id: 'frota', nome: 'Frota Fácil', curto: 'Frota', page: 'frota.html', pre: 'frota-facil:' },
-  { id: 'eco', nome: 'Eco', curto: 'Eco', page: 'eco.html', pre: 'eco:' },
-  { id: 'eco2', nome: 'Eco 2', curto: 'Eco 2', page: 'eco2.html', pre: 'eco2:' }
+  { id: 'eco', nome: 'Eco', curto: 'Eco', page: 'eco.html', pre: 'eco:' }
 ];
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
@@ -123,7 +122,7 @@ function proximo(id, lv) {
   const feito = (g, l) => { const s = loja(g.pre).get('diario-' + l); return !!(s && s.hist && s.hist[key]); };
   for (let j = 1; j < 4; j++) { const l = ORD[(li + j) % 4]; if (!feito(JOGOS[gi], l)) return { lv: l, nome: 'Próximo: ' + NOME[l] }; }
   for (let k = 1; k < JOGOS.length; k++) { const g = JOGOS[(gi + k) % JOGOS.length]; for (const l of ORD) if (!feito(g, l)) return { href: g.page + '#diario-' + l, nome: 'Próximo: ' + g.curto + ' · ' + NOME[l] }; }
-  return { href: 'index.html', nome: 'Tudo feito hoje · Início' };
+  return { href: 'index.html', nome: 'Voltar ao Início' };
 }
 
 /* ====================== Casca e controle dos jogos ====================== */
@@ -229,8 +228,8 @@ function resultado() {
   corpo.innerHTML = '<p class="dres">' + r.frase + '</p>' + (r.trilha ? '<p class="trail" aria-hidden="true">' + r.trilha + '</p>' : '') + '<div class="st4">' + r.quadros.map((x) => '<div class="stb"><b>' + x[0] + '</b><span>' + x[1] + '</span></div>').join('') + '</div><p class="nxt"></p><div class="man"></div>';
   const cd = () => { $('.nxt', corpo).innerHTML = key !== dayKey() ? 'O ' + J.obj + ' novo já está disponível. Feche esta janela para jogar.' : 'Próximo ' + J.obj + ' em <b>' + falta() + '</b>'; };
   janela({ titulo: 'Diário #' + dayNum(key) + ' · ' + NOME[dlv], sub: dayLong(key), corpo, acoes: [
-    { nome: 'Compartilhar', cls: 'pri', faz: (b) => compartilhar(b, J.nome + ' · ' + NOME[dlv] + ' #' + dayNum(key) + ' · ' + dayLabel(key) + '\n' + r.texto + (r.seq > 1 ? '\n🔥 ' + r.seq + ' dias seguidos' : ''), $('.man', corpo)) },
-    { nome: nx.nome, cls: 'sec', faz() { fecharJanela(); if (nx.lv) { abrirDia(nx.lv); ir('dia'); } else location.href = nx.href; } }] });
+    { nome: nx.nome, cls: 'go', faz() { fecharJanela(); if (nx.lv) { abrirDia(nx.lv); ir('dia'); } else location.href = nx.href; } },
+    { nome: 'Compartilhar', cls: 'sec', faz: (b) => compartilhar(b, J.nome + ' · ' + NOME[dlv] + ' #' + dayNum(key) + ' · ' + dayLabel(key) + '\n' + r.texto + (r.seq > 1 ? '\n🔥 ' + r.seq + ' dias seguidos' : ''), $('.man', corpo)) }] });
   cd(); contaT = setInterval(cd, 1000);
 }
 // Chamado pelo jogo no fim do Diário: marca o nível e abre o resultado depois da animação.

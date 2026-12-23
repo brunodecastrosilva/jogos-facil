@@ -14,6 +14,7 @@ const CFG = {
 };
 const SDK = 'https://www.gstatic.com/firebasejs/11.0.2/';
 const LV = '(facil|medio|dificil|expert)';
+// O Eco 2 saiu do site; o prefixo eco2 continua aqui só para não apagar da conta o que já foi jogado.
 const SYNC = new RegExp('^(minas-facil|frota-facil|eco|eco2):(diario-' + LV + '|recordes|dia-' + LV + ')$');
 const MT_KEY = 'jogos-facil:sync-mt';
 
