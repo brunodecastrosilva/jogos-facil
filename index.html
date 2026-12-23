@@ -2,340 +2,208 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; connect-src https://*.googleapis.com https://jogos-facil.firebaseapp.com; frame-src https://jogos-facil.firebaseapp.com https://accounts.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.googleusercontent.com; worker-src blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Jogos Fácil</title>
-<meta name="claude:search" content="Página inicial no estilo de catálogo de streaming, com um destaque grande no alto e uma fileira de capas de jogos embaixo. Reúne quebra-cabeças de lógica diários no visual de sonar: Minas Fácil (campo minado), Frota Fácil (batalha naval solitária), Eco e Eco 2 (caça a submarinos por pulsos de sonar). Cada jogo tem um desafio por dia em quatro níveis, como Wordle e Term.ooo.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400..700&family=Atkinson+Hyperlegible+Next:wght@400..800&display=swap">
-<style>
-/* VOICE: noite no mar, calmo e convidativo, como abrir um catálogo de streaming.
-   IDEA: catálogo de streaming — um jogo em destaque ocupa a tela, a fileira de capas embaixo troca o destaque.
-   PICTURE: a capa do jogo em destaque, em tela cheia, desenhada com os próprios blocos do jogo.
-   COLOUR and TYPE: mar profundo #07131C, verde sonar #35E0C2 e uma cor por jogo; Atkinson Hyperlegible Next e Mono.
-   LAYOUT: tudo numa tela só — barra no alto, destaque no meio, fileira de quatro capas embaixo. */
-:root{color-scheme:dark;--bg:#07131C;--bar:#0A1B27;--surface:#0E2130;--deep:#06141C;--ink:#E6F3F5;--muted:#9BB7C2;--line:#1E3D50;--line2:#5C8296;--accent:#35E0C2;--accent-ink:#04201B;--amber:#FFB547;--bad:#FF8A7A;--tint:#35E0C2;--font:'Atkinson Hyperlegible Next',system-ui,sans-serif;--num:'Atkinson Hyperlegible Mono',ui-monospace,monospace}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);overflow-x:clip}
-a{color:inherit}
-:focus-visible{outline:3px solid #fff;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.ml{display:none}.mday{display:none}
-@media(max-width:760px){
-  .hero,.row,#copy,.day{display:none!important}
-  .top{position:static;height:52px;border-bottom:1px solid var(--line);background:var(--bar)}
-  .brand{font-size:17px}.brand i{width:28px;height:28px}
-  .mday{display:inline}
-  .mday{font:700 14px/1 var(--num);color:var(--muted)}
-  .ml{display:flex;flex-direction:column;gap:18px;padding:16px 12px 28px}
-  .mg h2{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 8px;font:800 18px/1.2 var(--font)}
-  .mg h2 a{font:700 14px/1 var(--font);color:var(--muted);text-decoration:none;padding:6px 0}
-  .mg .lv4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-  .ml a.lx{display:flex;flex-direction:column;gap:3px;padding:9px 8px;border-radius:12px;background:var(--surface);border:1px solid var(--line);text-decoration:none}
-  .ml a.lx b{font-size:13px}
-  .ml a.lx span{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ml a.lx span.won{color:var(--accent)}.ml a.lx span.lost{color:var(--bad)}.ml a.lx span.play{color:var(--amber)}
-}
-</style>
+<meta name="description" content="Quebra-cabeças de lógica diários: campo minado sem chute, batalha naval solitária e caça a submarinos pelo sonar. Um desafio por dia em quatro níveis.">
+<meta property="og:title" content="Jogos Fácil"><meta property="og:description" content="Quebra-cabeças de lógica diários: campo minado sem chute, batalha naval solitária e caça a submarinos pelo sonar. Um desafio por dia em quatro níveis."><meta property="og:type" content="website"><meta property="og:image" content="https://brunodecastrosilva.github.io/jogos-facil/icone-512.png">
+<meta name="theme-color" content="#0A1B27">
+<link rel="preload" href="fontes/next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="comum.css?v=20261222">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="icon" href="icone-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#07131C">
-<style id="sonar-padrao">
-/* Sonar padrão do site: mesmo desenho do ícone (aro verde-água, tela de vidro, anéis, ponto âmbar) */
-.brand i,.brand-sonar{background:none!important;border-radius:0!important}
-.face{background:linear-gradient(180deg,#8CFFEA 0%,#22C7A9 35%,#0B7F6C 75%,#05473D 100%)!important;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 5px 12px rgba(0,0,0,.6)!important}
-.face::before{content:'';position:absolute;inset:5px;border-radius:50%;pointer-events:none;
- background:radial-gradient(circle at 70% 29%,#FFF3C4 0 3.5%,#FFB547 4.5% 7%,rgba(255,181,71,.38) 8% 12.5%,transparent 13.5%),
- radial-gradient(circle,#B8FFF1 0 6%,transparent 7% 23%,rgba(53,224,194,.4) 23% 25.5%,transparent 25.5% 48%,rgba(53,224,194,.4) 48% 50.5%,transparent 50.5% 73%,rgba(53,224,194,.4) 73% 75.5%,transparent 75.5%),
- linear-gradient(transparent calc(50% - .5px),rgba(53,224,194,.25) 0 calc(50% + .5px),transparent 0),
- linear-gradient(90deg,transparent calc(50% - .5px),rgba(53,224,194,.25) 0 calc(50% + .5px),transparent 0),
- radial-gradient(circle at 50% 40%,#0F4A47,#082A2E 60%,#03121A);
- box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.55),inset 0 0 10px rgba(0,0,0,.6)}
-.face.won::before{background:radial-gradient(circle,#C9FFE0 0 6%,transparent 7% 23%,rgba(110,231,160,.5) 23% 25.5%,transparent 25.5% 48%,rgba(110,231,160,.5) 48% 50.5%,transparent 50.5% 73%,rgba(110,231,160,.45) 73% 75.5%,transparent 75.5%),radial-gradient(circle at 50% 40%,#1F6A4A,#06200F 72%)}
-.face.lost::before{background:radial-gradient(circle,#FFE1DC 0 6%,transparent 7% 23%,rgba(255,138,122,.5) 23% 25.5%,transparent 25.5% 48%,rgba(255,138,122,.5) 48% 50.5%,transparent 50.5% 73%,rgba(255,138,122,.45) 73% 75.5%,transparent 75.5%),radial-gradient(circle at 50% 40%,#6A2018,#210806 72%)}
-.face .sweep{inset:5px!important;background:conic-gradient(from 0deg,rgba(53,224,194,0) 0deg,rgba(53,224,194,0) 190deg,rgba(53,224,194,.16) 270deg,rgba(53,224,194,.62) 350deg,rgba(210,255,246,.95) 357.5deg,rgba(53,224,194,0) 360deg)!important}
-.face::after{inset:5px!important;background:linear-gradient(160deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,0) 45%)!important}
-.face.won .sweep,.face.lost .sweep{display:none}
-.face svg{z-index:1}
-@media (max-width:860px){.face::before,.face .sweep,.face::after{inset:3px!important}}
-@media (prefers-reduced-motion:reduce){.face .sweep{animation-duration:6s!important}}
+<style>
+/* Início: um jogo em destaque ocupa a tela e a fileira de capas embaixo troca o destaque. As capas usam os blocos de verdade dos jogos. */
+:root{--tint:#35E0C2;--lado:clamp(16px,3.2vw,48px)}
+.hp{height:100%;height:100dvh;min-height:480px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.ht{position:relative;z-index:3;flex:none;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--lado)}
+.ht .brand{margin:0;padding:0;overflow:visible}
+.tr{display:flex;align-items:center;gap:12px}.tr .btn{background:rgba(6,20,28,.82)}
+.day{margin:0;height:44px;display:flex;align-items:center;gap:.3em;padding:0 14px;border-radius:14px;background:rgba(6,20,28,.82);border:1px solid var(--line);font-size:14px;color:var(--muted);white-space:nowrap}.day b{color:var(--ink)}.cd{font:700 15px/1 var(--num);color:var(--ink);font-variant-numeric:tabular-nums}
+/* Destaque */
+.hero{position:relative;flex:1;min-height:0;padding:0 var(--lado);display:flex;align-items:center}
+.art{position:absolute;inset:-64px 0 -30% 0;z-index:0;container-type:size;overflow:hidden;background:radial-gradient(ellipse at 72% 38%,#123A47,var(--bg) 70%);-webkit-mask-image:linear-gradient(90deg,transparent 30%,rgba(0,0,0,.35) 46%,#000 66%),linear-gradient(#000 60%,transparent 96%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 30%,rgba(0,0,0,.35) 46%,#000 66%),linear-gradient(#000 60%,transparent 96%);mask-composite:intersect}
+.art .bd{--cs:max(calc(4.55cqw - 4px),calc(8.6cqh - 4px));position:absolute;right:-1.5cqw;top:-1cqh}
+.art.fade{animation:af .5s ease-out}@keyframes af{from{opacity:0;transform:scale(1.03)}}
+.hc{position:relative;z-index:2;width:min(600px,100%)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.tag{padding:4px 10px;border-radius:8px;font-weight:700;font-size:13px;background:rgba(155,183,194,.16)}.tag.hot{background:var(--tint);color:#04121A}
+.hc h1{margin:0;font:800 clamp(40px,min(6.2vw,11vh),88px)/1 var(--font);letter-spacing:-.01em}
+.hc .desc{margin:min(12px,1.6vh) 0 0;font-size:clamp(15px,min(1.25vw,2.4vh),19px);color:#CFE2E8;max-width:54ch}
+.lvl{margin:min(18px,2.4vh) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:560px}
+.lb{display:flex;flex-direction:column;gap:2px;padding:min(10px,1.3vh) 12px;border-radius:12px;background:rgba(6,20,28,.82);border:1px solid var(--line);text-decoration:none;transition:border-color .15s,background .15s}
+.lb b{font-size:15px}.lb span,.lx span{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb .s-won,.lx .s-won{color:var(--accent)}.lb .s-lost,.lx .s-lost{color:var(--bad)}.lb .s-play,.lx .s-play{color:var(--start)}
+.acts{margin:min(18px,2.4vh) 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.acts .btn{min-height:50px;padding:8px 22px;font-size:17px}
+/* Fileira de capas */
+.row{position:relative;z-index:2;flex:none;padding:clamp(10px,2vh,22px) var(--lado) clamp(16px,2.8vh,30px)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
+.card{position:relative;height:clamp(104px,21vh,230px);padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--bg);text-align:left;container-type:size;box-shadow:0 0 0 1px var(--line),0 8px 20px rgba(0,0,0,.45);transition:transform .22s cubic-bezier(.2,.8,.3,1),box-shadow .22s}
+.card .bd{--cs:max(calc(8.6cqw - 4px),calc(17cqh - 4px));position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);pointer-events:none}
+.card[aria-pressed="true"]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--tint)}
+.card::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,12,18,.94) 4%,rgba(4,12,18,.35) 48%,rgba(4,12,18,0) 80%)}
+.ct{position:absolute;z-index:1;left:14px;right:14px;bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ct b{font:800 clamp(16px,1.35vw,21px)/1.1 var(--font)}
+.dots{display:flex;gap:5px;flex:none}.dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.24)}.dots .s-won{background:var(--accent)}.dots .s-lost{background:var(--bad)}.dots .s-play{background:var(--start)}
+.nw{position:absolute;z-index:1;top:10px;left:10px;padding:3px 8px;border-radius:6px;background:var(--start);color:var(--start-ink);font-weight:800;font-size:12px}
+@media(hover:hover){.lb:hover{border-color:var(--tint);background:var(--surface)}.card:hover{transform:scale(1.04);z-index:2}}
+@media(max-aspect-ratio:1){.hero{align-items:flex-end;padding-bottom:10px}.art{-webkit-mask-image:linear-gradient(#000 38%,transparent 62%);mask-image:linear-gradient(#000 38%,transparent 62%);-webkit-mask-composite:initial;mask-composite:initial}.cards{grid-template-columns:1fr 1fr}.card{height:16vh}}
+@media(max-height:560px){.hc .desc{display:none}}@media(max-width:1180px){.day span{display:none}}
+/* Capas: detalhes de cada jogo */
+.bd.capa{--gp:4px;grid-template-columns:repeat(18,var(--cs))}.capa .c{cursor:inherit}
+.capa .hit svg{animation:none}.capa .rg{outline:2px solid #FFE14D;outline-offset:-2px;background:linear-gradient(rgba(255,225,77,.3),rgba(255,225,77,.3)),var(--bloco)}
+.capa .q{position:absolute;border:3px dashed #FFE14D;border-radius:calc(var(--rx) + 3px);background:rgba(255,225,77,.12);z-index:2;box-shadow:0 0 24px rgba(255,225,77,.25)}
+.man{position:fixed;right:16px;top:72px;z-index:9;width:min(420px,calc(100% - 32px));padding:16px;border-radius:18px;background:var(--surface);border:1px solid var(--line2);box-shadow:0 16px 40px rgba(0,0,0,.6)}.man:empty{display:none}.man .nxt{margin:0;font-size:14px;color:var(--muted)}
+/* Celular: só a lista do Diário */
+.ml,.mday{display:none}
+@media(max-width:600px),(max-height:500px){
+body{height:auto}.hp{height:auto;min-height:100dvh;overflow:visible}
+.hero,.row,.day{display:none}
+.ht{position:sticky;top:0;height:52px;padding:0 max(12px,env(safe-area-inset-left));background:var(--bar);border-bottom:1px solid var(--line)}
+.ht .brand{font-size:17px}.ht .brand img{width:28px;height:28px}
+.tr{gap:4px}.tr .btn{width:44px;padding:0;border:0;background:none}.tr .btn>span{display:none}
+.mday{display:inline;font:700 14px/1 var(--num);color:var(--muted);margin-right:4px}
+.ml{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px 24px;width:100%;max-width:900px;margin:0 auto;padding:16px max(12px,env(safe-area-inset-right)) 28px max(12px,env(safe-area-inset-left))}
+.mg h2{display:flex;align-items:center;justify-content:space-between;margin:0 0 4px;font:800 18px/1.2 var(--font)}.mg h2 a{display:flex;align-items:center;min-height:44px;margin:-6px 0;padding:0 4px 0 20px;font:700 14px/1 var(--font);color:var(--muted);text-decoration:none}
+.lv4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.lx{display:flex;flex-direction:column;gap:4px;min-height:56px;padding:10px 8px;border-radius:12px;background:var(--surface);border:1px solid var(--line);text-decoration:none}.lx b{font-size:13.5px;line-height:1.2}.lx span{font-size:12px;line-height:1.2}}
+.d1{color:#FF4747;text-shadow:0 0 10px rgba(255,71,71,.7)}.d2{color:#FF8038;text-shadow:0 0 8px rgba(255,128,56,.55)}.d3{color:#FFB52E}.d4{color:#FFE14D}.d5{color:#B4E66E}.d6{color:#86E3CB}.d7{color:#A9DFF5}
 </style>
+<script src="comum.js?v=20261222"></script>
 </head>
 <body>
-
-<style>
-.page{height:100vh;min-height:620px;display:flex;flex-direction:column}
-.top{position:relative;z-index:3;flex:none;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(16px,3.2vw,48px);background:linear-gradient(180deg,rgba(4,12,18,.92),rgba(4,12,18,0))}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 20px/1 var(--num);white-space:nowrap}
-.brand i{width:32px;height:32px;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center}
-.tr{display:flex;align-items:center;gap:16px}
-.day{font-size:14px;color:var(--muted);white-space:nowrap}
-.day b{color:var(--ink)}.day .cd{font:700 15px/1 var(--num);color:var(--ink);font-variant-numeric:tabular-nums}
-.btn{height:44px;padding:0 16px;border-radius:12px;border:2px solid transparent;font:700 15px/1 var(--font);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
-.btn.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:var(--ink)}
-.btn.ghost:hover{background:rgba(255,255,255,.16)}
-.btn:disabled{opacity:.4;cursor:default}
-.man{position:fixed;right:clamp(16px,3.2vw,48px);top:72px;z-index:9;width:min(420px,calc(100% - 32px));padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line2);box-shadow:0 16px 40px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:10px}.man p{margin:0;font-size:14px;color:var(--muted)}.man textarea{width:100%;min-height:130px;padding:10px;border-radius:10px;border:2px solid var(--line2);background:#04121A;color:var(--ink);font:600 14px/1.45 var(--num);resize:none}
-@media(max-width:760px){.day{display:none}}
-</style>
-<div class="page">
-<header class="top">
-  <a class="brand" href="index.html"><i aria-hidden="true"><img src="icone.svg" alt="" width="32" height="32" style="width:100%;height:100%;display:block"></i>Jogos Fácil</a>
-  <span class="mday" id="mday"></span>
+<div class="hp">
+<header class="ht">
+  <a class="brand" href="index.html"><img src="icone.svg" alt="" width="32" height="32"><span>Jogos Fácil</span></a>
   <div class="tr">
-    <p class="day" id="day"><b>Diário #1</b> · próximos desafios em <span class="cd" id="cd">--:--:--</span></p>
-    <button class="btn ghost" id="copy" disabled aria-label="Copiar resultados de hoje"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span id="copy-t">Copiar resultados de hoje</span></button>
+    <p class="day"><b id="dn"></b><span> · próximos desafios em </span> <span class="cd" id="cd" style="display:inline"></span></p>
+    <span class="mday" id="mday"></span>
+    <button class="btn ghost" id="copy" type="button" aria-label="Compartilhar os resultados de hoje" title="Compartilhar os resultados de hoje" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5L12 3.5l4 4M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"/></svg><span id="copy-t">Compartilhar</span></button>
+    <button class="btn ghost" id="jf-ib" type="button" data-conta></button>
   </div>
 </header>
-
-<style>
-.hero{position:relative;flex:1;min-height:0;margin-top:-64px;padding:96px clamp(16px,3.2vw,48px) 20px;display:flex;align-items:center;overflow:hidden}
-.art{position:absolute;inset:0;z-index:0}
-.art svg{width:100%;height:100%;display:block}
-.art.fade{animation:af .5s ease-out}
-@keyframes af{from{opacity:0;transform:scale(1.03)}}
-.hero::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--bg) 0%,rgba(7,19,28,.94) 30%,rgba(7,19,28,.55) 58%,rgba(7,19,28,.15) 100%)}
-.hero::after{content:'';position:absolute;inset:auto 0 0 0;height:38%;z-index:1;background:linear-gradient(0deg,var(--bg),rgba(7,19,28,0))}
-.hc{position:relative;z-index:2;width:min(620px,100%)}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
-.tag{padding:4px 10px;border-radius:8px;font-weight:800;font-size:13px;background:rgba(255,255,255,.1);color:var(--ink)}
-.tag.hot{background:var(--tint);color:#04121A}
-.hc h1{margin:0;font:800 clamp(44px,6.4vw,88px)/.98 var(--font);letter-spacing:-.01em;text-wrap:balance}
-.hc .desc{margin:12px 0 0;font-size:clamp(16px,1.25vw,19px);color:#CFE2E8;max-width:56ch}
-.lvl{margin:18px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:560px}
-.lb{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:12px;background:rgba(6,20,28,.78);border:1px solid var(--line);text-decoration:none;transition:border-color .15s,background .15s}
-.lb:hover{border-color:var(--tint);background:rgba(14,33,48,.9)}
-.lb b{font-size:15px}
-.lb span{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
-.lb .won{color:var(--accent)}.lb .lost{color:var(--bad)}.lb .play{color:var(--amber)}
-.acts{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:10px}
-.btn.play{height:52px;padding:0 24px;font-size:17px;background:#fff;color:#04121A}
-.btn.play:hover{background:#D9F2F0}
-.btn.more{height:52px;padding:0 22px;font-size:17px;background:rgba(92,130,150,.45);color:var(--ink)}
-.btn.more:hover{background:rgba(92,130,150,.65)}
-@media(max-width:560px){.lvl{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<section class="hero" aria-labelledby="h-t">
+<main class="hero" aria-labelledby="h-t">
   <div class="art" id="art" aria-hidden="true"></div>
   <div class="hc">
     <p class="tags" id="h-tags"></p>
-    <h1 id="h-t">Minas Fácil</h1>
+    <h1 id="h-t"></h1>
     <p class="desc" id="h-d"></p>
     <div class="lvl" id="h-l" role="group" aria-label="Diário de hoje por nível"></div>
-    <div class="acts">
-      <a class="btn play" id="h-go" href="#"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg><span id="h-go-t">Jogar o Diário</span></a>
-      <a class="btn more" id="h-free" href="#">Modo livre</a>
-    </div>
+    <div class="acts"><a class="btn go" id="h-go" href="#"></a><a class="btn ghost" id="h-free" href="#">Modo livre</a></div>
   </div>
-</section>
-
-<style>
-.row{position:relative;z-index:2;flex:none;padding:0 clamp(16px,3.2vw,48px) clamp(16px,2.6vh,28px)}
-.row h2{margin:0 0 10px;font:800 20px/1.2 var(--font)}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
-.card{position:relative;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--surface);cursor:pointer;aspect-ratio:16/9;max-height:24vh;width:100%;text-align:left;box-shadow:0 8px 20px rgba(0,0,0,.45);transition:transform .22s cubic-bezier(.2,.8,.3,1),box-shadow .22s}
-.card:hover,.card:focus-visible{transform:scale(1.05);z-index:2;box-shadow:0 16px 34px rgba(0,0,0,.6)}
-.card[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:3px}
-.card svg{position:absolute;inset:0;width:100%;height:100%}
-.card .cv{position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,12,18,.92) 0%,rgba(4,12,18,.25) 55%,rgba(4,12,18,0) 100%)}
-.card .ct{position:absolute;left:12px;right:12px;bottom:10px;display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
-.card b{font:800 clamp(16px,1.35vw,21px)/1.1 var(--font);color:#fff}
-.dots{display:flex;gap:5px;flex:none}
-.dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.22)}
-.dots i.won{background:var(--accent)}.dots i.lost{background:var(--bad)}.dots i.play{background:var(--amber)}
-.card .nw{position:absolute;top:10px;left:10px;padding:3px 8px;border-radius:6px;background:var(--amber);color:#2A1800;font-weight:800;font-size:12px}
-@media(max-width:760px){
-  .page{height:auto;min-height:0}
-  .top{position:sticky;top:0;height:56px;background:rgba(4,12,18,.96);border-bottom:1px solid var(--line)}
-  #copy{width:44px;padding:0;justify-content:center}#copy-t{display:none}#copy.done{color:var(--accent);border-color:var(--accent)}
-  .hero{margin-top:0;padding:22px 16px 18px;align-items:flex-start;min-height:0}
-  .hero::before{background:linear-gradient(180deg,rgba(7,19,28,.5) 0%,rgba(7,19,28,.9) 45%,var(--bg) 100%)}
-  .hero::after{display:none}
-  .tags{flex-wrap:nowrap;overflow:hidden;margin-bottom:8px}.tag{white-space:nowrap}
-  .hc h1{font-size:42px}
-  .hc .desc{display:none}
-  .lvl{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:14px}
-  .lb{padding:8px 10px}
-  .acts{margin-top:14px;gap:8px}
-  .btn.play,.btn.more{height:46px;padding:0 14px;font-size:15px}
-  .row{padding:0 16px 20px}
-  .row h2{font-size:18px;margin-bottom:8px}
-  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .card{max-height:none;aspect-ratio:16/10}
-  .card:hover{transform:none}
-  .card b{font-size:16px}
-  .dots i{width:8px;height:8px}
-}
-</style>
+</main>
 <section class="ml" id="ml" aria-label="Diário de hoje"></section>
-<section class="row" aria-labelledby="r-t">
-  <h2 id="r-t">Jogos</h2>
-  <div class="cards" id="cards"></div>
-</section>
+<section class="row" aria-label="Jogos"><div class="cards" id="cards"></div></section>
 </div>
-
+<div class="man" id="man"></div><p class="toast" id="toast" role="status" hidden></p>
 <script>
+'use strict';
 {
-const ORD = ['facil', 'medio', 'dificil', 'expert'];
-const NOME = { facil: 'Fácil', medio: 'Médio', dificil: 'Difícil', expert: 'Especialista' };
-const INICIO = Date.UTC(2026, 11, 9);
-const dd2 = (v) => String(v).padStart(2, '0');
-const dayKey = (d) => { d = d || new Date(); return d.getFullYear() + '-' + dd2(d.getMonth() + 1) + '-' + dd2(d.getDate()); };
-const dayNum = (k) => { const p = k.split('-').map(Number); return Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - INICIO) / 864e5) + 1; };
-const prevKey = (k) => { const p = k.split('-').map(Number), d = new Date(Date.UTC(p[0], p[1] - 1, p[2] - 1)); return d.getUTCFullYear() + '-' + dd2(d.getUTCMonth() + 1) + '-' + dd2(d.getUTCDate()); };
-const get = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
-const set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* só na memória */ } };
-const fmtS = (t) => Math.floor(t / 60) + ':' + dd2(t % 60);
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const { $, $$, ORD, NOME, CURTO, JOGOS } = JF, dados = JF.loja(''), W = 18, H = 11;
+document.body.insertAdjacentHTML('afterbegin', JF.SIMBOLOS); $('#jf-ib').innerHTML = JF.IC.google + '<span>Entrar</span>';
 
-/* ---------- capas: cada jogo desenhado com os próprios blocos ---------- */
-const TILE = (x, y, s, fill) => '<rect x="' + x + '" y="' + y + '" width="' + s + '" height="' + s + '" rx="' + (s * .18).toFixed(1) + '" fill="' + fill + '"/>';
-function grid(cols, rows, s, g, x0, y0, f) { let o = ''; for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) o += f(c, r, x0 + c * (s + g), y0 + r * (s + g), s); return o; }
-const DEFS = '<defs><linearGradient id="kb" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#3F7898"/><stop offset=".55" stop-color="#285570"/><stop offset="1" stop-color="#1D4259"/></linearGradient><linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1F7F7"/><stop offset=".3" stop-color="#A9C0C7"/><stop offset=".7" stop-color="#5E7C87"/><stop offset="1" stop-color="#223945"/></linearGradient><radialGradient id="sea" cx=".7" cy=".4" r=".9"><stop offset="0" stop-color="#123A47"/><stop offset="1" stop-color="#05121A"/></radialGradient></defs>';
-const NUMC = ['#A9DFF5', '#86E3CB', '#B4E66E', '#FFE14D', '#FFB52E'];
-function artMinas() {
-  const open = (c, r) => (c - 7) * (c - 7) + (r - 3.5) * (r - 3.5) < 9;
-  return grid(16, 9, 18, 2, 0, 0, (c, r, x, y, s) => {
-    if (c === 11 && r === 5) return TILE(x, y, s, '#4A130B') + '<circle cx="' + (x + 9) + '" cy="' + (y + 9) + '" r="5" fill="url(#st)"/>' + [0, 45, 90, 135].map((a) => '<rect x="' + (x + 8) + '" y="' + (y + 1.5) + '" width="2" height="15" rx="1" fill="#A66941" transform="rotate(' + a + ' ' + (x + 9) + ' ' + (y + 9) + ')"/>').join('');
-    if (open(c, r)) { const n = (c * 7 + r * 3) % 9; return TILE(x, y, s, '#07141D') + (n < 4 ? '<text x="' + (x + 9) + '" y="' + (y + 13.5) + '" text-anchor="middle" font-family="Atkinson Hyperlegible Next,sans-serif" font-weight="800" font-size="12" fill="' + NUMC[n] + '">' + (n + 1) + '</text>' : ''); }
-    if ((c === 3 && r === 1) || (c === 12 && r === 2)) return TILE(x, y, s, 'url(#kb)') + '<path d="M' + (x + 7) + ' ' + (y + 4) + 'v11M' + (x + 7) + ' ' + (y + 4) + 'l7 2.5-7 2.5" stroke="#F03A2C" stroke-width="1.8" fill="#F03A2C"/>';
-    return TILE(x, y, s, 'url(#kb)');
-  });
-}
-function artFrota() {
-  const ships = [[2, 2, 4, 1], [9, 1, 1, 3], [12, 5, 3, 1], [4, 6, 1, 2], [7, 4, 2, 1], [14, 1, 1, 1], [1, 7, 1, 1]];
-  let o = grid(16, 9, 18, 2, 0, 0, (c, r, x, y, s) => TILE(x, y, s, '#07141D') + '<path d="M' + (x + 4) + ' ' + (y + 8) + 'q2.5-2.5 5 0t5 0M' + (x + 4) + ' ' + (y + 12) + 'q2.5-2.5 5 0t5 0" stroke="#2C6377" stroke-width="1.2" fill="none"/>');
-  ships.forEach(([c, r, w, h]) => { const x = c * 20 + 2.5, y = r * 20 + 2.5, W = w * 20 - 7, H = h * 20 - 7; o += '<rect x="' + x + '" y="' + y + '" width="' + W + '" height="' + H + '" rx="' + Math.min(W, H) / 2 + '" fill="url(#st)" stroke="rgba(255,255,255,.25)"/>'; });
-  for (let c = 0; c < 16; c++) o += '<text x="' + (c * 20 + 9) + '" y="-4" text-anchor="middle" font-size="9" fill="#9BB7C2">' + ((c * 3) % 5) + '</text>';
-  return o;
-}
-function artEco() {
-  const cx = 6, cy = 4, subs = [[11, 2], [3, 7], [14, 6]];
-  let o = grid(16, 9, 18, 2, 0, 0, (c, r, x, y, s) => {
-    const d = Math.max(Math.abs(c - cx), Math.abs(r - cy));
-    if (subs.some(([a, b]) => a === c && b === r)) return TILE(x, y, s, '#0F4A45') + '<rect x="' + (x + 3) + '" y="' + (y + 8) + '" width="12" height="5" rx="2.5" fill="url(#st)"/><rect x="' + (x + 7.5) + '" y="' + (y + 5) + '" width="3" height="4" rx="1" fill="url(#st)"/>';
-    if (d === 0) return TILE(x, y, s, '#07141D') + '<text x="' + (x + 9) + '" y="' + (y + 13.5) + '" text-anchor="middle" font-family="Atkinson Hyperlegible Next,sans-serif" font-weight="800" font-size="12" fill="#FFB52E">3</text>';
-    if (d < 3) return TILE(x, y, s, '#0A1E2A');
-    return TILE(x, y, s, 'url(#kb)');
-  });
-  [1, 2, 3].forEach((k) => { o += '<rect x="' + ((cx - k) * 20 - 2) + '" y="' + ((cy - k) * 20 - 2) + '" width="' + ((2 * k + 1) * 20 + 2) + '" height="' + ((2 * k + 1) * 20 + 2) + '" rx="6" fill="none" stroke="' + (k === 3 ? '#FFE14D' : '#9CF5E6') + '" stroke-opacity="' + (k === 3 ? .95 : .35) + '" stroke-width="' + (k === 3 ? 2 : 1.5) + '"/>'; });
-  return o;
-}
-function artEco2() {
-  const cx = 21, cy = 9, R = 4;
-  let o = grid(32, 18, 8, 2, 0, 0, (c, r, x, y, s) => {
-    const inside = Math.max(Math.abs(c - cx), Math.abs(r - cy)) <= R;
-    if (c === cx && r === cy) return '<rect x="' + x + '" y="' + y + '" width="' + s + '" height="' + s + '" rx="1.5" fill="#07141D"/>';
-    if (c === 18 && r === 7) return '<rect x="' + x + '" y="' + y + '" width="' + s + '" height="' + s + '" rx="1.5" fill="#35E0C2"/>';
-    return '<rect x="' + x + '" y="' + y + '" width="' + s + '" height="' + s + '" rx="1.5" fill="' + (inside ? '#2E6A8A' : (c < 9 && r > 9 ? '#0A1E2A' : '#1F4A63')) + '"/>';
-  });
-  o += '<rect x="' + ((cx - R) * 10 - 2) + '" y="' + ((cy - R) * 10 - 2) + '" width="' + ((2 * R + 1) * 10 + 2) + '" height="' + ((2 * R + 1) * 10 + 2) + '" rx="4" fill="rgba(255,225,77,.08)" stroke="#FFE14D" stroke-width="2" stroke-dasharray="5 3"/>';
-  o += '<text x="' + (cx * 10 + 4) + '" y="' + (cy * 10 + 7.5) + '" text-anchor="middle" font-family="Atkinson Hyperlegible Next,sans-serif" font-weight="800" font-size="9" fill="#FF8038">2</text>';
-  return o;
-}
-const svg = (inner, slice) => '<svg viewBox="-6 -14 332 200" preserveAspectRatio="xMidYMid ' + (slice ? 'slice' : 'slice') + '" aria-hidden="true">' + DEFS + '<rect x="-6" y="-14" width="332" height="200" fill="url(#sea)"/>' + inner + '</svg>';
-
-/* ---------- jogos ---------- */
-const GAMES = [
-  { id: 'minas', nome: 'Minas Fácil', page: 'minas.html', pre: 'minas-facil:', tint: '#FF8038', art: artMinas,
-    tags: ['Campo minado', 'Sem chute', 'Tempo'], desc: 'O clássico, sem chute. Abra os blocos, marque as bandeiras e delimite áreas onde você sabe quantas bombas há. Uma tentativa por dia em cada nível.' },
-  { id: 'frota', nome: 'Frota Fácil', page: 'frota.html', pre: 'frota-facil:', tint: '#A9C0C7', art: artFrota,
-    tags: ['Batalha naval solitária', 'Solução única', 'Tempo'], desc: 'Os números de cada linha e coluna dizem quantas partes de navio há ali. Marque navio e água e deduza onde está a frota inteira.' },
-  { id: 'eco', nome: 'Eco', page: 'eco.html', pre: 'eco:', tint: '#35E0C2', art: artEco,
-    tags: ['Original', 'Dedução', 'Pulsos'], desc: 'Cada pulso de sonar mostra a distância até o submarino mais próximo. Cruze os ecos e ache todos com o menor número de pulsos.' },
-  { id: 'eco2', nome: 'Eco 2', page: 'eco2.html', pre: 'eco2:', tint: '#FFE14D', art: artEco2, isNew: true,
-    tags: ['Em teste', 'Mar enorme', 'Pulsos'], desc: 'Um mar enorme. Você escolhe o raio do quadrado, e o bloco central diz quantos submarinos há dentro. Feche o cerco com o menor número de pulsos.' }
-];
-// Situação de hoje de um jogo e nível, lida do que cada jogo guarda neste navegador.
-function state(G, lv) {
-  const key = dayKey(), d = get(G.pre + 'dia-' + lv), s = get(G.pre + 'diario-' + lv) || {};
-  const h = (s.hist && s.hist[key]) || null;
-  const streak = (s.lastWin === key || s.lastWin === prevKey(key)) ? (s.streak || 0) : 0;
-  let st = 'new', txt = 'Jogar';
-  if (G.id === 'minas') {
-    if (h) { st = h.w ? 'won' : 'lost'; txt = h.w ? '✓ ' + fmtS(Math.floor((h.ms || 0) / 1000)) : 'Explodiu · ' + (h.p || 0) + '%'; }
-    else if (d && d.key === key && d.status === 'play') { st = 'play'; txt = 'Continuar'; }
-  } else if (G.id === 'frota') {
-    if (h) { st = 'won'; txt = '✓ ' + fmtS(h.t || 0); }
-    else if (d && d.key === key && !d.done && d.time > 0) { st = 'play'; txt = 'Continuar'; }
-  } else {
-    if (h) { st = 'won'; txt = '✓ ' + h.n + (h.n === 1 ? ' pulso' : ' pulsos'); }
-    else if (d && d.key === key && !d.done && d.pings && d.pings.length) { st = 'play'; txt = 'Continuar'; }
+/* ---------- Capas: cenas montadas com os mesmos blocos dos jogos ---------- */
+const bloco = (cls, dentro) => '<span class="c ' + cls + '">' + (dentro || '') + '</span>';
+const cena = (f, extra) => { let o = ''; for (let i = 0; i < W * H; i++) o += f(i % W, Math.floor(i / W)); return '<div class="bd capa">' + o + (extra || '') + '</div>'; };
+const longe = (a, b, c, d) => Math.max(Math.abs(a - c), Math.abs(b - d)), casa = (c, r) => c + ',' + r;
+const CENAS = {
+  minas() {
+    // Um campo de verdade: as bombas são fixas e os números saem delas.
+    const bombas = new Set(['6,1', '11,1', '13,3', '5,4', '12,5', '6,7', '9,8', '13,8', '3,2', '16,5', '2,6', '15,9', '8,0', '1,9']), marcas = new Set(['11,1', '12,5', '5,4']);
+    const conta = (c, r) => { let n = 0; for (let y = -1; y < 2; y++) for (let x = -1; x < 2; x++) if (bombas.has(casa(c + x, r + y))) n++; return n; }, abertos = new Set(), fila = [[9, 4]];
+    while (fila.length) { const [c, r] = fila.pop(), k = casa(c, r); if (c < 0 || r < 0 || c >= W || r >= H || abertos.has(k)) continue; abertos.add(k); if (!conta(c, r)) for (let y = -1; y < 2; y++) for (let x = -1; x < 2; x++) fila.push([c + x, r + y]); }
+    return cena((c, r) => { const k = casa(c, r), n = conta(c, r); return k === '13,3' ? bloco('o m bm', JF.MINA) : abertos.has(k) ? bloco('o' + (n ? ' n' + n : ''), n || '') : bloco('k', marcas.has(k) ? '<span class="fl">' + JF.FLAG + '</span>' : ''); });
+  },
+  frota() {
+    const navios = [[7, 3, 4, 0], [13, 2, 3, 1], [5, 5, 2, 1], [9, 6, 3, 0], [16, 5, 1, 0], [7, 8, 1, 0], [13, 8, 2, 0], [2, 3, 2, 0], [4, 1, 1, 0], [10, 1, 2, 0], [1, 7, 3, 0]], casco = {};
+    navios.forEach(([c, r, n, pe]) => { for (let j = 0; j < n; j++) { const a = j === 0, z = j === n - 1, v = 'calc(var(--gp)*-1)', p = [a ? '9%' : v, z ? '9%' : v], R = '99px'; casco[pe ? casa(c, r + j) : casa(c + j, r)] = n === 1 ? '<span class="hu hs" style="inset:11%;border-radius:50%"></span>' : '<span class="hu ' + (pe ? 'hv' : 'hh') + '" style="inset:' + (pe ? p[0] + ' 13% ' + p[1] : '13% ' + p[1] + ' 13% ' + p[0]) + ';border-radius:' + (pe ? [a ? R : 0, a ? R : 0, z ? R : 0, z ? R : 0] : [a ? R : 0, z ? R : 0, z ? R : 0, a ? R : 0]).join(' ') + ';box-shadow:none"></span>'; } });
+    return cena((c, r) => { const h = casco[casa(c, r)]; return h ? bloco('o', h) : (c * 7 + r * 5) % 11 < 4 ? bloco('k') : bloco('x', JF.ONDA); });
+  },
+  eco() {
+    const subs = [[13, 3], [6, 6], [16, 8]], pulsos = [[10, 5], [4, 7], [14, 1], [8, 9]], cor = (d) => 'o d' + d;
+    return cena((c, r) => {
+      if (subs.some((s) => s[0] === c && s[1] === r)) return bloco('hit', JF.SUB);
+      if (pulsos.some((p) => p[0] === c && p[1] === r)) { const d = Math.min(...subs.map((s) => longe(c, r, s[0], s[1]))); return bloco(cor(d), d); }
+      if (pulsos.some((p) => longe(c, r, p[0], p[1]) < Math.min(...subs.map((s) => longe(p[0], p[1], s[0], s[1]))))) return bloco('x', JF.ONDA);
+      return bloco('k' + (longe(c, r, 10, 5) === 3 ? ' rg' : ''));
+    });
+  },
+  eco2() {
+    const u = '(var(--cs) + var(--gp))', q = (c, r, R) => '<span class="q" style="left:calc(' + (c - R) + ' * ' + u + ' - 3px);top:calc(' + (r - R) + ' * ' + u + ' - 3px);width:calc(' + (2 * R + 1) + ' * ' + u + ' + 2px);height:calc(' + (2 * R + 1) + ' * ' + u + ' + 2px)"></span>';
+    return cena((c, r) => {
+      if (c === 12 && r === 4) return bloco('hit', JF.SUB);
+      if (c === 10 && r === 5) return bloco('o n2', 2); if (c === 15 && r === 7) return bloco('o n1', 1); if (c === 6 && r === 2) return bloco('o', 0);
+      return longe(c, r, 5, 1) < 2 || (c < 5 && r > 6) || (c > 14 && r < 3) ? bloco('x', JF.ONDA) : bloco('k');
+    }, q(10, 5, 2));
   }
-  return { st, txt, streak, share: h ? (G.id === 'minas' ? (h.w ? '✅ ' + fmtS(Math.floor((h.ms || 0) / 1000)) : '💥 ' + (h.p || 0) + '%') : G.id === 'frota' ? '✅ ' + fmtS(h.t || 0) : '🔊 ' + h.n) : '' };
+};
+const INFO = {
+  minas: { tint: '#FF8038', tags: ['Campo minado', 'Sem chute'], desc: 'Abra os blocos, marque as bandeiras e delimite áreas onde você sabe quantas bombas há. Todo campo se resolve só com lógica.' },
+  frota: { tint: '#A9C0C7', tags: ['Batalha naval solitária', 'Solução única'], desc: 'Os números de cada linha e coluna dizem quantas partes de navio há ali. Marque navio e água e deduza onde está a frota inteira.' },
+  eco: { tint: '#35E0C2', tags: ['Original', 'Dedução'], desc: 'Cada pulso de sonar mostra a distância até o submarino mais próximo. Cruze os ecos e ache todos com o menor número de pulsos.' },
+  eco2: { tint: '#FFE14D', novo: true, tags: ['Original', 'Raio à sua escolha'], desc: 'Você escolhe o raio do quadrado, e o bloco central diz quantos submarinos há dentro. Feche o cerco com o menor número de pulsos.' }
+};
+const JG = JOGOS.map((g) => Object.assign({ arte: CENAS[g.id]() }, g, INFO[g.id]));
+
+/* ---------- Situação de hoje, lida do que cada jogo guarda neste navegador ---------- */
+const seg = (ms) => JF.fmt(Math.floor((ms || 0) / 1000));
+function situacao(G, lv) {
+  const key = JF.dayKey(), d = dados.get(G.pre + 'dia-' + lv), s = dados.get(G.pre + 'diario-' + lv) || {}, h = (s.hist && s.hist[key]) || null, hoje = d && d.key === key;
+  let st = 'new', txt = 'Jogar', parte = '';
+  if (h) {
+    st = G.id === 'minas' && !h.w ? 'lost' : 'won';
+    const v = G.id === 'minas' ? (h.w ? seg(h.ms) : (h.p || 0) + '%') : G.id === 'frota' ? JF.fmt(h.t || 0) : h.n + (h.n === 1 ? ' pulso' : ' pulsos');
+    txt = (st === 'won' ? '✓ ' : '✗ ') + v; parte = (st === 'lost' ? '💥 ' : G.pre.startsWith('eco') ? '🔊 ' : '✅ ') + (G.pre.startsWith('eco') ? h.n : v);
+  } else if (hoje && (G.id === 'minas' ? d.status === 'play' : G.id === 'frota' ? !d.done && d.time > 0 : !d.done && d.pings && d.pings.length)) { st = 'play'; txt = 'Continuar'; }
+  return { lv, st, txt, parte, seq: JF.sequencia(s) };
 }
-let sel = Math.max(0, GAMES.findIndex((g) => g.id === get('jogos-facil:destaque')));
-function hero(animate) {
-  const G = GAMES[sel], all = ORD.map((lv) => ({ lv, x: state(G, lv) }));
+const rot = (G, a) => ' href="' + G.page + '#diario-' + a.lv + '" aria-label="' + G.nome + ', Diário ' + NOME[a.lv] + ': ' + a.txt + '"';
+let sel = Math.max(0, JG.findIndex((g) => g.id === dados.get('jogos-facil:destaque'))), hoje = [];
+function destaque(anima) {
+  const G = JG[sel], t = hoje[sel], art = $('#art');
   document.documentElement.style.setProperty('--tint', G.tint);
-  const art = document.getElementById('art'); art.innerHTML = svg(G.art(), true);
-  if (animate) { art.classList.remove('fade'); void art.offsetWidth; art.classList.add('fade'); }
-  const won = all.filter((a) => a.x.st === 'won').length, best = Math.max(...all.map((a) => a.x.streak));
-  document.getElementById('h-tags').innerHTML = (G.isNew ? '<span class="tag hot">Novo</span>' : '') + '<span class="tag">' + won + ' de 4 hoje</span>' + (best ? '<span class="tag">🔥 ' + best + (best === 1 ? ' dia seguido' : ' dias seguidos') + '</span>' : '') + G.tags.map((t) => '<span class="tag">' + esc(t) + '</span>').join('');
-  document.getElementById('h-t').textContent = G.nome;
-  document.getElementById('h-d').textContent = G.desc;
-  document.getElementById('h-l').innerHTML = all.map((a) => '<a class="lb" href="' + G.page + '#diario-' + a.lv + '" aria-label="' + esc(G.nome + ', Diário ' + NOME[a.lv] + ': ' + a.x.txt) + '"><b>' + NOME[a.lv] + '</b><span class="' + a.x.st + '">' + esc(a.x.txt) + '</span></a>').join('');
-  const next = all.find((a) => a.x.st === 'play') || all.find((a) => a.x.st === 'new');
-  const go = document.getElementById('h-go');
-  go.href = G.page + '#diario-' + (next ? next.lv : 'medio');
-  document.getElementById('h-go-t').textContent = next ? (next.x.st === 'play' ? 'Continuar · ' : 'Jogar o Diário · ') + NOME[next.lv] : 'Ver o Diário de hoje';
-  document.getElementById('h-free').href = G.page + '#livre';
+  if (art._id !== G.id) { art._id = G.id; art.innerHTML = G.arte; if (anima) { art.classList.remove('fade'); void art.offsetWidth; art.classList.add('fade'); } }
+  const seq = Math.max(...t.map((a) => a.seq)), tag = (x, c) => '<span class="tag' + (c || '') + '">' + x + '</span>';
+  $('#h-tags').innerHTML = (G.novo ? tag('Novo', ' hot') : '') + tag(t.filter((a) => a.st === 'won').length + ' de 4 hoje') + (seq ? tag('🔥 ' + seq + (seq === 1 ? ' dia seguido' : ' dias seguidos')) : '') + G.tags.map((x) => tag(x)).join('');
+  $('#h-t').textContent = G.nome; $('#h-d').textContent = G.desc;
+  $('#h-l').innerHTML = t.map((a) => '<a class="lb"' + rot(G, a) + '><b>' + NOME[a.lv] + '</b><span class="s-' + a.st + '">' + a.txt + '</span></a>').join('');
+  const nx = t.find((a) => a.st === 'play') || t.find((a) => a.st === 'new');
+  $('#h-go').href = G.page + '#diario-' + (nx ? nx.lv : 'medio'); $('#h-go').textContent = nx ? (nx.st === 'play' ? 'Continuar · ' : 'Jogar o Diário · ') + NOME[nx.lv] : 'Ver o Diário de hoje';
+  $('#h-free').href = G.page + '#livre';
+  $$('.card').forEach((c, i) => c.setAttribute('aria-pressed', String(i === sel)));
 }
-function cards() {
-  document.getElementById('cards').innerHTML = GAMES.map((G, i) => {
-    const sts = ORD.map((lv) => state(G, lv).st), won = sts.filter((s) => s === 'won').length;
-    return '<button class="card" data-i="' + i + '" aria-pressed="' + (i === sel) + '" aria-label="' + esc(G.nome + ': ' + won + ' de 4 desafios resolvidos hoje. Mostrar no destaque') + '">' + svg(G.art()) +
-      '<span class="cv"></span>' + (G.isNew ? '<span class="nw">Novo</span>' : '') + '<span class="ct"><b>' + esc(G.nome) + '</b><span class="dots" aria-hidden="true">' + sts.map((s) => '<i class="' + s + '"></i>').join('') + '</span></span></button>';
-  }).join('');
+$('#cards').innerHTML = JG.map((G, i) => '<button class="card" type="button" data-i="' + i + '">' + G.arte + (G.novo ? '<span class="nw">Novo</span>' : '') + '<span class="ct"><b>' + G.nome + '</b><span class="dots" aria-hidden="true">' + '<i></i>'.repeat(4) + '</span></span></button>').join('');
+function desenhar() {
+  hoje = JG.map((G) => ORD.map((lv) => situacao(G, lv)));
+  $('#ml').innerHTML = JG.map((G, i) => '<div class="mg"><h2>' + G.nome + '<a href="' + G.page + '#livre" aria-label="' + G.nome + ', Modo livre">Livre</a></h2><div class="lv4">' + hoje[i].map((a) => '<a class="lx"' + rot(G, a) + '><b>' + CURTO[a.lv] + '</b><span class="s-' + a.st + '">' + a.txt + '</span></a>').join('') + '</div></div>').join('');
+  $$('.card').forEach((c, i) => { c.setAttribute('aria-label', JG[i].nome + ': ' + hoje[i].filter((a) => a.st === 'won').length + ' de 4 desafios resolvidos hoje'); $$('.dots i', c).forEach((d, j) => { d.className = 's-' + hoje[i][j].st; }); });
+  $('#dn').textContent = 'Diário #' + JF.dayNum(); $('#mday').textContent = '#' + JF.dayNum();
+  $('#copy').hidden = !hoje.some((t) => t.some((a) => a.parte));
+  destaque(false);
 }
-const CURTO = { facil: 'Fácil', medio: 'Médio', dificil: 'Difícil', expert: 'Espec.' };
-function mlist() {
-  document.getElementById('ml').innerHTML = GAMES.map((G) => '<div class="mg"><h2>' + esc(G.nome) + '<a href="' + G.page + '#livre">Livre</a></h2><div class="lv4">' +
-    ORD.map((lv) => { const x = state(G, lv); return '<a class="lx" href="' + G.page + '#diario-' + lv + '" aria-label="' + esc(G.nome + ', ' + NOME[lv] + ': ' + x.txt) + '"><b>' + CURTO[lv] + '</b><span class="' + x.st + '">' + esc(x.txt) + '</span></a>'; }).join('') + '</div></div>').join('');
-}
-function draw() {
-  const key = dayKey();
-  mlist(); document.getElementById('mday').textContent = '#' + dayNum(key);
-  hero(false); cards();
-  let done = 0; GAMES.forEach((G) => ORD.forEach((lv) => { const s = state(G, lv).st; if (s === 'won' || s === 'lost') done++; }));
-  document.getElementById('copy').disabled = !done;
-  document.querySelector('#day b').textContent = 'Diário #' + dayNum(key);
-}
-function pick(i, tap) {
-  if (tap && innerWidth <= 760) scrollTo({ top: 0, behavior: 'smooth' });
-  if (i === sel) return; sel = i; set('jogos-facil:destaque', GAMES[i].id); hero(true);
-  document.querySelectorAll('.card').forEach((c) => c.setAttribute('aria-pressed', String(+c.dataset.i === sel)));
-}
-const cardsEl = document.getElementById('cards');
-cardsEl.addEventListener('click', (e) => { const c = e.target.closest('.card'); if (c) pick(+c.dataset.i, true); });
-cardsEl.addEventListener('focusin', (e) => { const c = e.target.closest('.card'); if (c) pick(+c.dataset.i); });
-let hoverT = null;
-cardsEl.addEventListener('pointerover', (e) => { const c = e.target.closest('.card'); clearTimeout(hoverT); if (c && e.pointerType === 'mouse') hoverT = setTimeout(() => pick(+c.dataset.i), 350); });
-cardsEl.addEventListener('pointerleave', () => clearTimeout(hoverT));
-document.getElementById('copy').addEventListener('click', (e) => {
-  const key = dayKey(), p = key.split('-'), btn = e.currentTarget;
-  let txt = 'Jogos Fácil · Diário #' + dayNum(key) + ' · ' + p[2] + '/' + p[1];
-  GAMES.forEach((G) => { const items = ORD.map((lv) => ({ lv, x: state(G, lv) })).filter((a) => a.x.share); if (items.length) txt += '\n' + G.nome + ': ' + items.map((a) => NOME[a.lv] + ' ' + a.x.share).join(' · '); });
-  const lab = document.getElementById('copy-t'), ok = () => { lab.textContent = 'Copiado!'; btn.classList.add('done'); setTimeout(() => { lab.textContent = 'Copiar resultados de hoje'; btn.classList.remove('done'); }, 2200); };
-  const manual = () => {
-    let m = document.getElementById('man');
-    if (!m) { m = document.createElement('div'); m.id = 'man'; m.className = 'man'; m.innerHTML = '<p>Não deu para copiar sozinho. Selecione o texto e copie:</p><textarea readonly aria-label="Resultados para compartilhar"></textarea><button class="btn ghost" type="button">Fechar</button>'; document.body.appendChild(m); m.querySelector('button').onclick = () => m.remove(); }
-    const t = m.querySelector('textarea'); t.value = txt; t.focus(); t.select();
-  };
-  try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, manual); else manual(); } catch (err) { manual(); }
-});
-function tick() {
-  const now = new Date(), nx = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1), l = Math.max(0, Math.floor((nx - now) / 1000));
-  document.getElementById('cd').textContent = Math.floor(l / 3600) + ':' + dd2(Math.floor(l / 60) % 60) + ':' + dd2(l % 60);
-  if (tick.k && tick.k !== dayKey(now)) draw();
-  tick.k = dayKey(now);
-}
-draw(); tick(); setInterval(tick, 1000);
-addEventListener('pageshow', draw); addEventListener('storage', draw);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) draw(); });
+function escolher(i) { if (i === sel) return; sel = i; dados.set('jogos-facil:destaque', JG[i].id); destaque(true); }
+
+/* ---------- Capas: passar o mouse ou focar mostra no destaque; clicar na que já está no destaque abre o jogo ---------- */
+const el = $('#cards'), qual = (e) => { const c = e.target.closest('.card'); return c ? +c.dataset.i : -1; }; let espera = 0, antes = -1;
+el.addEventListener('pointerdown', () => { antes = sel; }, true);
+el.addEventListener('focusin', (e) => { if (qual(e) >= 0) escolher(qual(e)); });
+el.addEventListener('pointerover', (e) => { clearTimeout(espera); const i = qual(e); if (i >= 0 && e.pointerType === 'mouse') espera = setTimeout(() => escolher(i), 220); });
+el.addEventListener('pointerleave', () => clearTimeout(espera));
+el.addEventListener('click', (e) => { const i = qual(e); if (i < 0) return; clearTimeout(espera); const ja = e.detail === 0 ? sel === i : antes === i; escolher(i); if (ja) location.href = $('#h-go').href; });
+$('#copy').onclick = () => {
+  const linhas = JG.map((G, i) => { const t = hoje[i].filter((a) => a.parte); return t.length ? '\n' + G.nome + ': ' + t.map((a) => NOME[a.lv] + ' ' + a.parte).join(' · ') : ''; }).join('');
+  JF.compartilhar($('#copy-t'), 'Jogos Fácil · Diário #' + JF.dayNum() + ' · ' + JF.dayLabel(JF.dayKey()) + linhas, $('#man'));
+};
+addEventListener('pointerdown', (e) => { if (!e.target.closest('#man')) $('#man').textContent = ''; });
+let dia = JF.dayKey(); const relogio = () => { $('#cd').textContent = JF.falta(); if (dia !== JF.dayKey()) { dia = JF.dayKey(); desenhar(); } };
+desenhar(); relogio(); setInterval(relogio, 1000);
+addEventListener('pageshow', (e) => { if (e.persisted) desenhar(); }); addEventListener('storage', desenhar);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) desenhar(); });
 }
 </script>
-<script type="module" src="conta.js"></script>
+<script type="module" src="conta.js?v=20261222"></script>
 </body>
 </html>
