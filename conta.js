@@ -90,7 +90,7 @@ function merge(k, a, b, ta, tb) {
 /* ---------- Firebase ---------- */
 async function load() {
   if (fb) return fb;
-  const [app, auth, fs] = await Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js'), import(SDK + 'firebase-firestore.js')]);
+  const [app, auth, fs] = await Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js'), import(SDK + 'firebase-firestore-lite.js')]);
   const a = app.initializeApp(CFG);
   fb = { auth: auth.getAuth(a), db: fs.getFirestore(a), A: auth, F: fs };
   fb.auth.languageCode = 'pt';
@@ -130,6 +130,7 @@ function push() { syncAll(false); }
 
 async function entrar() {
   try {
+    raw.call(localStorage, 'jogos-facil:conta', '1');
     await load();
     const { A, auth } = fb, prov = new A.GoogleAuthProvider();
     prov.setCustomParameters({ prompt: 'select_account' });
@@ -155,6 +156,7 @@ function openPanel(anchor) {
   panel.innerHTML = user
     ? '<div class="u">' + foto() + '<div><b>' + esc(user.displayName || 'Conta Google') + '</b><small>' + esc(user.email) + '</small></div></div><p class="st" role="status">' + STXT[state] + '</p><button type="button" class="btn sec" data-a="sair">Sair da conta</button>'
     : '<p><b>Seus resultados em todos os aparelhos</b></p><p>Entre para guardar o Diário, as sequências e os recordes na sua conta e continuar no celular ou no computador.</p><button type="button" class="btn jf-g" data-a="entrar">' + G_ICON + 'Entrar com Google</button>';
+  if (!user) ligar(); // já deixa o login pronto para abrir no clique
   document.body.appendChild(panel);
   const r = anchor.getBoundingClientRect(), w = panel.offsetWidth;
   panel.style.top = Math.max(8, Math.min(innerHeight - panel.offsetHeight - 8, r.bottom + 8)) + 'px'; panel.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.right - w)) + 'px';
@@ -181,10 +183,16 @@ function setState(s) { state = s; if (panel && user) { const p = panel.querySele
 paint();
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && user) { clearTimeout(pushT); push(); } });
 
-load().then(({ A, auth }) => {
-  A.getRedirectResult(auth).catch((e) => console.warn('[conta] redirect', e));
-  A.onAuthStateChanged(auth, (u) => {
-    user = u; paint();
-    if (u) syncAll(true); else setState('off');
-  });
-}).catch((e) => console.warn('[conta] Firebase não carregou', e));
+/* Sem conta neste aparelho, o Firebase nem é carregado: fica para quando a pessoa abrir o painel. */
+let ligado = null;
+function ligar() {
+  if (!ligado) ligado = load().then(({ A, auth }) => {
+    A.getRedirectResult(auth).catch((e) => console.warn('[conta] redirect', e));
+    A.onAuthStateChanged(auth, (u) => {
+      user = u; paint(); try { raw.call(localStorage, 'jogos-facil:conta', u ? '1' : '0'); } catch (e) { /* segue */ }
+      if (u) syncAll(true); else setState('off');
+    });
+  }).catch((e) => { ligado = null; console.warn('[conta] Firebase não carregou', e); });
+  return ligado;
+}
+if (localStorage.getItem('jogos-facil:conta') !== '0') ligar();

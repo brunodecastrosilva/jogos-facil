@@ -7,9 +7,9 @@
 <title>Minas Fácil · Jogos Fácil</title>
 <meta name="description" content="Campo minado sem chute: abra os blocos, marque bandeiras e delimite áreas com bombas. Um campo novo por dia, em quatro níveis.">
 <meta property="og:title" content="Minas Fácil · Jogos Fácil"><meta property="og:description" content="Campo minado sem chute: abra os blocos, marque bandeiras e delimite áreas com bombas. Um campo novo por dia, em quatro níveis."><meta property="og:type" content="website"><meta property="og:image" content="https://brunodecastrosilva.github.io/jogos-facil/icone-512.png">
-<meta name="theme-color" content="#0A1B27">
+<meta name="theme-color" content="#1B2128">
 <link rel="preload" href="fontes/next.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="comum.css?v=20261223">
+<link rel="stylesheet" href="comum.css?v=20261223b">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="icon" href="icone-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -18,7 +18,7 @@
 .w{position:relative;width:calc(var(--cs) + var(--gp));height:calc(var(--cs) + var(--gp))}
 .bd{gap:0}
 .w>.c{position:absolute;left:calc(var(--gp)/2);top:calc(var(--gp)/2);font-size:calc(var(--cs)*.7)}
-.w>.c::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:rgba(150,235,255,.28);box-shadow:0 0 12px 2px rgba(53,224,194,.45)}
+.w>.c::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:rgba(255,255,255,.42)}
 .w>.o::after{background:rgba(150,235,255,.1);box-shadow:none}
 @media(hover:hover){.w:hover>.c::before{opacity:1}}
 .c>.ic{width:60%;height:60%}
@@ -34,7 +34,7 @@
 .ar.hi{border-color:#FFF3C4;background-color:rgba(255,226,130,.24)}
 .k.rd{background:linear-gradient(rgba(255,84,70,.5),rgba(255,84,70,.5)),var(--bloco)}.ar.rd{border-color:#FF7A6E}
 .k.dy::after{background:rgba(255,70,60,.82)!important;box-shadow:0 0 12px 2px rgba(255,70,60,.6);animation:gl .42s cubic-bezier(.37,0,.63,1) 2}.ar.dy{animation:ed .42s ease-in-out 2}
-.bdg{position:absolute;z-index:2;min-width:20px;height:20px;padding:0 5px;border:0;border-radius:10px;background:#FFC83D;font:800 12.5px/20px var(--font);color:#07131C;box-shadow:0 0 0 2px #07131C;transition:transform .2s ease-out}
+.bdg{position:absolute;z-index:2;min-width:20px;height:20px;padding:0 5px;border:0;border-radius:10px;background:#FFC83D;font:800 12.5px/20px var(--font);color:#14191F;box-shadow:0 0 0 2px #14191F;transition:transform .2s ease-out}
 .bdg::before{content:'';position:absolute;inset:-5px}
 .bdg.hi{transform:scale(1.25)}@media(hover:hover){.bdg:hover{transform:scale(1.2)}}.bdg.new{animation:bd .6s var(--curva)}.bdg.rd{background:#FF7A6E;border-radius:4px}
 .p0{top:-6px;left:-6px}.p1{top:-6px;right:-6px}.p2{bottom:-6px;left:-6px}
@@ -55,11 +55,11 @@
 @keyframes rg{0%{transform:translate(-50%,-50%) scale(0);opacity:1}65%{opacity:.85}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}@keyframes fz{0%{opacity:.32}100%{opacity:0}}
 /* Medidas do campo no Novo jogo */
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;border-top:1px solid var(--line)}.row b{display:block}.row small{color:var(--muted);font-size:13px}
-.qt{display:flex;align-items:center;gap:6px}.in{width:72px;height:44px;border-radius:12px;border:2px solid var(--line2);background:#04121A;color:var(--ink);font:700 18px/1 var(--num);text-align:center}.in.bad{border-color:var(--bad);border-style:dashed}
+.qt{display:flex;align-items:center;gap:6px}.in{width:72px;height:44px;border-radius:12px;border:2px solid var(--line2);background:var(--deep);color:var(--ink);font:700 18px/1 var(--num);text-align:center}.in.bad{border-color:var(--bad);border-style:dashed}
 .gi .w{--cs:40px;flex:none}.gi .g3{--cs:34px;display:grid;grid-template-columns:repeat(3,auto)}.gi .g4{--cs:36px;display:grid;grid-template-columns:repeat(4,auto)}.gi .g3 .w,.gi .g4 .w{--cs:inherit}
 .gi .face{width:68px;height:68px}
 </style>
-<script src="comum.js?v=20261223"></script>
+<script src="comum.js?v=20261223b"></script>
 </head>
 <body>
 <script>
@@ -634,6 +634,6 @@ const jogo = {
 }
 JF.ligar(jogo);
 </script>
-<script type="module" src="conta.js?v=20261223"></script>
+<script type="module" src="conta.js?v=20261223b"></script>
 </body>
 </html>

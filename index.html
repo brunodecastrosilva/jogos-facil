@@ -7,78 +7,71 @@
 <title>Jogos Fácil</title>
 <meta name="description" content="Quebra-cabeças de lógica diários: campo minado sem chute, batalha naval solitária e caça a submarinos pelo sonar. Um desafio por dia em quatro níveis.">
 <meta property="og:title" content="Jogos Fácil"><meta property="og:description" content="Quebra-cabeças de lógica diários: campo minado sem chute, batalha naval solitária e caça a submarinos pelo sonar. Um desafio por dia em quatro níveis."><meta property="og:type" content="website"><meta property="og:image" content="https://brunodecastrosilva.github.io/jogos-facil/icone-512.png">
-<meta name="theme-color" content="#0A1B27">
+<meta name="theme-color" content="#1B2128">
 <link rel="preload" href="fontes/next.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="comum.css?v=20261223">
+<link rel="stylesheet" href="comum.css?v=20261223b">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="icon" href="icone-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <style>
-/* Início: um sonar com os 12 desafios de hoje e, ao lado, uma faixa por jogo com os quatro níveis a um clique. */
+/* Início: o sonar mostra os 12 desafios de hoje; ao lado, uma faixa por jogo com os quatro níveis a um clique. */
 :root{--lado:clamp(16px,2.6vw,44px)}
 .hp{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .ht{flex:none;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--lado)}
-.ht .brand{margin:0;padding:0;overflow:visible}.tr{display:flex;align-items:center;gap:12px}
-.pg{flex:1;min-height:0;display:grid;grid-template-columns:minmax(300px,.62fr) minmax(0,1.38fr);gap:clamp(20px,3vw,56px);padding:4px var(--lado) clamp(16px,2.8vh,32px)}
-/* Sonar do dia: cada terço é um jogo, cada anel é um nível */
-.hj{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2vh,20px);min-width:0;text-align:center}
-.face.dia{width:min(100%,560px,calc(100dvh - 262px));height:auto;aspect-ratio:1;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 14px 36px rgba(0,0,0,.6)}
-.face.dia:active{transform:none}
-.dia .tela{background:repeating-radial-gradient(circle closest-side,transparent 0 calc(20% - 1.5px),rgba(53,224,194,.34) calc(20% - .5px) calc(20% + .5px),transparent calc(20% + 1.5px) 20.8%),radial-gradient(circle at 50% 40%,#0F4A47,#082A2E 60%,#03121A)}
-.dia .sweep{animation-duration:7s;animation-delay:0s}
-.dia .raio{inset:7% auto auto 50%;width:1px;height:43%;border-radius:0;transform-origin:50% 100%;background:linear-gradient(rgba(140,255,234,.5),rgba(140,255,234,.12))}
-.dia svg.aro{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.aro text{font:800 8px var(--font);letter-spacing:.02em}
+.ht .brand{margin:0;padding:0;overflow:visible}.tr{display:flex;align-items:center;gap:10px}
+.pg{flex:1;min-height:0;display:grid;grid-template-columns:minmax(280px,.52fr) minmax(0,1.48fr);gap:clamp(24px,3.4vw,64px);padding:4px var(--lado) clamp(18px,3vh,36px)}
+/* Sonar do dia: cada terço é um jogo, cada anel é um nível (Fácil no centro) */
+.hj{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.4vh,24px);min-width:0;text-align:center}
+.dia{position:relative;width:min(100%,460px,calc(100dvh - 280px));aspect-ratio:1;border-radius:50%;background:linear-gradient(180deg,#4B5A68,#2B353F 40%,#1F272F);box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.dia>span{position:absolute;inset:8%;border-radius:50%;pointer-events:none}
+.dia .tela{background:repeating-radial-gradient(circle closest-side,transparent 0 calc(20% - 1px),rgba(190,225,230,.13) calc(20% - .5px) calc(20% + .5px),transparent calc(20% + 1px) 20.6%),radial-gradient(circle at 50% 38%,#26474C,#1A2F36 62%,#14232A);box-shadow:inset 0 5px 14px rgba(0,0,0,.45)}
+/* O feixe dá duas voltas ao abrir e para apontando o próximo desafio: depois disso nada mais se mexe. */
+.dia .feixe{--fim:0deg;background:conic-gradient(from 0deg,transparent 296deg,rgba(98,217,191,.05) 305deg,rgba(98,217,191,.42) 358deg,transparent 360deg);transform:rotate(var(--fim));animation:feixe 4.2s cubic-bezier(.3,.5,.25,1) 1}
+@keyframes feixe{from{transform:rotate(calc(var(--fim) - 720deg))}}
+.dia .raio{inset:8% auto auto 50%;width:1px;height:42%;border-radius:0;transform-origin:50% 100%;background:rgba(190,225,230,.16)}
+.dia svg.aro{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.aro text{font:700 8px var(--font);fill:#E3EAEF}
 .pt{position:absolute;width:11%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;text-decoration:none}
-.pt i{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle closest-side,#FFF6D6 0 22%,#FFB547 28% 46%,rgba(255,181,71,.34) 54% 84%,transparent);transition:scale .15s}
-.dia .pt svg{display:block;position:static;margin:0;width:50%;height:50%;filter:none;stroke-width:3.4;color:#04121A}
-.pt.s-new i{animation:eco 7s linear infinite}
-.pt.s-play i{background:radial-gradient(circle closest-side,#FFF6D6 0 22%,#FFB547 28% 50%,transparent 53% 74%,#FFB547 77% 86%,transparent 90%)}
-.pt.s-won i{background:radial-gradient(circle closest-side,#8CFFEA 0,#35E0C2 62%,rgba(53,224,194,.28) 68% 92%,transparent)}
-.pt.s-lost i{background:radial-gradient(circle closest-side,#FF9C8E 0,#F0604F 62%,rgba(240,96,79,.28) 68% 92%,transparent)}
-.pt.on i{scale:1.4}
-@keyframes eco{0%{opacity:1;transform:scale(1.14)}8%{opacity:1;transform:scale(1)}100%{opacity:.42;transform:scale(.8)}}
-.hj h1{margin:0;font:800 clamp(24px,2.3vw,34px)/1.1 var(--font)}
-.hj p{margin:4px 0 0;color:var(--muted);font-size:15px}.hj p b{color:var(--ink);font-family:var(--num);font-variant-numeric:tabular-nums}
+.pt i{width:42%;height:42%;border-radius:50%;display:grid;place-items:center;background:#A9BCC6;box-shadow:0 1px 3px rgba(0,0,0,.4);transition:scale .15s}
+.pt svg{display:block;width:66%;height:66%;stroke-width:4;color:#0E2B26}
+.pt.s-play i{background:var(--start)}
+.pt.s-won i,.pt.s-lost i{width:66%;height:66%}.pt.s-won i{background:linear-gradient(180deg,#8DEAD5,#46BFA4)}.pt.s-lost i{background:linear-gradient(180deg,#FFB0A4,#E8776A)}.pt.s-lost svg{color:#3A0F09}
+.pt.prox i{width:62%;height:62%;background:radial-gradient(circle at 40% 34%,#FFE3AF,var(--start) 55%)}
+.pt.on i{scale:1.35}
+.hj h1{margin:0;font:800 clamp(24px,2.2vw,32px)/1.1 var(--font)}
+.hj p{margin:5px 0 0;color:var(--muted);font-size:15.5px}.hj p b{color:var(--ink);font-family:var(--num);font-variant-numeric:tabular-nums}
 .hj .go{min-height:52px;padding:8px 26px;font-size:18px}
-/* Faixas dos jogos */
-.js{display:flex;flex-direction:column;gap:clamp(10px,1.8vh,18px);min-width:0;min-height:0}
-.gj{position:relative;flex:1 1 0;min-height:158px;max-height:360px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:clamp(14px,2.2vh,24px) clamp(16px,1.6vw,26px);border-radius:20px;overflow:hidden;background:#091923;box-shadow:0 0 0 1px var(--line),0 8px 22px rgba(0,0,0,.4);transition:box-shadow .15s}
-.gj.on{box-shadow:0 0 0 2px var(--accent),0 8px 22px rgba(0,0,0,.4)}
-.art{position:absolute;inset:0;container-type:size;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 42%,rgba(0,0,0,.35) 55%,#000 74%);mask-image:linear-gradient(90deg,transparent 42%,rgba(0,0,0,.35) 55%,#000 74%)}
-.art::after{content:'';position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(9,25,35,.9))}
-.art .bd{--cs:max(calc(24cqh - 4px),calc(5.6cqw - 4px));position:absolute;right:calc((var(--cs) + 4px)*-3.3);top:calc(50% - 4.4*(var(--cs) + 4px))}
-.gt1{position:relative}.gt1 h2{margin:0;font:800 clamp(24px,min(2.5vw,4.8vh),38px)/1.05 var(--font)}
-.gt1 p{margin:6px 0 0;max-width:40ch;font-size:clamp(14px,1.1vw,17px);line-height:1.35;color:#CFE2E8}.gt1 h2 small{margin-left:12px;font:700 14px/1 var(--font);color:var(--start);vertical-align:middle;white-space:nowrap}
-.lvl{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:8px}
-.lb{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:54px;padding:6px 14px;border-radius:12px;background:rgba(13,36,49,.94);border:1.5px solid #2B5064;text-decoration:none;transition:border-color .15s,background .15s}
-.lb b{font-size:16px;line-height:1.2}.lb>span{font-size:13.5px;line-height:1.2;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lb .s-won{color:var(--accent)}.lb .s-lost{color:#FF9C8E}.lb .s-play{color:var(--start)}.lb .cur{display:none}
-.lv{display:flex;align-items:center;padding:0 16px;border-radius:12px;background:rgba(6,20,28,.95);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
-@media(hover:hover){.lb:hover,.lb.on{border-color:var(--accent);background:#14384A}.lv:hover{background:#14384A}}
-.lb.on{border-color:var(--accent)}
-@media(max-height:620px){.gt1 p{display:none}}
-/* Capas: detalhes de cada jogo */
-.bd.capa{--gp:4px;grid-template-columns:repeat(18,var(--cs))}.capa .c{cursor:inherit}
-.capa .hit svg{animation:none}.capa .rg{outline:2px solid #FFE14D;outline-offset:-2px;background:linear-gradient(rgba(255,225,77,.3),rgba(255,225,77,.3)),var(--bloco)}
-.man{position:fixed;right:16px;top:72px;z-index:9;width:min(420px,calc(100% - 32px));padding:16px;border-radius:18px;background:var(--surface);border:1px solid var(--line2);box-shadow:0 16px 40px rgba(0,0,0,.6)}.man:empty{display:none}.man .nxt{margin:0;font-size:14px;color:var(--muted)}
+/* Faixas dos jogos: texto e níveis de um lado, capa do outro */
+.js{display:flex;flex-direction:column;gap:clamp(10px,2vh,20px);min-width:0;min-height:0}
+.gj{flex:1 1 0;min-height:158px;max-height:360px;display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,31%,460px);grid-template-rows:1fr auto;border-radius:20px;overflow:hidden;background:var(--surface)}
+.gj>img{grid-column:2;grid-row:1/3;width:100%;height:100%;min-height:0;object-fit:cover;display:block;background:var(--deep)}
+.gt1{padding:clamp(14px,2.4vh,26px) clamp(16px,1.7vw,28px) 0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:4px 12px}
+.gt1 h2{margin:0;font:800 clamp(24px,min(2.3vw,4.6vh),36px)/1.1 var(--font)}
+.gt1 p{grid-column:1/-1;margin:0;font-size:clamp(14.5px,1.1vw,17px);line-height:1.35;color:var(--muted)}.gt1 h2 small{margin-left:12px;font:700 14px/1 var(--font);color:var(--start);vertical-align:middle;white-space:nowrap}
+.lvl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px clamp(16px,1.7vw,28px) clamp(14px,2.4vh,26px)}
+.lb{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;min-height:54px;padding:6px 12px;border-radius:12px;background:var(--raise);text-decoration:none;transition:background .15s}
+.lb b{font-size:16px;line-height:1.2}.lb>span{font-size:14px;line-height:1.2;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb>.s-won{color:var(--accent)}.lb>.s-lost{color:var(--bad)}.lb>.s-play{color:var(--start)}.lb .cur{display:none}
+.lv{align-self:start;display:flex;align-items:center;min-height:40px;margin:-3px -8px 0 0;padding:0 12px;border-radius:10px;font-weight:700;font-size:15px;color:var(--muted);text-decoration:none;white-space:nowrap}
+.lb.on{background:var(--hover)}@media(hover:hover){.lb:hover{background:var(--hover)}.lv:hover{background:var(--raise);color:var(--ink)}}
+@media(max-height:560px){.gt1 p{display:none}}@media(max-width:1180px){.lb b{font-size:15px}.lb .cur{display:inline}.lb .lon{display:none}}
+.man{position:fixed;right:16px;top:72px;z-index:9;width:min(420px,calc(100% - 32px));padding:16px;border-radius:18px;background:var(--surface);box-shadow:0 16px 40px rgba(0,0,0,.6)}.man:empty{display:none}.man .nxt{margin:0;font-size:14px;color:var(--muted)}
 /* Tablet em pé: sonar no alto, faixas embaixo */
-@media(max-width:860px) and (min-height:501px){.pg{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:24px}.hj{display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto auto 1fr;gap:16px 32px;justify-items:start;text-align:left}.face.dia{width:min(44vw,34vh);grid-row:1/5}.hj .tx{grid-row:2;grid-column:2}.hj .go{grid-row:3;grid-column:2}}
+@media(max-width:860px) and (min-height:501px){.pg{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:24px}.hj{display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto auto 1fr;gap:16px 32px;justify-items:start;text-align:left}.dia{width:min(44vw,34vh);grid-row:1/5}.hj .tx{grid-row:2;grid-column:2}.hj .go{grid-row:3;grid-column:2}}
 /* Celular: só os três jogos, ocupando a tela */
 @media(max-width:600px),(max-height:500px){
-.ht{position:sticky;top:0;z-index:5;height:52px;padding:0 max(12px,env(safe-area-inset-left));background:var(--bar);border-bottom:1px solid var(--line)}
+.ht{position:sticky;top:0;z-index:5;height:52px;padding:0 max(12px,env(safe-area-inset-left));background:var(--bar)}
 .ht .brand{font-size:17px}.ht .brand img{width:28px;height:28px}
-.tr{gap:4px}.tr .btn{width:44px;padding:0;border:0;background:none}.tr .btn>span{display:none}
+.tr{gap:4px}.tr .btn{width:44px;padding:0;background:none}.tr .btn>span{display:none}
 .pg{display:flex;padding:10px max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}.hj{display:none}
-.js{flex:1;gap:10px}.gj{padding:12px;min-height:150px;max-height:none;border-radius:16px}
-.gt1 h2{font-size:24px;line-height:44px;margin-top:-2px}.gt1 h2 small{display:block;margin:0}.gt1 p{display:none}
-.art{-webkit-mask-image:linear-gradient(90deg,transparent 22%,rgba(0,0,0,.45) 46%,#000 66%);mask-image:linear-gradient(90deg,transparent 22%,rgba(0,0,0,.45) 46%,#000 66%)}.art .bd{--cs:clamp(30px,20cqh,44px)}
-.lvl{position:static;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.lb{position:relative;padding:6px 8px}.lb b{font-size:14px}.lb .cur{display:inline}.lb .lon{display:none}.lb>span{font-size:12.5px}
-.lv{position:absolute;top:10px;right:10px;height:44px;font-size:14px}}
-@media(max-height:500px){.js{flex-direction:row}.gt1 h2{font-size:20px}.lv{padding:0 12px}.lvl{grid-template-columns:1fr 1fr}}
-.d1{color:#FF4747;text-shadow:0 0 10px rgba(255,71,71,.7)}.d2{color:#FF8038;text-shadow:0 0 8px rgba(255,128,56,.55)}.d3{color:#FFB52E}.d4{color:#FFE14D}.d5{color:#B4E66E}.d6{color:#86E3CB}.d7{color:#A9DFF5}
+.js{flex:1;gap:10px}.gj{min-height:152px;max-height:none;border-radius:18px;grid-template-columns:minmax(0,1fr) 46%}
+.gj>img{grid-row:1;height:0;min-height:100%}
+.gt1{padding:12px 0 8px 14px;grid-template-columns:1fr;gap:0}.gt1 p{display:none}.gt1 h2{font-size:24px}.gt1 h2 small{display:block;margin:6px 0 0;font-size:13px}
+.lv{justify-self:start;min-height:44px;margin:0 0 0 -8px;padding:0 8px}
+.lvl{grid-column:1/-1;gap:6px;padding:8px}.lb{padding:6px 9px;min-height:52px}.lb b{font-size:14.5px}.lb>span{font-size:13px}}
+@media(max-height:500px){.js{flex-direction:row}.gj{grid-template-columns:minmax(0,1fr) 38%}.lvl{grid-template-columns:1fr 1fr}.gt1 h2{font-size:21px}}
 </style>
-<script src="comum.js?v=20261223"></script>
+<script src="comum.js?v=20261223b"></script>
 </head>
 <body>
 <div class="hp">
@@ -91,7 +84,7 @@
 </header>
 <main class="pg">
   <section class="hj" aria-label="Hoje">
-    <div class="face dia" id="dia"></div>
+    <div class="dia" id="dia"></div>
     <div class="tx"><h1 id="dn"></h1><p id="pg"></p><p>Novos desafios em <b id="cd"></b></p></div>
     <a class="btn go" id="h-go" href="#"></a>
   </section>
@@ -102,42 +95,15 @@
 <script>
 'use strict';
 {
-const { $, $$, ORD, NOME, CURTO, JOGOS } = JF, dados = JF.loja(''), W = 18, H = 11;
+const { $, $$, ORD, NOME, CURTO, JOGOS } = JF, dados = JF.loja('');
 document.body.insertAdjacentHTML('afterbegin', JF.SIMBOLOS); $('#jf-ib').innerHTML = JF.IC.google + '<span>Entrar</span>';
 
-/* ---------- Capas: cenas montadas com os mesmos blocos dos jogos ---------- */
-const bloco = (cls, dentro) => '<span class="c ' + cls + '">' + (dentro || '') + '</span>';
-const cena = (f, extra) => { let o = ''; for (let i = 0; i < W * H; i++) o += f(i % W, Math.floor(i / W)); return '<div class="bd capa">' + o + (extra || '') + '</div>'; };
-const longe = (a, b, c, d) => Math.max(Math.abs(a - c), Math.abs(b - d)), casa = (c, r) => c + ',' + r;
-const CENAS = {
-  minas() {
-    // Um campo de verdade: as bombas são fixas e os números saem delas.
-    const bombas = new Set(['6,1', '11,1', '13,3', '5,4', '12,5', '6,7', '9,8', '13,8', '3,2', '16,5', '2,6', '15,9', '8,0', '1,9']), marcas = new Set(['11,1', '12,5', '5,4']);
-    const conta = (c, r) => { let n = 0; for (let y = -1; y < 2; y++) for (let x = -1; x < 2; x++) if (bombas.has(casa(c + x, r + y))) n++; return n; }, abertos = new Set(), fila = [[9, 4]];
-    while (fila.length) { const [c, r] = fila.pop(), k = casa(c, r); if (c < 0 || r < 0 || c >= W || r >= H || abertos.has(k)) continue; abertos.add(k); if (!conta(c, r)) for (let y = -1; y < 2; y++) for (let x = -1; x < 2; x++) fila.push([c + x, r + y]); }
-    return cena((c, r) => { const k = casa(c, r), n = conta(c, r); return k === '13,3' ? bloco('o m bm', JF.MINA) : abertos.has(k) ? bloco('o' + (n ? ' n' + n : ''), n || '') : bloco('k', marcas.has(k) ? '<span class="fl">' + JF.FLAG + '</span>' : ''); });
-  },
-  frota() {
-    const navios = [[7, 3, 4, 0], [13, 2, 3, 1], [5, 5, 2, 1], [9, 6, 3, 0], [16, 5, 1, 0], [7, 8, 1, 0], [13, 8, 2, 0], [2, 3, 2, 0], [4, 1, 1, 0], [10, 1, 2, 0], [1, 7, 3, 0]], casco = {};
-    navios.forEach(([c, r, n, pe]) => { for (let j = 0; j < n; j++) { const a = j === 0, z = j === n - 1, v = 'calc(var(--gp)*-1)', p = [a ? '9%' : v, z ? '9%' : v], R = '99px'; casco[pe ? casa(c, r + j) : casa(c + j, r)] = n === 1 ? '<span class="hu hs" style="inset:11%;border-radius:50%"></span>' : '<span class="hu ' + (pe ? 'hv' : 'hh') + '" style="inset:' + (pe ? p[0] + ' 13% ' + p[1] : '13% ' + p[1] + ' 13% ' + p[0]) + ';border-radius:' + (pe ? [a ? R : 0, a ? R : 0, z ? R : 0, z ? R : 0] : [a ? R : 0, z ? R : 0, z ? R : 0, a ? R : 0]).join(' ') + ';box-shadow:none"></span>'; } });
-    return cena((c, r) => { const h = casco[casa(c, r)]; return h ? bloco('o', h) : (c * 7 + r * 5) % 11 < 4 ? bloco('k') : bloco('x', JF.ONDA); });
-  },
-  eco() {
-    const subs = [[13, 3], [6, 6], [16, 8]], pulsos = [[10, 5], [4, 7], [14, 1], [8, 9]], cor = (d) => 'o d' + d;
-    return cena((c, r) => {
-      if (subs.some((s) => s[0] === c && s[1] === r)) return bloco('hit', JF.SUB);
-      if (pulsos.some((p) => p[0] === c && p[1] === r)) { const d = Math.min(...subs.map((s) => longe(c, r, s[0], s[1]))); return bloco(cor(d), d); }
-      if (pulsos.some((p) => longe(c, r, p[0], p[1]) < Math.min(...subs.map((s) => longe(p[0], p[1], s[0], s[1]))))) return bloco('x', JF.ONDA);
-      return bloco('k' + (longe(c, r, 10, 5) === 3 ? ' rg' : ''));
-    });
-  }
-};
 const DESC = {
   minas: 'Campo minado sem chute: tudo se resolve com lógica.',
   frota: 'Ache os navios pelos números de cada linha e coluna.',
   eco: 'Cada pulso diz a distância até o submarino mais próximo.'
 };
-const JG = JOGOS.map((g) => Object.assign({ arte: CENAS[g.id](), desc: DESC[g.id] }, g));
+const JG = JOGOS.map((g) => Object.assign({ desc: DESC[g.id] }, g));
 
 /* ---------- Situação de hoje, lida do que cada jogo guarda neste navegador ---------- */
 const seg = (ms) => JF.fmt(Math.floor((ms || 0) / 1000));
@@ -153,23 +119,25 @@ function situacao(G, lv) {
 }
 const rot = (G, a) => ' href="' + G.page + '#diario-' + a.lv + '" aria-label="' + G.nome + ', Diário ' + NOME[a.lv] + ': ' + a.txt + '"';
 let hoje = [];
-// Sonar do dia: o terço é o jogo, o anel é o nível (Fácil no centro). O ponto acende quando o feixe passa por ele.
-const VOLTA = 7, ABERTURA = [60, 22, 86, 46], polar = (a, r) => [50 + r * Math.sin(a * Math.PI / 180), 50 - r * Math.cos(a * Math.PI / 180)];
-$('#dia').innerHTML = '<span class="tela"></span>' + JG.map((G, i) => '<span class="raio" style="transform:rotate(' + i * 120 + 'deg)"></span>').join('') + '<span class="sweep"></span><span class="vidro"></span>'
-  + '<svg class="aro" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="a0" d="M100 8.8A91.2 91.2 0 0 1 178.98 145.6"/><path id="a1" d="M15.51 148.78A97.56 97.56 0 0 0 184.49 148.78"/><path id="a2" d="M21.02 145.6A91.2 91.2 0 0 1 100 8.8"/></defs>' + JG.map((G, i) => '<text fill="' + (i === 1 ? '#D9FFF6' : '#04241F') + '" text-anchor="middle"><textPath href="#a' + i + '" startOffset="50%">' + G.nome + '</textPath></text>').join('') + '</svg>'
-  + JG.map((G, i) => ORD.map((lv, j) => { const a = i * 120 + ABERTURA[j], p = polar(a, 43 * (j + 1) / 5); return '<a class="pt" data-p="' + i + '-' + j + '" style="left:' + p[0].toFixed(2) + '%;top:' + p[1].toFixed(2) + '%"><i style="animation-delay:' + (a / 360 * VOLTA - VOLTA).toFixed(3) + 's"></i></a>'; }).join('')).join('');
+// Sonar do dia: o terço é o jogo, o anel é o nível.
+const ABERTURA = [60, 22, 86, 46], polar = (a, r) => [50 + r * Math.sin(a * Math.PI / 180), 50 - r * Math.cos(a * Math.PI / 180)];
+$('#dia').innerHTML = '<span class="tela"></span>' + JG.map((G, i) => '<span class="raio" style="transform:rotate(' + i * 120 + 'deg)"></span>').join('') + '<span class="feixe"></span>'
+  + '<svg class="aro" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="a0" d="M100 10.6A89.4 89.4 0 0 1 177.42 144.7"/><path id="a1" d="M17.13 147.85A95.7 95.7 0 0 0 182.87 147.85"/><path id="a2" d="M22.58 144.7A89.4 89.4 0 0 1 100 10.6"/></defs>' + JG.map((G, i) => '<text text-anchor="middle"><textPath href="#a' + i + '" startOffset="50%">' + G.nome + '</textPath></text>').join('') + '</svg>'
+  + JG.map((G, i) => ORD.map((lv, j) => { const p = polar(i * 120 + ABERTURA[j], 42 * (j + 1) / 5); return '<a class="pt" data-p="' + i + '-' + j + '" style="left:' + p[0].toFixed(2) + '%;top:' + p[1].toFixed(2) + '%"><i></i></a>'; }).join('')).join('');
 function desenhar() {
   hoje = JG.map((G) => ORD.map((lv) => situacao(G, lv)));
-  $('#js').innerHTML = JG.map((G, i) => { const seq = Math.max(...hoje[i].map((a) => a.seq)); return '<article class="gj" data-g="' + i + '"><div class="art" aria-hidden="true">' + G.arte + '</div><div class="gt1"><h2>' + G.nome + (seq > 1 ? '<small>🔥 ' + seq + ' dias seguidos</small>' : '') + '</h2><p>' + G.desc + '</p></div><div class="lvl">' + hoje[i].map((a, j) => '<a class="lb" data-p="' + i + '-' + j + '"' + rot(G, a) + '><b><span class="lon">' + NOME[a.lv] + '</span><span class="cur">' + CURTO[a.lv] + '</span></b><span class="s-' + a.st + '">' + a.txt + '</span></a>').join('') + '<a class="lv" href="' + G.page + '#livre" aria-label="' + G.nome + ', Modo livre">Modo livre</a></div></article>'; }).join('');
+  $('#js').innerHTML = JG.map((G, i) => { const seq = Math.max(...hoje[i].map((a) => a.seq)); return '<article class="gj"><div class="gt1"><h2>' + G.nome + (seq > 1 ? '<small>🔥 ' + seq + ' dias seguidos</small>' : '') + '</h2><a class="lv" href="' + G.page + '#livre" aria-label="' + G.nome + ', Modo livre">Modo livre</a><p>' + G.desc + '</p></div><img src="capas/' + G.id + '.webp?v=20261223b" alt="" width="900" height="600" decoding="async"><div class="lvl">' + hoje[i].map((a, j) => '<a class="lb" data-p="' + i + '-' + j + '"' + rot(G, a) + '><b><span class="lon">' + NOME[a.lv] + '</span><span class="cur">' + CURTO[a.lv] + '</span></b><span class="s-' + a.st + '">' + a.txt.replace(/ pulsos?$/, '<span class="lon">$&</span>') + '</span></a>').join('') + '</div></article>'; }).join('');
   const todos = hoje.flatMap((t, i) => t.map((a, j) => Object.assign({ G: JG[i], j }, a))), feitos = todos.filter((a) => a.st === 'won' || a.st === 'lost').length;
-  $$('.pt').forEach((p, k) => { const a = todos[k]; p.className = 'pt s-' + a.st; p.href = a.G.page + '#diario-' + a.lv; p.title = a.G.nome + ', ' + NOME[a.lv] + ': ' + a.txt; p.setAttribute('aria-hidden', 'true'); p.tabIndex = -1; const ic = a.st === 'won' ? JF.IC.certo : a.st === 'lost' ? JF.IC.fechar : ''; if (p._ic !== ic) { p._ic = ic; p.firstChild.innerHTML = ic; } });
+  const nx = todos.find((a) => a.st === 'play') || todos.find((a) => a.st === 'new'), f = $('.feixe');
+  f.hidden = !nx; if (nx) f.style.setProperty('--fim', (todos.indexOf(nx) >> 2) * 120 + ABERTURA[nx.j] + 2 + 'deg');
+  $$('.pt').forEach((p, k) => { const a = todos[k]; p.className = 'pt s-' + a.st + (a === nx ? ' prox' : ''); p.href = a.G.page + '#diario-' + a.lv; p.title = a.G.nome + ', ' + NOME[a.lv] + ': ' + a.txt; p.setAttribute('aria-hidden', 'true'); p.tabIndex = -1; const ic = a.st === 'won' ? JF.IC.certo : a.st === 'lost' ? JF.IC.fechar : ''; if (p._ic !== ic) { p._ic = ic; p.firstChild.innerHTML = ic; } });
   $('#dn').textContent = 'Diário #' + JF.dayNum(); $('#pg').textContent = feitos === 12 ? 'Você jogou todos os desafios de hoje.' : feitos ? feitos + ' de 12 desafios jogados' : '12 desafios esperando por você';
-  const nx = todos.find((a) => a.st === 'play') || todos.find((a) => a.st === 'new'), go = $('#h-go');
+  const go = $('#h-go');
   go.hidden = !nx; if (nx) { go.href = nx.G.page + '#diario-' + nx.lv; go.textContent = (nx.st === 'play' ? 'Continuar ' : 'Jogar ') + nx.G.curto + ' · ' + NOME[nx.lv]; }
   $('#copy').hidden = !todos.some((a) => a.parte);
 }
 // Apontar para um nível acende o ponto dele no sonar, e o contrário.
-const acende = (e) => { const x = e.target.closest && e.target.closest('[data-p]'), p = x && e.type !== 'focusout' ? x.dataset.p : ''; $$('[data-p]').forEach((n) => n.classList.toggle('on', n.dataset.p === p)); $$('.gj').forEach((n) => n.classList.toggle('on', !!p && !!x.closest('#dia') && p[0] === n.dataset.g)); };
+const acende = (e) => { const x = e.target.closest && e.target.closest('[data-p]'), p = x && e.type !== 'focusout' ? x.dataset.p : ''; $$('[data-p]').forEach((n) => n.classList.toggle('on', n.dataset.p === p)); };
 if (matchMedia('(hover:hover)').matches) document.addEventListener('pointerover', acende); document.addEventListener('focusin', acende);
 $('#copy').onclick = () => {
   const linhas = JG.map((G, i) => { const t = hoje[i].filter((a) => a.parte); return t.length ? '\n' + G.nome + ': ' + t.map((a) => NOME[a.lv] + ' ' + a.parte).join(' · ') : ''; }).join('');
@@ -182,6 +150,6 @@ addEventListener('pageshow', (e) => { if (e.persisted) desenhar(); }); addEventL
 document.addEventListener('visibilitychange', () => { if (!document.hidden) desenhar(); });
 }
 </script>
-<script type="module" src="conta.js?v=20261223"></script>
+<script type="module" src="conta.js?v=20261223b"></script>
 </body>
 </html>
