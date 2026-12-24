@@ -9,7 +9,7 @@
 <meta property="og:title" content="Jogos Fácil"><meta property="og:description" content="Quebra-cabeças de lógica diários: campo minado sem chute, batalha naval solitária e caça a submarinos pelo sonar. Um desafio por dia em quatro níveis."><meta property="og:type" content="website"><meta property="og:image" content="https://brunodecastrosilva.github.io/jogos-facil/icone-512.png">
 <meta name="theme-color" content="#0E0D11">
 <link rel="preload" href="fontes/dm.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="comum.css?v=20261223d">
+<link rel="stylesheet" href="comum.css?v=20261223e">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="icon" href="icone-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -50,7 +50,7 @@
 @media(max-height:500px){.hp{gap:8px;padding:8px max(10px,env(safe-area-inset-left))}.hj h1{font-size:19px;display:inline}.hj p{display:none}.tr .btn{min-height:40px}
 .js{flex:1;gap:10px}.gj{padding:12px 10px 10px;justify-content:space-between}.gj img{width:clamp(76px,28vh,116px);min-width:0}.gj h2{margin-top:6px;font-size:19px}.gj p{display:none}.lvl{grid-template-columns:1fr 1fr;gap:6px;padding-top:4px}.lb{min-height:46px}.lb b{font-size:14px}.lb>span{font-size:13px}.lb .lon{display:none}.lb b .cur{display:inline}.lv{margin:0;padding:6px 12px}}
 </style>
-<script src="comum.js?v=20261223d"></script>
+<script src="comum.js?v=20261223e"></script>
 </head>
 <body>
 <main class="hp">
@@ -94,7 +94,7 @@ let hoje = [];
 function desenhar() {
   hoje = JG.map((G) => ORD.map((lv) => situacao(G, lv)));
   const todos = hoje.flat(), feitos = todos.filter((a) => a.st === 'won' || a.st === 'lost').length, nx = todos.find((a) => a.st === 'play') || todos.find((a) => a.st === 'new');
-  $('#js').innerHTML = JG.map((G, i) => { const seq = Math.max(...hoje[i].map((a) => a.seq)); return '<article class="gj"><img src="arte/' + G.id + '.svg?v=20261223d" alt="" width="300" height="300"><h2>' + G.nome + '</h2><p>' + (seq > 1 ? '<span class="sq">' + seq + ' dias seguidos</span>' : G.desc) + '</p><div class="lvl">' + hoje[i].map((a) => '<a class="lb' + (a === nx ? ' prox' : '') + '"' + rot(G, a) + '><b><span class="lon">' + NOME[a.lv] + '</span><span class="cur">' + CURTO[a.lv] + '</span></b><span class="s-' + a.st + '">' + a.txt.replace(/ pulsos?$/, '<span class="lon">$&</span>') + '</span></a>').join('') + '</div><a class="lv" href="' + G.page + '#livre" aria-label="' + G.nome + ', Modo livre">Modo livre</a></article>'; }).join('');
+  $('#js').innerHTML = JG.map((G, i) => { const seq = Math.max(...hoje[i].map((a) => a.seq)); return '<article class="gj"><img src="arte/' + G.id + '.svg?v=20261223e" alt="" width="300" height="300"><h2>' + G.nome + '</h2><p>' + (seq > 1 ? '<span class="sq">' + seq + ' dias seguidos</span>' : G.desc) + '</p><div class="lvl">' + hoje[i].map((a) => '<a class="lb' + (a === nx ? ' prox' : '') + '"' + rot(G, a) + '><b><span class="lon">' + NOME[a.lv] + '</span><span class="cur">' + CURTO[a.lv] + '</span></b><span class="s-' + a.st + '">' + a.txt.replace(/ pulsos?$/, '<span class="lon">$&</span>') + '</span></a>').join('') + '</div><a class="lv" href="' + G.page + '#livre" aria-label="' + G.nome + ', Modo livre">Modo livre</a></article>'; }).join('');
   $('#dn').textContent = 'Diário #' + JF.dayNum(); $('#pg').textContent = feitos === 12 ? 'Tudo jogado hoje' : feitos + ' de 12 desafios jogados';
   $('#copy').hidden = !todos.some((a) => a.parte);
 }
@@ -109,6 +109,6 @@ addEventListener('pageshow', (e) => { if (e.persisted) desenhar(); }); addEventL
 document.addEventListener('visibilitychange', () => { if (!document.hidden) desenhar(); });
 }
 </script>
-<script type="module" src="conta.js?v=20261223d"></script>
+<script type="module" src="conta.js?v=20261223e"></script>
 </body>
 </html>
