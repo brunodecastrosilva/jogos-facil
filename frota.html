@@ -462,7 +462,9 @@ function testar(len, i) {
   }
   correr(); atualizar(false); JF.ferramentas();
 }
-function pintarEncaixes() { const p = new Set(); if (T) T.lista.forEach((x, k) => { if (k !== T.i) x.cs.forEach((j) => p.add(j)); }); cells.forEach((b, j) => b.classList.toggle('cab2', p.has(j) && !G.h[j] && G.m[j] === U)); cells.forEach((b, j) => b.classList.toggle('cab3', p.has(j) && !!G.h[j] && G.m[j] === W)); }
+// Com um navio na mão, os lugares onde ele cabe ficam pintados; os eliminados no teste não aparecem.
+const livres = (l) => encaixes(l).filter((x) => !G.el.includes(x.k));
+function pintarEncaixes() { const p = new Set(); if (!T && arm && !G.done && !hyp) livres(arm).forEach((x) => x.cs.forEach((j) => p.add(j))); if (T) T.lista.forEach((x, k) => { if (k !== T.i) x.cs.forEach((j) => p.add(j)); }); cells.forEach((b, j) => b.classList.toggle('cab2', p.has(j) && !G.h[j] && G.m[j] === U)); cells.forEach((b, j) => b.classList.toggle('cab3', p.has(j) && !!G.h[j] && G.m[j] === W)); }
 function sairTeste() { if (!T) return; tirar(); T = null; atualizar(false); salvar(); JF.ferramentas(); }
 function eliminar() {
   if (!T) return; const len = T.len, i = T.i, x = T.lista[i]; hist.push({ el: G.el.slice() });
@@ -497,10 +499,11 @@ function escolher(j) { for (let k = 1; k <= T.lista.length; k++) { const i = (T.
 /* ---------- levar o navio com o mouse ----------
    Clique num navio da frota: ele acompanha o ponteiro. Tab gira, clique no tabuleiro coloca, botão direito ou Esc solta. */
 const fl = document.createElement('div'); fl.className = 'leva'; fl.hidden = true; document.body.appendChild(fl);
-function soltar(fica) { if (!N) return; N = null; fl.hidden = true; document.documentElement.classList.remove('levando'); cells.forEach((b) => b.classList.remove('al', 'al2')); if (!fica) arm = 0; }
+function soltar(fica) { if (!N) return; N = null; fl.hidden = true; document.documentElement.classList.remove('levando'); cells.forEach((b) => { b.classList.remove('al', 'al2'); if (!T) b.classList.remove('cab2', 'cab3'); }); if (!fica) arm = 0; }
 function pegar(l, e) {
   soltar(); N = { l, x: e.clientX, y: e.clientY, a: '' }; if (!T) arm = l; document.documentElement.classList.add('levando'); fl.hidden = false; if (document.activeElement) document.activeElement.blur(); levar();
-  if (!L.get('visto-leva')) { L.set('visto-leva', 1); JF.aviso('Clique no tabuleiro para colocar. Tab gira o navio, Esc solta.', 5000); }
+  if (!T && !livres(l).length) JF.aviso('Não há lugar para este navio. Alguma marcação ou eliminação está errada.', 5000);
+  else if (!L.get('visto-leva')) { L.set('visto-leva', 1); JF.aviso('Clique no tabuleiro para colocar. Tab gira o navio, Esc solta.', 5000); }
 }
 // Bloco inicial do navio com o ponteiro no meio dele; perto da borda, ele encosta nela.
 function levar() {
@@ -512,11 +515,11 @@ function levar() {
     const lim = (x, m) => Math.max(0, Math.min(m, x)), c = deitado ? lim(Math.round(dx - l / 2), n - l) : lim(Math.floor(dx), n - 1), y = deitado ? lim(Math.floor(dy), n - 1) : lim(Math.round(dy - l / 2), n - l), i = y * n + c;
     a = l + ':' + i + (deitado || l === 1 ? 'h' : 'v'); v = Array.from({ length: l }, (_, k) => i + k * (deitado ? 1 : n));
   }
-  if (a === N.a) return; N.a = a; N.cs = v; const ls = T ? T.lista : encaixes(l); N.ok = ok = ls.some((x) => x.k === a);
+  if (a === N.a) return; N.a = a; N.cs = v; const ls = T ? T.lista : livres(l); N.ok = ok = ls.some((x) => x.k === a);
   cells.forEach((b, j) => { const em = v.includes(j); b.classList.toggle('al', em && ok); b.classList.toggle('al2', em && !ok); });
 }
 function colocar() {
-  if (!N || !N.a) return; if (!N.ok) { JF.aviso('Este navio não cabe aí.'); return; }
+  if (!N || !N.a) return; if (!N.ok) { JF.aviso(G.el.includes(N.a) ? 'Você eliminou este encaixe no teste.' : 'Este navio não cabe aí.'); return; }
   const a = N.a, cs = N.cs; solto = Date.now(); soltar();
   if (T) { testar(T.len, T.lista.findIndex((x) => x.k === a)); return; }
   const ch = []; cs.forEach((j) => por(j, S, ch)); cs.forEach((j) => volta(j).forEach((q) => { if (G.m[q] === U) por(q, W, ch); })); if (ch.length) fechar(ch); else atualizar(false);
@@ -602,7 +605,7 @@ const jogo = {
     [n(2, 'ok') + n(1, 'full') + n(4, 'over'), 'Acompanhe as cores dos números', ['Verde: a conta fechou. Apagado: linha resolvida. Vermelho ondulado: passou do número ou não dá mais para chegar nele.', 'Clique no número para completar a linha com água.']],
     ['<span class="pill" style="width:66px"></span><span class="pill" style="width:44px;margin-left:12px;background:var(--accent);opacity:.5"></span>', 'Confira a frota', 'Os navios embaixo do tabuleiro ficam verdes quando estão completos e cercados por água nas pontas.'],
     ['<span class="c o hy">' + e + '</span><span class="c o hy">' + d + '</span><span class="c k cab2"></span><span class="c k cab2"></span>', 'Teste os encaixes', ['Clique em Testar encaixes. O jogo pinta todos os lugares onde o maior navio que falta ainda cabe e mostra um por vez, já com a água em volta.', 'Não serve? Elimine, e ele some da lista. Achou o lugar certo? Clique em É aqui. Se um número ficar vermelho, aquele encaixe não fecha.', 'Clique num bloco pintado para ir direto a ele, ou num navio da frota para testar outro tamanho. No teclado: <kbd>H</kbd> liga, as setas trocam e <kbd>Delete</kbd> elimina.']],
-    ['<span class="pill" style="width:78px"></span><kbd style="margin-left:14px">Tab</kbd>', 'Pegue o navio com o mouse', ['No computador, clique num navio da frota e ele acompanha o ponteiro. <kbd>Tab</kbd> gira. Clique no tabuleiro para colocar, já com a água em volta.', 'Verde é onde ele cabe, vermelho é onde não cabe. Botão direito ou <kbd>Esc</kbd> solta o navio.']],
+    ['<span class="pill" style="width:78px"></span><kbd style="margin-left:14px">Tab</kbd>', 'Pegue o navio com o mouse', ['No computador, clique num navio da frota: ele acompanha o ponteiro, e todos os lugares onde cabe ficam pintados de laranja. <kbd>Tab</kbd> gira. Clique no tabuleiro para colocar, já com a água em volta.', 'Verde é onde ele cabe, vermelho é onde não cabe. Botão direito ou <kbd>Esc</kbd> solta o navio.']],
     ['<span class="pill" style="background:var(--res)"></span><span class="cl" style="margin-left:14px">1<span class="tg"><i style="width:9px"></i></span></span>', 'Reserve um navio', 'Sabe que uma linha tem um submarino, mas não onde? Clique no navio, embaixo do tabuleiro, e depois no número da linha. Clique no navio reservado para liberar.'],
     ['<span class="led" style="min-width:64px;font-size:22px">#1</span>', 'Jogue o Diário', ['Todo dia tem um tabuleiro novo em cada nível, igual para todo mundo. O tempo só corre a partir da sua primeira marcação e para quando você sai da tela.', 'Resolver em dias seguidos aumenta a sequência.', 'Para recomeçar do zero, use ⋯ e Reiniciar jogo. O tempo continua contando.']],
     ['<kbd>Ctrl</kbd><kbd>Z</kbd>', 'Atalhos do teclado', '<kbd>Ctrl</kbd>+<kbd>Z</kbd> desfaz. As setas movem o foco, <kbd>Espaço</kbd> marca navio e <kbd>A</kbd> marca água.']
