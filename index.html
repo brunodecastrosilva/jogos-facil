@@ -28,7 +28,7 @@
 .gj h2{margin:clamp(12px,2.2vh,22px) 0 0;font:700 clamp(23px,2vw,30px)/1.15 var(--font);letter-spacing:-.015em}
 .gj p{margin:6px 0 0;font-size:15.5px;line-height:1.35;color:var(--muted)}
 .sq{color:#D6ACFF;font-weight:600}
-.lvl{width:100%;margin-top:clamp(14px,2.4vh,24px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.lvl{width:100%;margin-top:auto;padding-top:clamp(14px,2.4vh,24px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .lb{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;min-height:56px;padding:6px 4px;border-radius:8px;background:var(--deep);text-decoration:none;transition:background .15s}
 .lb b{font-size:14.5px;line-height:1.25;font-weight:600;white-space:nowrap}.lb>span{font-size:14px;line-height:1.25;font-weight:600;color:var(--muted);white-space:nowrap}
 .lb>.s-won{color:var(--accent)}.lb>.s-lost{color:var(--bad)}.lb>.s-play{color:var(--start)}.lb .cur{display:none}
@@ -46,9 +46,9 @@
 @media(max-width:600px){.hp{padding:12px max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));gap:10px}
 .hj{padding:0 4px}.hj h1{font-size:20px}.hj p{margin:1px 0 0;font-size:13.5px}#pg{display:none}.hj p span+span::before{content:none}
 .tr{gap:2px}.tr .btn{width:44px;padding:0;background:none}.tr .btn>span{display:none}
-.js{gap:10px}.gj{padding:12px 10px 10px;min-height:168px}.gj img{height:min(16vh,128px);margin-left:4px}.gj h2{font-size:24px}.lvl{gap:6px;margin-top:10px}.lb{min-height:52px}.lb b{font-size:14.5px}.lb>span{font-size:13px}}
+.js{gap:10px}.gj{padding:12px 10px 10px;min-height:168px}.gj img{height:min(16vh,128px);margin-left:4px}.gj h2{font-size:24px}.lvl{gap:6px;padding-top:10px}.lb{min-height:52px}.lb b{font-size:14.5px}.lb>span{font-size:13px}}
 @media(max-height:500px){.hp{gap:8px;padding:8px max(10px,env(safe-area-inset-left))}.hj h1{font-size:19px;display:inline}.hj p{display:none}.tr .btn{min-height:40px}
-.js{flex:1;gap:10px}.gj{padding:12px 10px 10px;justify-content:space-between}.gj img{width:clamp(76px,28vh,116px);min-width:0}.gj h2{margin-top:6px;font-size:19px}.gj p{display:none}.lvl{grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}.lb{min-height:46px}.lb b{font-size:14px}.lb>span{font-size:13px}.lb .lon{display:none}.lb b .cur{display:inline}.lv{margin:0;padding:6px 12px}}
+.js{flex:1;gap:10px}.gj{padding:12px 10px 10px;justify-content:space-between}.gj img{width:clamp(76px,28vh,116px);min-width:0}.gj h2{margin-top:6px;font-size:19px}.gj p{display:none}.lvl{grid-template-columns:1fr 1fr;gap:6px;padding-top:4px}.lb{min-height:46px}.lb b{font-size:14px}.lb>span{font-size:13px}.lb .lon{display:none}.lb b .cur{display:inline}.lv{margin:0;padding:6px 12px}}
 </style>
 <script src="comum.js?v=20261223d"></script>
 </head>
@@ -73,7 +73,7 @@ document.body.insertAdjacentHTML('afterbegin', JF.SIMBOLOS); $('#jf-ib').innerHT
 const DESC = {
   minas: 'Campo minado sem chute: tudo se resolve com lógica.',
   frota: 'Ache os navios pelos números de cada linha e coluna.',
-  eco: 'Cada pulso diz a distância até o submarino mais próximo.'
+  eco: 'Ache os submarinos pela distância dos ecos.'
 };
 const JG = JOGOS.map((g) => Object.assign({ desc: DESC[g.id] }, g));
 
