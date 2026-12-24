@@ -27,8 +27,9 @@
 .pin{position:absolute;left:9%;top:9%;width:max(4px,11%);aspect-ratio:1;border-radius:50%;background:var(--accent);z-index:2}
 .hu.new{animation:pop .24s cubic-bezier(.2,.8,.3,1.15)}.k.rise{animation:rise .22s cubic-bezier(.2,.8,.3,1.1)}@keyframes rise{from{transform:translateY(4px);opacity:.4}}
 /* Hipótese em âmbar, erro em vermelho */
-.hy{outline:2px dashed var(--start);outline-offset:-3px}
 .hy .hh,.hy .hs{background:var(--esc),linear-gradient(180deg,#FFB86C 50%,#E8934A 50%)}.hy .hv{background:var(--esc),linear-gradient(90deg,#FFB86C 50%,#E8934A 50%)}.hy .hq{background:linear-gradient(180deg,#FFB86C 50%,#E8934A 50%)}.hy .wvs{background-image:url(arte/onda-laranja.webp?v=2)}
+/* Lugares onde o navio testado ainda cabe */
+.bd .c.cab2{background:linear-gradient(rgba(255,184,108,.72),rgba(255,184,108,.72)),var(--bloco)}.bd .c.cab3{background:#5a4630}.gi .c.cab2{background:linear-gradient(rgba(255,184,108,.72),rgba(255,184,108,.72)),var(--bloco)}
 .er{outline:2px dashed var(--bad);outline-offset:-3px}
 .wait{margin:0;grid-column:1/-1;padding:72px 24px;color:var(--muted);text-align:center}
 .bd.vazio{display:block;width:auto}
@@ -46,8 +47,10 @@
 .warn{position:absolute;bottom:100%;left:50%;translate:-50% 0;margin:0;padding:8px 14px;border-radius:8px;background:var(--hover);color:var(--bad);font-weight:600;font-size:14px;width:max-content;max-width:min(420px,94vw);text-align:center;z-index:4}
 .ac,.hip{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px}
 @media(min-width:1000px) and (min-height:501px){.pe{display:grid;grid-template-columns:1fr auto 1fr;width:100%;column-gap:22px}.ac{display:contents}#hy-un{grid-area:1/1;justify-self:end}.fleet{grid-area:1/2}.hip{grid-area:1/3;justify-content:flex-start}}
+.teste .hip{gap:6px}.teste #hy-s{min-width:82px;text-align:center;font-variant-numeric:tabular-nums}.teste .hip .btn{min-width:84px;padding:0 14px}.teste .hip .ib{width:38px;height:42px}.ac .sec#hy-no{color:var(--ink)}
+@media(min-width:1000px) and (min-height:501px){.pe.teste{display:flex;flex-direction:row;justify-content:center}.pe.teste #hy-un{display:none}}
 .ac .btn{min-height:42px;font-size:15px;font-weight:600}.ac .sec{min-width:148px;background:var(--surface);color:var(--muted)}@media(hover:hover){.ac .sec:hover:not(:disabled){background:var(--raise);color:var(--ink);filter:none}}.ac p{margin:0;font-weight:600;color:var(--start)}.ac p.bad{color:var(--bad)}
-.mob .pe{gap:4px}.mob .fleet li{height:30px}.mob .pill{width:calc(var(--l)*13px);height:11px}.mob .shp{padding:0 5px}.mob .ac .btn{font-size:14px;padding:6px 12px}.mob #hy-un{display:none}
+.mob .pe{gap:4px}.mob .fleet li{height:30px}.mob .pill{width:calc(var(--l)*13px);height:11px}.mob .shp{padding:0 5px}.mob .ac .btn{font-size:14px;padding:6px 12px}.mob #hy-un{display:none}.mob .teste .hip{gap:4px}.mob .teste #hy-s{min-width:64px;font-size:14px}.mob .teste .hip .btn{min-width:66px;padding:6px 8px}.mob .teste .hip .ib{width:32px;min-width:0;padding:0}
 .deit .pe{grid-column:1/-1;grid-row:2}.deit .play{grid-template-rows:minmax(0,1fr) auto}.deit .pe{flex-direction:row;justify-content:center;gap:14px}.deit .fleet{flex-wrap:nowrap}.deit .fleet li{height:34px}.deit .pill{width:calc(var(--l)*10px)}.deit .ac .sec{min-width:0}
 .gi .cl{width:32px;height:40px;font-size:20px;flex:none}.gi .pill{--l:1;width:22px;height:13px}.gi .tg i{height:6px}
 </style>
@@ -56,7 +59,7 @@
 <body>
 <script>
 'use strict';
-const { $ } = JF, L = JF.casca({ id: 'frota', leds: ['Partes a achar', 'Tempo'], icones: ['<i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F8F8F2" d="M8 7h8a5 5 0 0 1 5 5H3a5 5 0 0 1 5-5Z"/><path fill="#C1C3D8" d="M3 12h18a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5Z"/><circle cx="12" cy="12" r="1.8" fill="#44475A"/></svg></i>', JF.IC.relogio], pe: '<div class="pe" id="pe"><ul class="fleet" id="fl" aria-label="Frota"></ul><p class="warn" id="fl-w" role="status" hidden></p><div class="ac"><button class="btn sec" id="hy-un" type="button">Desfazer</button><div class="hip"><button class="btn sec" id="hy-on" type="button">Testar hipótese</button><p id="hy-s" role="status" hidden></p><button class="btn pri" id="hy-ok" type="button" hidden>Confirmar</button><button class="btn del" id="hy-no" type="button" hidden>Descartar</button></div></div></div>' });
+const { $ } = JF, L = JF.casca({ id: 'frota', leds: ['Partes a achar', 'Tempo'], icones: ['<i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F8F8F2" d="M8 7h8a5 5 0 0 1 5 5H3a5 5 0 0 1 5-5Z"/><path fill="#C1C3D8" d="M3 12h18a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5Z"/><circle cx="12" cy="12" r="1.8" fill="#44475A"/></svg></i>', JF.IC.relogio], pe: '<div class="pe" id="pe"><ul class="fleet" id="fl" aria-label="Frota"></ul><p class="warn" id="fl-w" role="status" hidden></p><div class="ac"><button class="btn sec" id="hy-un" type="button">Desfazer</button><div class="hip"><button class="btn sec" id="hy-on" type="button">Testar encaixes</button><button class="ib" id="hy-a" type="button" aria-label="Encaixe anterior" title="Encaixe anterior" hidden></button><p id="hy-s" role="status" hidden></p><button class="ib" id="hy-p" type="button" aria-label="Próximo encaixe" title="Próximo encaixe" hidden></button><button class="btn sec" id="hy-no" type="button" hidden>Eliminar</button><button class="btn go" id="hy-ok" type="button" hidden>É aqui</button><button class="ib" id="hy-x" type="button" aria-label="Sair do teste" title="Sair do teste" hidden></button></div></div></div>' });
 /*ENGINE-START*/
 function engine(){
   // Estados de um bloco: 0 desconhecido, 1 água, 2 navio.
@@ -264,7 +267,7 @@ function engine(){
 /*ENGINE-END*/
 const TAM = { facil: ['8 × 8, 9 navios', 'Resolve só contando linhas e colunas.'], medio: ['10 × 10, 10 navios', 'A mesma lógica, com campo maior e menos pistas.'], dificil: ['10 × 10, 10 navios', 'Pede testar hipóteses: e se este bloco for navio?'], expert: ['10 × 10, 10 navios', 'Quase sem pistas. Exige pensar na frota inteira.'] };
 const U = 0, W = 1, S = 2, E = engine(), bd = $('#bd');
-let G = null, cells = [], sig = [], rowEl = [], colEl = [], hist = [], drag = null, ocupado = false, hyp = false, conflito = false, arm = 0, genId = 0, worker = null, t0 = 0, relogio = 0;
+let G = null, cells = [], sig = [], rowEl = [], colEl = [], hist = [], drag = null, ocupado = false, hyp = false, conflito = false, arm = 0, genId = 0, worker = null, T = null, t0 = 0, relogio = 0;
 
 
 /* ---------- tempo: conta a partir da primeira marcação, só com o jogo na tela ---------- */
@@ -276,7 +279,7 @@ function parar() { clearInterval(relogio); if (t0 && G) { G.ms += Date.now() - t
 /* ---------- partida ---------- */
 // O tabuleiro é gerado em segundo plano, para a tela não travar.
 function gerar(lv, semente, pronto) {
-  const id = ++genId; parar(); ocupado = true; G = null; hist = []; hyp = false; arm = 0;
+  const id = ++genId; parar(); ocupado = true; G = null; T = null; hist = []; hyp = false; arm = 0;
   bd.className = 'bd vazio'; bd.innerHTML = '<p class="wait" role="status">Preparando um tabuleiro sem chute…</p>'; cells = [];
   $('#fl').innerHTML = ''; $('#fl-w').hidden = true; $('#pe').style.visibility = 'hidden';
   JF.led('b', '0:00'); JF.led('a', '–'); JF.encerrou(false);
@@ -289,9 +292,9 @@ function gerar(lv, semente, pronto) {
 }
 function comecar(p, v, dia) {
   G = p; const n2 = p.n * p.n; v = v || {};
-  G.m = v.m || p.given.slice(); G.h = v.h && v.h.length === n2 ? v.h : new Array(n2).fill(0); G.res = v.res || []; G.time = v.time || 0; G.ms = v.ms || G.time * 1000; G.done = !!v.done;
+  G.m = v.m || p.given.slice(); G.h = v.h && v.h.length === n2 ? v.h : new Array(n2).fill(0); G.res = v.res || []; G.el = v.el || []; G.time = v.time || 0; G.ms = v.ms || G.time * 1000; G.done = !!v.done;
   G.daily = dia; G.dlv = p.level;
-  hyp = !G.done && G.h.some(Boolean); G.total = p.sol.filter((x) => x === S).length; arm = 0; hist = [];
+  T = null; hyp = !G.done && G.h.some(Boolean); G.total = p.sol.filter((x) => x === S).length; arm = 0; hist = [];
   if (G.done) { G.m = G.m.map((x) => x || W); G.h.fill(0); }
   montar(); atualizar(false); $('#pe').style.visibility = '';
   JF.led('b', JF.fmt(G.time)); JF.encerrou(G.done); if (G.time && !G.done) correr();
@@ -299,7 +302,7 @@ function comecar(p, v, dia) {
 }
 const pacote = () => ({ level: G.level, n: G.n, rows: G.rows, cols: G.cols, fleet: G.fleet, sol: G.sol, shape: G.shape, given: G.given });
 function salvar() {
-  if (!G) return; const ms = G.ms + (t0 ? Date.now() - t0 : 0), o = { p: pacote(), m: G.m, h: G.h, res: G.res, time: Math.min(5999, Math.floor(ms / 1000)), ms };
+  if (!G) return; const ms = G.ms + (t0 ? Date.now() - t0 : 0), o = { p: pacote(), m: T ? T.m : G.m, h: T ? G.h.map(() => 0) : G.h, res: G.res, el: G.el, time: Math.min(5999, Math.floor(ms / 1000)), ms };
   L.set('dia-' + G.dlv, Object.assign(o, { key: G.daily, done: G.done }));
 }
 const okv = (v) => v && v.p && TAM[v.p.level] && v.m && v.m.length === v.p.n * v.p.n;
@@ -334,7 +337,7 @@ function atualizar(anim) {
   const n = G.n, N = n * n; let postas = 0; conflito = false;
   for (let i = 0; i < N; i++) {
     const v = G.m[i]; let err = false, hl = null;
-    if (v === S) { postas++; const r = Math.floor(i / n), c = i % n; [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach((d) => { const y = r + d[0], x = c + d[1]; if (y >= 0 && y < n && x >= 0 && x < n && G.m[y * n + x] === S) err = true; }); hl = hull(i); }
+    if (v === S) { if (!T || !G.h[i]) postas++; const r = Math.floor(i / n), c = i % n; [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach((d) => { const y = r + d[0], x = c + d[1]; if (y >= 0 && y < n && x >= 0 && x < n && G.m[y * n + x] === S) err = true; }); hl = hull(i); }
     const hy = G.h[i] && v !== U; if (err) conflito = true;
     const sg = v + (hl ? hl[0] + hl[1] : '') + (err ? '!' : '') + (hy ? 'h' : ''); if (sg === sig[i]) continue;
     const antes = sig[i] ? +sig[i][0] : -1, b = cells[i], gv = G.given[i];
@@ -354,7 +357,7 @@ function atualizar(anim) {
   };
   const f = Array.from({ length: n }, (_, k) => k);
   f.forEach((r) => linha(rowEl[r], G.rows[r], f.map((c) => r * n + c))); f.forEach((c) => linha(colEl[c], G.cols[c], f.map((r) => r * n + c)));
-  JF.led('a', G.total - postas, (G.total - postas) + ' partes de navio a achar'); barraHipotese();
+  JF.led('a', G.total - postas, (G.total - postas) + ' partes de navio a achar'); barraHipotese(); pintarEncaixes();
 }
 // Navio completo: trecho reto de navio com água (ou a borda) nas duas pontas.
 function achados(){
@@ -374,16 +377,16 @@ function nomeNavio(l){return l===1?'Submarino':'Navio de '+l+' partes';}
 function nomeLinha(k){return (k[0]==='r'?'linha ':'coluna ')+(+k.slice(1)+1);}
 // Frota: cada navio está achado, reservado para uma linha ou coluna, ou livre.
 function frota() {
-  const F = achados(), f = F.n, usados = {}, sobra = [], tem = {}, por = {};
+  const F = naBase(achados), f = F.n, usados = {}, sobra = [], tem = {}, por = {};
   G.fleet.forEach((l) => { tem[l] = (tem[l] || 0) + 1; });
-  G.res = G.res.filter((x) => (F.on[x.len + x.line] || 0) <= x.base); G.res.forEach((x, i) => { (por[x.len] = por[x.len] || []).push(i); });
+  if (!T) G.res = G.res.filter((x) => (F.on[x.len + x.line] || 0) <= x.base); G.res.forEach((x, i) => { (por[x.len] = por[x.len] || []).push(i); });
   let armado = false;
   const h = G.fleet.map((l) => {
     usados[l] = (usados[l] || 0) + 1; const k = usados[l], nf = Math.min(f[l] || 0, tem[l]), rs = por[l] || []; let cls = '', fim = '', lab = nomeNavio(l), ri = '', dis = '', pr = 'false';
     if (k <= nf) { cls = 'fd'; lab += ', achado'; dis = ' disabled'; }
     else if (k - nf <= rs.length) { ri = rs[k - nf - 1]; cls = 'rs'; const ln = nomeLinha(G.res[ri].line); fim = '<span class="rt">' + ln + '</span>'; lab += ', reservado para a ' + ln + '. Clique para liberar'; }
-    else { lab += ', livre. Clique para reservar'; if (arm === l && !armado) { armado = true; pr = 'true'; } }
-    return '<li class="' + cls + '"><button class="shp" type="button" data-l="' + l + '" data-r="' + ri + '" aria-pressed="' + pr + '" aria-label="' + lab + '" title="' + (dis ? '' : ri === '' ? 'Reservar para uma linha ou coluna' : 'Liberar') + '"' + dis + '><span class="pill" style="--l:' + l + '"></span></button>' + fim + '</li>';
+    else { lab += T ? ', testar os encaixes' : ', livre. Clique para reservar'; if ((T ? T.len : arm) === l && !armado) { armado = true; pr = 'true'; } }
+    return '<li class="' + cls + '"><button class="shp" type="button" data-l="' + l + '" data-r="' + ri + '" aria-pressed="' + pr + '" aria-label="' + lab + '" title="' + (dis ? '' : T ? 'Testar os encaixes deste navio' : ri === '' ? 'Reservar para uma linha ou coluna' : 'Liberar') + '"' + dis + '><span class="pill" style="--l:' + l + '"></span></button>' + fim + '</li>';
   }).join('');
   const ul = $('#fl'); if (ul._h !== h || !ul.firstChild) { ul._h = h; ul.innerHTML = h; }
   if (!armado) arm = 0; bd.classList.toggle('alvo', !!arm);
@@ -394,13 +397,14 @@ function frota() {
 }
 $('#fl').addEventListener('click', (e) => {
   const b = e.target.closest('.shp'); if (!b || !G || G.done || b.disabled) return; const l = +b.dataset.l;
+  if (T) { testar(l); return; }
   if (b.dataset.r !== '') { G.res.splice(+b.dataset.r, 1); arm = 0; } else { arm = arm === l ? 0 : l; if (arm) JF.aviso((JF.mob() ? 'Toque' : 'Clique') + ' no número da linha ou da coluna onde esse navio está.', 5000); }
   atualizar(false); salvar(); const t = $('#fl .shp[aria-pressed="true"]') || $('#fl .shp[data-l="' + l + '"]:not(:disabled)'); if (t) t.focus({ preventScroll: true });
 });
 function passar(i) { const n = G ? G.n : 0, r = i < 0 ? -1 : Math.floor(i / n), c = i < 0 ? -1 : i % n; rowEl.forEach((e, k) => e.classList.toggle('hv', k === r)); colEl.forEach((e, k) => e.classList.toggle('hv', k === c)); }
 
 /* ---------- jogadas ---------- */
-const travado = (i) => G.given[i] || (hyp && G.m[i] !== U && !G.h[i]);
+const travado = (i) => T || G.given[i] || (hyp && G.m[i] !== U && !G.h[i]);
 function por(i, v, ch) { if (travado(i) || G.m[i] === v) return; ch.push(i, G.m[i], G.h[i]); G.m[i] = v; G.h[i] = hyp && v !== U ? 1 : 0; }
 function fechar(ch) {
   if (!ch.length) return; const primeira = !hist.length && !G.time;
@@ -408,19 +412,80 @@ function fechar(ch) {
   for (let i = 0; i < G.m.length; i++) if (G.h[i] || (G.m[i] === S) !== (G.sol[i] === S)) return;
   vencer();
 }
-function desfazer() { if (!G || G.done || !hist.length) return; const ch = hist.pop(); for (let q = ch.length - 3; q >= 0; q -= 3) { G.m[ch[q]] = ch[q + 1]; G.h[ch[q]] = ch[q + 2]; } if (G.h.some(Boolean)) hyp = true; atualizar(true); salvar(); JF.ferramentas(); }
-// Hipótese: uma camada de marcações em âmbar que se confirma ou se descarta de uma vez.
-function barraHipotese() {
-  const n = G.h.filter(Boolean).length, s = $('#hy-s'); $('#pe').style.visibility = G.done ? 'hidden' : '';
-  $('#hy-on').hidden = hyp; $('#hy-ok').hidden = !hyp; $('#hy-no').hidden = !hyp; s.hidden = !hyp; s.className = conflito ? 'bad' : ''; $('#hy-un').disabled = !hist.length;
-  if (hyp) s.textContent = conflito ? '! Há contradição.' : n ? 'Hipótese: ' + n + (n === 1 ? ' bloco' : ' blocos') : 'Marque a hipótese';
+function desfazer() {
+  if (!G || G.done || !hist.length) return; const len = T && T.len; tirar(); T = null; const ch = hist.pop();
+  if (ch.el) G.el = ch.el; else for (let q = ch.length - 3; q >= 0; q -= 3) { G.m[ch[q]] = ch[q + 1]; G.h[ch[q]] = ch[q + 2]; }
+  if (G.h.some(Boolean)) hyp = true;
+  if (len && !hyp) testar(len); else atualizar(true); salvar(); JF.ferramentas();
 }
+
+/* ---------- testar encaixes ----------
+   O jogo marca todos os lugares onde o navio escolhido ainda cabe. A pessoa vê um de cada vez, com a água em volta, e elimina ou confirma.
+   T = { len: tamanho, m: campo sem o teste, lista, i }. Enquanto há teste, G.m e G.h trazem a prévia; T.m guarda o campo de verdade. */
+const naBase = (f) => { if (!T) return f(); const m = G.m; G.m = T.m; const x = f(); G.m = m; return x; };
+function tirar() { if (T) { G.m = T.m; G.h.fill(0); } }
+const volta = (i) => { const n = G.n, r = Math.floor(i / n), c = i % n, o = []; for (let y = Math.max(0, r - 1); y <= Math.min(n - 1, r + 1); y++) for (let x = Math.max(0, c - 1); x <= Math.min(n - 1, c + 1); x++) if (y !== r || x !== c) o.push(y * n + x); return o; };
+// Cabe: não pisa em água, não encosta em outro navio, respeita a forma das pistas e não passa do número da linha e da coluna.
+function encaixes(l) {
+  const n = G.n, m = G.m, o = [], sr = new Array(n).fill(0), sc = new Array(n).fill(0); m.forEach((v, i) => { if (v === S) { sr[Math.floor(i / n)]++; sc[i % n]++; } });
+  for (let d = 0; d < (l === 1 ? 1 : 2); d++) for (let a = 0; a < n * n; a++) {
+    const r = Math.floor(a / n), c = a % n; if ((d ? r : c) + l > n) continue;
+    const cs = Array.from({ length: l }, (_, k) => a + k * (d ? n : 1)); if (cs.some((i) => m[i] === W)) continue;
+    if (cs.some((i) => volta(i).some((j) => m[j] === S && !cs.includes(j)))) continue;
+    if (cs.some((i, k) => G.given[i] === S && (l === 1 ? G.shape[i] !== 1 : k === 0 ? G.shape[i] !== (d ? 5 : 3) : k === l - 1 ? G.shape[i] !== (d ? 6 : 4) : [1, 3, 4, 5, 6].includes(G.shape[i])))) continue;
+    const nr = {}, nc = {}; cs.forEach((i) => { if (m[i] === U) { const y = Math.floor(i / n), x = i % n; nr[y] = (nr[y] || 0) + 1; nc[x] = (nc[x] || 0) + 1; } });
+    if (Object.keys(nr).some((y) => sr[y] + nr[y] > G.rows[y]) || Object.keys(nc).some((x) => sc[x] + nc[x] > G.cols[x])) continue;
+    if (!Object.keys(nr).length && cs.every((i) => volta(i).every((j) => cs.includes(j) || m[j] === W))) continue; // esse navio já está pronto
+    o.push({ k: l + ':' + a + (d ? 'v' : 'h'), cs });
+  }
+  return o;
+}
+// Maior navio que ainda falta achar.
+const falta = () => { const f = naBase(achados).n, t = {}; G.fleet.forEach((l) => { t[l] = (t[l] || 0) + 1; }); return Object.keys(t).map(Number).sort((a, b) => b - a).find((l) => (f[l] || 0) < t[l]) || 0; };
+function testar(len, i) {
+  if (!G || G.done || hyp) return; tirar(); const m = G.m; arm = 0; T = null;
+  const lista = encaixes(len).filter((x) => !G.el.includes(x.k)); T = { len, m, lista, i: lista.length ? ((i || 0) % lista.length + lista.length) % lista.length : -1 };
+  G.m = m.slice(); G.h = m.map(() => 0);
+  if (T.i >= 0) {
+    const n = G.n, cs = lista[T.i].cs, poe = (j, v) => { if (G.m[j] === U) { G.m[j] = v; G.h[j] = 1; } };
+    cs.forEach((j) => poe(j, S)); cs.forEach((j) => volta(j).forEach((q) => poe(q, W)));
+    // Linha ou coluna do navio que fechou a conta: o resto dela vira água.
+    const ls = new Set(cs.map((j) => Math.floor(j / n))), co = new Set(cs.map((j) => j % n));
+    [...[...ls].map((k) => [G.rows[k], (q) => k * n + q]), ...[...co].map((k) => [G.cols[k], (q) => q * n + k])].forEach(([tot, at]) => { let t = 0; for (let q = 0; q < n; q++) if (G.m[at(q)] === S) t++; if (t === tot) for (let q = 0; q < n; q++) poe(at(q), W); });
+  }
+  correr(); atualizar(false); JF.ferramentas();
+}
+function pintarEncaixes() { const p = new Set(); if (T) T.lista.forEach((x, k) => { if (k !== T.i) x.cs.forEach((j) => p.add(j)); }); cells.forEach((b, j) => b.classList.toggle('cab2', p.has(j) && !G.h[j] && G.m[j] === U)); cells.forEach((b, j) => b.classList.toggle('cab3', p.has(j) && !!G.h[j] && G.m[j] === W)); }
+function sairTeste() { if (!T) return; tirar(); T = null; atualizar(false); salvar(); JF.ferramentas(); }
+function eliminar() {
+  if (!T) return; const len = T.len, i = T.i, x = T.lista[i]; hist.push({ el: G.el.slice() });
+  if (x) G.el.push(x.k); else G.el = G.el.filter((k) => !k.startsWith(len + ':')); // sem nenhum encaixe: devolve os eliminados deste navio
+  testar(len, i < T.lista.length - 1 ? i : 0); salvar(); JF.ferramentas();
+}
+function confirmar() {
+  if (!T || T.i < 0 || conflito) return; const len = T.len, novo = G.m, h = G.h, ch = []; tirar(); T = null;
+  novo.forEach((v, j) => { if (v !== G.m[j]) { ch.push(j, G.m[j], 0); G.m[j] = v; } }); fechar(ch);
+  if (G.done) return; const l = falta(); if (l) testar(l === len ? len : l);
+}
+function barraHipotese() {
+  const q = (id) => $('#hy-' + id), vz = T && T.i < 0, ant = hyp && !T; $('#pe').style.visibility = G.done ? 'hidden' : ''; $('#pe').classList.toggle('teste', !!T);
+  q('on').hidden = !!T || hyp; q('s').hidden = q('ok').hidden = q('no').hidden = !T && !hyp; q('a').hidden = q('p').hidden = q('x').hidden = !T; q('un').disabled = !hist.length;
+  q('s').className = conflito || vz ? 'bad' : ''; q('ok').disabled = !!T && (vz || conflito); q('ok').textContent = ant ? 'Confirmar' : 'É aqui'; q('a').disabled = q('p').disabled = !!T && T.lista.length < 2;
+  const dev = vz && G.el.some((k) => k.startsWith(T.len + ':')); q('no').textContent = ant ? 'Descartar' : dev ? 'Rever' : 'Eliminar'; q('no').disabled = !!vz && !dev;
+  if (T) { q('s').textContent = vz ? 'Nenhum' : (T.i + 1) + ' de ' + T.lista.length; q('s').title = vz ? 'Nenhum encaixe: alguma marcação ou eliminação está errada' : conflito ? 'Este encaixe não fecha: algum número fica errado' : 'Encaixes possíveis deste navio'; }
+  else if (hyp) q('s').textContent = conflito ? '! Há contradição.' : 'Hipótese antiga';
+}
+// Só para partidas salvas com a hipótese livre de antes: confirma ou descarta tudo.
 function fimHipotese(fica) {
   if (!hyp || !G || G.done) return; const ch = [];
   for (let i = 0; i < G.h.length; i++) if (G.h[i]) { ch.push(i, G.m[i], 1); G.h[i] = 0; if (!fica) G.m[i] = U; }
   hyp = false; if (ch.length) fechar(ch); else { atualizar(false); salvar(); }
 }
-$('#hy-un').onclick = desfazer; $('#hy-on').onclick = () => { if (G && !G.done) { hyp = true; atualizar(false); } }; $('#hy-ok').onclick = () => fimHipotese(true); $('#hy-no').onclick = () => fimHipotese(false);
+$('#hy-un').onclick = desfazer; $('#hy-on').onclick = () => { if (G && !G.done) { const l = falta(); if (l) testar(l); else JF.aviso('A frota inteira já está no tabuleiro. Confira os números em vermelho.'); } };
+$('#hy-ok').onclick = () => (T ? confirmar() : fimHipotese(true)); $('#hy-no').onclick = () => (T ? eliminar() : fimHipotese(false)); $('#hy-x').onclick = sairTeste;
+$('#hy-a').onclick = () => testar(T.len, T.i - 1); $('#hy-p').onclick = () => testar(T.len, T.i + 1); $('#hy-a').innerHTML = JF.IC.voltar; $('#hy-p').innerHTML = JF.IC.ir; $('#hy-x').innerHTML = JF.IC.fechar;
+// Clique num bloco durante o teste: vai para o próximo encaixe que passa por ele.
+function escolher(j) { for (let k = 1; k <= T.lista.length; k++) { const i = (T.i + k) % T.lista.length; if (T.lista[i].cs.includes(j)) { testar(T.len, i); return; } } }
 
 const alvo = (e) => { const b = e.target.closest('[data-i]'); return b ? +b.dataset.i : -1; };
 bd.addEventListener('pointerdown', (e) => {
@@ -431,9 +496,9 @@ bd.addEventListener('pointerdown', (e) => {
 bd.addEventListener('pointerover', (e) => { if (e.pointerType !== 'mouse') return; const i = alvo(e); passar(i); if (drag && i >= 0 && G.m[i] === drag.o && !travado(i)) { por(i, drag.v, drag.ch); atualizar(true); } });
 bd.addEventListener('pointerleave', () => passar(-1));
 ['pointerup', 'pointercancel'].forEach((n) => addEventListener(n, () => { if (!drag) return; const ch = drag.ch; drag = null; if (G && !G.done) fechar(ch); }));
-bd.addEventListener('contextmenu', (e) => { const i = alvo(e); if (e.isTrusted || i < 0 || !G || G.done) return; const ch = []; por(i, G.m[i] === W ? U : W, ch); fechar(ch); }); // toque longo: água
+bd.addEventListener('contextmenu', (e) => { const i = alvo(e); if (T || e.isTrusted || i < 0 || !G || G.done) return; const ch = []; por(i, G.m[i] === W ? U : W, ch); fechar(ch); }); // toque longo: água
 bd.addEventListener('click', (e) => {
-  if (!G || G.done) return; const cl = e.target.closest('.cl'), ch = [];
+  if (!G || G.done) return; const cl = e.target.closest('.cl'), ch = []; if (T) { const j = alvo(e); if (j >= 0) escolher(j); return; }
   if (cl) {
     const ln = cl.dataset.line; if (arm) { G.res.push({ len: arm, line: ln, base: achados().on[arm + ln] || 0 }); arm = 0; JF.aviso(''); atualizar(false); salvar(); return; }
     const k = +ln.slice(1), n = G.n; for (let q = 0; q < n; q++) { const j = ln[0] === 'r' ? k * n + q : q * n + k; if (G.m[j] === U) por(j, W, ch); } fechar(ch); return;
@@ -442,7 +507,7 @@ bd.addEventListener('click', (e) => {
   const o = G.m[i], m = e.detail === 0 ? 'ship' : jogo.mao; por(i, m === 'erase' ? U : m === 'water' ? (o === W ? U : W) : o === S ? U : S, ch); fechar(ch);
 });
 bd.addEventListener('keydown', (e) => {
-  const i = alvo(e); if (i < 0 || !G) return;
+  const i = alvo(e); if (i < 0 || !G || T) return;
   if (/^Arrow/.test(e.key)) { const t = JF.seta(e, i, G.n, G.n); if (t >= 0) { cells[i].tabIndex = -1; cells[t].tabIndex = 0; cells[t].focus(); passar(t); } return; }
   if (G.done || e.ctrlKey || e.metaKey) return; const ch = [];
   if (/^[aAxX]$/.test(e.key)) por(i, G.m[i] === W ? U : W, ch); else if (e.key === 'Delete' || e.key === 'Backspace') por(i, U, ch); else return;
@@ -450,9 +515,10 @@ bd.addEventListener('keydown', (e) => {
 });
 addEventListener('keydown', (e) => {
   if (!G || G.done || JF.vista !== 'jogo' || JF.janelaAberta()) return;
-  if (e.key === 'Escape' && arm) { arm = 0; atualizar(false); }
+  if (T && /^(Escape|ArrowLeft|ArrowRight|Delete|Backspace)$/.test(e.key)) { e.preventDefault(); if (e.key === 'Escape') sairTeste(); else if (e.key.startsWith('A')) testar(T.len, T.i + (e.key === 'ArrowLeft' ? -1 : 1)); else if (!$('#hy-no').disabled) eliminar(); }
+  else if (e.key === 'Escape' && arm) { arm = 0; atualizar(false); }
   else if ((e.ctrlKey || e.metaKey) && /^z$/i.test(e.key)) { e.preventDefault(); desfazer(); }
-  else if (/^h$/i.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) { if (!hyp) $('#hy-on').onclick(); else if (!G.h.some(Boolean)) fimHipotese(false); }
+  else if (/^h$/i.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) { if (T) sairTeste(); else if (!hyp) $('#hy-on').onclick(); }
 });
 function vencer() {
   parar(); G.done = true; G.m = G.m.map((x) => x || W); hyp = false; atualizar(true); JF.onda(cells, G.n); JF.led('b', JF.fmt(G.time)); JF.encerrou(true); salvar(); JF.ferramentas();
@@ -473,7 +539,7 @@ const jogo = {
   },
   grade: () => (G ? { cols: G.n + (JF.mob() ? .8 : 1.6), lins: G.n + .8 } : null),
   barra: [['ship', 'Navio', '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8.5" width="18" height="7" rx="3.5" fill="#A9C0C7" stroke="none"/></svg>', 1], ['water', 'Água', '<svg class="ic" style="color:#4FA6BF" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>', 1], ['erase', 'Apagar', '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20H9L4 15l9-9 7 7-6 6"/></svg>', 1], '|', ['undo', 'Desfazer', JF.IC.desfazer]],
-  ferramenta(id, mao) { if (mao) jogo.mao = id; else desfazer(); }, desligada: (id) => id === 'undo' && (!G || G.done || !hist.length),
+  ferramenta(id, mao) { if (T && mao) return; if (mao) jogo.mao = id; else desfazer(); }, desligada: (id) => (T && id !== 'undo') || id === 'undo' && (!G || G.done || !hist.length),
   resultado() {
     if (!G || !G.daily || !G.done) return null; const s = est(G.dlv), h = s.hist[G.daily], t = JF.fmt(h ? h.t : G.time);
     return { key: G.daily, numero: t, recorde: !!h && h.t === s.best, rotulo: !h || h.t === s.best ? 'Seu melhor tempo' : 'Melhor: ' + JF.fmt(s.best), seq: JF.sequencia(s), texto: '⚓ Frota localizada em ' + t };
@@ -490,7 +556,7 @@ const jogo = {
     [o(e + '<i class="pin"></i>') + o(g + '<i class="pin"></i>'), 'Use as pistas fixas', 'Blocos com o ponto verde já vêm revelados. A forma mostra se é ponta, meio ou submarino.'],
     [n(2, 'ok') + n(1, 'full') + n(4, 'over'), 'Acompanhe as cores dos números', ['Verde: a conta fechou. Apagado: linha resolvida. Vermelho ondulado: passou do número ou não dá mais para chegar nele.', 'Clique no número para completar a linha com água.']],
     ['<span class="pill" style="width:66px"></span><span class="pill" style="width:44px;margin-left:12px;background:var(--accent);opacity:.5"></span>', 'Confira a frota', 'Os navios embaixo do tabuleiro ficam verdes quando estão completos e cercados por água nas pontas.'],
-    ['<span class="c o hy">' + e + '</span><span class="c o hy">' + d + '</span><span class="c o hy">' + g + '</span>', 'Teste uma hipótese', 'Clique em Testar hipótese e marque em âmbar. Deu contradição? Descarte tudo de uma vez. Fechou? Confirme. A tecla <kbd>H</kbd> também liga.'],
+    ['<span class="c o hy">' + e + '</span><span class="c o hy">' + d + '</span><span class="c k cab2"></span><span class="c k cab2"></span>', 'Teste os encaixes', ['Clique em Testar encaixes. O jogo pinta todos os lugares onde o maior navio que falta ainda cabe e mostra um por vez, já com a água em volta.', 'Não serve? Elimine, e ele some da lista. Achou o lugar certo? Clique em É aqui. Se um número ficar vermelho, aquele encaixe não fecha.', 'Clique num bloco pintado para ir direto a ele, ou num navio da frota para testar outro tamanho. No teclado: <kbd>H</kbd> liga, as setas trocam e <kbd>Delete</kbd> elimina.']],
     ['<span class="pill" style="background:var(--res)"></span><span class="cl" style="margin-left:14px">1<span class="tg"><i style="width:9px"></i></span></span>', 'Reserve um navio', 'Sabe que uma linha tem um submarino, mas não onde? Clique no navio, embaixo do tabuleiro, e depois no número. Clique no navio de novo para liberar.'],
     ['<span class="led" style="min-width:64px;font-size:22px">#1</span>', 'Jogue o Diário', ['Todo dia tem um tabuleiro novo em cada nível, igual para todo mundo. O tempo só corre a partir da sua primeira marcação e para quando você sai da tela.', 'Resolver em dias seguidos aumenta a sequência.']],
     ['<kbd>Ctrl</kbd><kbd>Z</kbd>', 'Atalhos do teclado', '<kbd>Ctrl</kbd>+<kbd>Z</kbd> desfaz. As setas movem o foco, <kbd>Espaço</kbd> marca navio e <kbd>A</kbd> marca água.']
