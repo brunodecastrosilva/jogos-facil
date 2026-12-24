@@ -28,6 +28,10 @@
 .hu.new{animation:pop .24s cubic-bezier(.2,.8,.3,1.15)}.k.rise{animation:rise .22s cubic-bezier(.2,.8,.3,1.1)}@keyframes rise{from{transform:translateY(4px);opacity:.4}}
 /* Hipótese em âmbar, erro em vermelho */
 .hy .hh,.hy .hs{background:var(--esc),linear-gradient(180deg,#FFB86C 50%,#E8934A 50%)}.hy .hv{background:var(--esc),linear-gradient(90deg,#FFB86C 50%,#E8934A 50%)}.hy .hq{background:linear-gradient(180deg,#FFB86C 50%,#E8934A 50%)}.hy .wvs{background-image:url(arte/onda-laranja.webp?v=2)}
+/* Navio na ponta do mouse e o lugar onde ele vai cair */
+.leva{position:fixed;left:0;top:0;z-index:70;pointer-events:none;border-radius:99px;background:radial-gradient(circle at center,#44475A 0 calc(var(--cs)*.1),transparent calc(var(--cs)*.1 + .6px)) center/var(--ps) 100% repeat-x,var(--aco);box-shadow:0 10px 22px rgba(0,0,0,.45);opacity:.94;transition:rotate .14s ease-out}
+.levando,.levando *{cursor:grabbing!important}
+.bd .c.c.al{background:linear-gradient(rgba(80,250,123,.6),rgba(80,250,123,.6)),var(--bloco)}.bd .c.c.al2{background:linear-gradient(rgba(255,85,85,.6),rgba(255,85,85,.6)),var(--bloco)}
 /* Lugares onde o navio testado ainda cabe */
 .bd .c.cab2{background:linear-gradient(rgba(255,184,108,.72),rgba(255,184,108,.72)),var(--bloco)}.bd .c.cab3{background:#5a4630}.gi .c.cab2{background:linear-gradient(rgba(255,184,108,.72),rgba(255,184,108,.72)),var(--bloco)}
 .er{outline:2px dashed var(--bad);outline-offset:-3px}
@@ -267,7 +271,7 @@ function engine(){
 /*ENGINE-END*/
 const TAM = { facil: ['8 × 8, 9 navios', 'Resolve só contando linhas e colunas.'], medio: ['10 × 10, 10 navios', 'A mesma lógica, com campo maior e menos pistas.'], dificil: ['10 × 10, 10 navios', 'Pede testar hipóteses: e se este bloco for navio?'], expert: ['10 × 10, 10 navios', 'Quase sem pistas. Exige pensar na frota inteira.'] };
 const U = 0, W = 1, S = 2, E = engine(), bd = $('#bd');
-let G = null, cells = [], sig = [], rowEl = [], colEl = [], hist = [], drag = null, ocupado = false, hyp = false, conflito = false, arm = 0, genId = 0, worker = null, T = null, t0 = 0, relogio = 0;
+let G = null, cells = [], sig = [], rowEl = [], colEl = [], hist = [], drag = null, ocupado = false, hyp = false, conflito = false, arm = 0, genId = 0, worker = null, T = null, N = null, deitado = true, solto = 0, t0 = 0, relogio = 0;
 
 
 /* ---------- tempo: conta a partir da primeira marcação, só com o jogo na tela ---------- */
@@ -279,7 +283,7 @@ function parar() { clearInterval(relogio); if (t0 && G) { G.ms += Date.now() - t
 /* ---------- partida ---------- */
 // O tabuleiro é gerado em segundo plano, para a tela não travar.
 function gerar(lv, semente, pronto) {
-  const id = ++genId; parar(); ocupado = true; G = null; T = null; hist = []; hyp = false; arm = 0;
+  const id = ++genId; parar(); ocupado = true; soltar(); G = null; T = null; hist = []; hyp = false; arm = 0;
   bd.className = 'bd vazio'; bd.innerHTML = '<p class="wait" role="status">Preparando um tabuleiro sem chute…</p>'; cells = [];
   $('#fl').innerHTML = ''; $('#fl-w').hidden = true; $('#pe').style.visibility = 'hidden';
   JF.led('b', '0:00'); JF.led('a', '–'); JF.encerrou(false);
@@ -291,6 +295,7 @@ function gerar(lv, semente, pronto) {
   } catch (e) { local(); }
 }
 function comecar(p, v, dia) {
+  soltar();
   G = p; const n2 = p.n * p.n; v = v || {};
   G.m = v.m || p.given.slice(); G.h = v.h && v.h.length === n2 ? v.h : new Array(n2).fill(0); G.res = v.res || []; G.el = v.el || []; G.time = v.time || 0; G.ms = v.ms || G.time * 1000; G.done = !!v.done;
   G.daily = dia; G.dlv = p.level;
@@ -385,8 +390,8 @@ function frota() {
     usados[l] = (usados[l] || 0) + 1; const k = usados[l], nf = Math.min(f[l] || 0, tem[l]), rs = por[l] || []; let cls = '', fim = '', lab = nomeNavio(l), ri = '', dis = '', pr = 'false';
     if (k <= nf) { cls = 'fd'; lab += ', achado'; dis = ' disabled'; }
     else if (k - nf <= rs.length) { ri = rs[k - nf - 1]; cls = 'rs'; const ln = nomeLinha(G.res[ri].line); fim = '<span class="rt">' + ln + '</span>'; lab += ', reservado para a ' + ln + '. Clique para liberar'; }
-    else { lab += T ? ', testar os encaixes' : ', livre. Clique para reservar'; if ((T ? T.len : arm) === l && !armado) { armado = true; pr = 'true'; } }
-    return '<li class="' + cls + '"><button class="shp" type="button" data-l="' + l + '" data-r="' + ri + '" aria-pressed="' + pr + '" aria-label="' + lab + '" title="' + (dis ? '' : T ? 'Testar os encaixes deste navio' : ri === '' ? 'Reservar para uma linha ou coluna' : 'Liberar') + '"' + dis + '><span class="pill" style="--l:' + l + '"></span></button>' + fim + '</li>';
+    else { lab += T ? ', testar os encaixes' : ', livre. Clique para pegar'; if ((T ? T.len : arm) === l && !armado) { armado = true; pr = 'true'; } }
+    return '<li class="' + cls + '"><button class="shp" type="button" data-l="' + l + '" data-r="' + ri + '" aria-pressed="' + pr + '" aria-label="' + lab + '" title="' + (dis ? '' : T ? 'Testar os encaixes deste navio' : ri === '' ? 'Pegar este navio' : 'Liberar') + '"' + dis + '><span class="pill" style="--l:' + l + '"></span></button>' + fim + '</li>';
   }).join('');
   const ul = $('#fl'); if (ul._h !== h || !ul.firstChild) { ul._h = h; ul.innerHTML = h; }
   if (!armado) arm = 0; bd.classList.toggle('alvo', !!arm);
@@ -397,7 +402,9 @@ function frota() {
 }
 $('#fl').addEventListener('click', (e) => {
   const b = e.target.closest('.shp'); if (!b || !G || G.done || b.disabled) return; const l = +b.dataset.l;
-  if (T) { testar(l); return; }
+  const rato = e.detail > 0 && !JF.toque(), mesmo = N && N.l === l;
+  if (T) { if (T.len !== l) testar(l); if (rato) { if (mesmo) soltar(); else pegar(l, e); } return; }
+  if (rato && b.dataset.r === '') { if (mesmo) soltar(); else pegar(l, e); atualizar(false); return; }
   if (b.dataset.r !== '') { G.res.splice(+b.dataset.r, 1); arm = 0; } else { arm = arm === l ? 0 : l; if (arm) JF.aviso((JF.mob() ? 'Toque' : 'Clique') + ' no número da linha ou da coluna onde esse navio está.', 5000); }
   atualizar(false); salvar(); const t = $('#fl .shp[aria-pressed="true"]') || $('#fl .shp[data-l="' + l + '"]:not(:disabled)'); if (t) t.focus({ preventScroll: true });
 });
@@ -487,6 +494,43 @@ $('#hy-a').onclick = () => testar(T.len, T.i - 1); $('#hy-p').onclick = () => te
 // Clique num bloco durante o teste: vai para o próximo encaixe que passa por ele.
 function escolher(j) { for (let k = 1; k <= T.lista.length; k++) { const i = (T.i + k) % T.lista.length; if (T.lista[i].cs.includes(j)) { testar(T.len, i); return; } } }
 
+/* ---------- levar o navio com o mouse ----------
+   Clique num navio da frota: ele acompanha o ponteiro. Tab gira, clique no tabuleiro coloca, botão direito ou Esc solta. */
+const fl = document.createElement('div'); fl.className = 'leva'; fl.hidden = true; document.body.appendChild(fl);
+function soltar(fica) { if (!N) return; N = null; fl.hidden = true; document.documentElement.classList.remove('levando'); cells.forEach((b) => b.classList.remove('al', 'al2')); if (!fica) arm = 0; }
+function pegar(l, e) {
+  soltar(); N = { l, x: e.clientX, y: e.clientY, a: '' }; if (!T) arm = l; document.documentElement.classList.add('levando'); fl.hidden = false; if (document.activeElement) document.activeElement.blur(); levar();
+  if (!L.get('visto-leva')) { L.set('visto-leva', 1); JF.aviso('Clique no tabuleiro para colocar. Tab gira o navio, Esc solta.', 5000); }
+}
+// Bloco inicial do navio com o ponteiro no meio dele; perto da borda, ele encosta nela.
+function levar() {
+  if (!N || !G) return; const p = cells[0].getBoundingClientRect(), passo = cells[1].getBoundingClientRect().left - p.left, cs = p.width, n = G.n, l = N.l, dx = (N.x - p.left) / passo, dy = (N.y - p.top) / passo;
+  const larg = (l * passo - (passo - cs)) * .94; fl.style.width = larg + 'px'; fl.style.backgroundPosition = (larg - l * passo) / 2 + 'px 50%,0 0'; fl.style.height = cs * .66 + 'px'; fl.style.setProperty('--ps', passo + 'px'); fl.style.setProperty('--cs', cs + 'px');
+  fl.style.translate = 'calc(' + N.x + 'px - 50%) calc(' + N.y + 'px - 50%)'; fl.style.rotate = deitado ? '0deg' : '90deg';
+  let a = '', v = [], ok = false;
+  if (dx > -.3 && dy > -.3 && dx < n + .3 && dy < n + .3) {
+    const lim = (x, m) => Math.max(0, Math.min(m, x)), c = deitado ? lim(Math.round(dx - l / 2), n - l) : lim(Math.floor(dx), n - 1), y = deitado ? lim(Math.floor(dy), n - 1) : lim(Math.round(dy - l / 2), n - l), i = y * n + c;
+    a = l + ':' + i + (deitado || l === 1 ? 'h' : 'v'); v = Array.from({ length: l }, (_, k) => i + k * (deitado ? 1 : n));
+  }
+  if (a === N.a) return; N.a = a; N.cs = v; const ls = T ? T.lista : encaixes(l); N.ok = ok = ls.some((x) => x.k === a);
+  cells.forEach((b, j) => { const em = v.includes(j); b.classList.toggle('al', em && ok); b.classList.toggle('al2', em && !ok); });
+}
+function colocar() {
+  if (!N || !N.a) return; if (!N.ok) { JF.aviso('Este navio não cabe aí.'); return; }
+  const a = N.a, cs = N.cs; solto = Date.now(); soltar();
+  if (T) { testar(T.len, T.lista.findIndex((x) => x.k === a)); return; }
+  const ch = []; cs.forEach((j) => por(j, S, ch)); cs.forEach((j) => volta(j).forEach((q) => { if (G.m[q] === U) por(q, W, ch); })); if (ch.length) fechar(ch); else atualizar(false);
+}
+addEventListener('pointermove', (e) => { if (N && e.pointerType === 'mouse') { N.x = e.clientX; N.y = e.clientY; levar(); } });
+addEventListener('resize', () => { if (N) { N.a = ''; levar(); } });
+addEventListener('keydown', (e) => { if (!N) return; if (e.key === 'Tab') { e.preventDefault(); e.stopPropagation(); deitado = !deitado; N.a = ''; levar(); } else if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); soltar(); atualizar(false); } }, true);
+// Clique fora do tabuleiro e da frota solta o navio.
+addEventListener('pointerdown', (e) => {
+  if (!N || e.pointerType !== 'mouse' || e.target.closest('.shp') || (e.button === 0 && e.target.closest('.cl'))) return;
+  if (e.button === 0 && N.a) { e.preventDefault(); e.stopPropagation(); colocar(); return; }
+  if (e.button === 2) { e.preventDefault(); e.stopPropagation(); } else solto = Date.now(); soltar(); atualizar(false);
+}, true);
+
 const alvo = (e) => { const b = e.target.closest('[data-i]'); return b ? +b.dataset.i : -1; };
 bd.addEventListener('pointerdown', (e) => {
   const i = alvo(e); if (!G || G.done || i < 0 || e.pointerType !== 'mouse' || travado(i)) return;
@@ -498,9 +542,9 @@ bd.addEventListener('pointerleave', () => passar(-1));
 ['pointerup', 'pointercancel'].forEach((n) => addEventListener(n, () => { if (!drag) return; const ch = drag.ch; drag = null; if (G && !G.done) fechar(ch); }));
 bd.addEventListener('contextmenu', (e) => { const i = alvo(e); if (T || e.isTrusted || i < 0 || !G || G.done) return; const ch = []; por(i, G.m[i] === W ? U : W, ch); fechar(ch); }); // toque longo: água
 bd.addEventListener('click', (e) => {
-  if (!G || G.done) return; const cl = e.target.closest('.cl'), ch = []; if (T) { const j = alvo(e); if (j >= 0) escolher(j); return; }
+  if (!G || G.done) return; const cl = e.target.closest('.cl'), ch = []; if (Date.now() - solto < 400) return; if (T) { const j = alvo(e); if (j >= 0) escolher(j); return; }
   if (cl) {
-    const ln = cl.dataset.line; if (arm) { G.res.push({ len: arm, line: ln, base: achados().on[arm + ln] || 0 }); arm = 0; JF.aviso(''); atualizar(false); salvar(); return; }
+    const ln = cl.dataset.line; if (arm) { soltar(1); G.res.push({ len: arm, line: ln, base: achados().on[arm + ln] || 0 }); arm = 0; JF.aviso(''); atualizar(false); salvar(); return; }
     const k = +ln.slice(1), n = G.n; for (let q = 0; q < n; q++) { const j = ln[0] === 'r' ? k * n + q : q * n + k; if (G.m[j] === U) por(j, W, ch); } fechar(ch); return;
   }
   const i = alvo(e); if (i < 0 || (e.detail !== 0 && !JF.toque())) return;
@@ -531,7 +575,7 @@ const jogo = {
   id: 'frota', obj: 'tabuleiro', mao: 'ship',
   dica: ['Clique marca navio, botão direito marca água', 'Escolha Navio ou Água e toque nos blocos'],
   sobre: (k) => TAM[k].join('. '), acabou: () => !!G && G.done, andando: () => !!G && !G.done && (hist.length > 0 || G.time > 0), diaDe: () => (G ? G.daily : JF.dayKey()), ocupado: () => ocupado,
-  sair() { salvar(); parar(); }, salvar, pausar: parar, retomar() { if (G && !G.done && (G.time || hist.length)) correr(); },
+  sair() { salvar(); parar(); }, salvar, pausar() { soltar(); parar(); }, retomar() { if (G && !G.done && (G.time || hist.length)) correr(); },
   situacao(lv, key) { const v = L.get('dia-' + lv); return v && v.key === key ? (v.done ? 'won' : v.time > 0 ? 'play' : '') : ''; },
   abrirDia(lv, key) {
     const v = L.get('dia-' + lv); if (okv(v) && v.key === key && v.p.level === lv) { genId++; ocupado = false; comecar(v.p, v, key); return; }
@@ -557,7 +601,8 @@ const jogo = {
     [n(2, 'ok') + n(1, 'full') + n(4, 'over'), 'Acompanhe as cores dos números', ['Verde: a conta fechou. Apagado: linha resolvida. Vermelho ondulado: passou do número ou não dá mais para chegar nele.', 'Clique no número para completar a linha com água.']],
     ['<span class="pill" style="width:66px"></span><span class="pill" style="width:44px;margin-left:12px;background:var(--accent);opacity:.5"></span>', 'Confira a frota', 'Os navios embaixo do tabuleiro ficam verdes quando estão completos e cercados por água nas pontas.'],
     ['<span class="c o hy">' + e + '</span><span class="c o hy">' + d + '</span><span class="c k cab2"></span><span class="c k cab2"></span>', 'Teste os encaixes', ['Clique em Testar encaixes. O jogo pinta todos os lugares onde o maior navio que falta ainda cabe e mostra um por vez, já com a água em volta.', 'Não serve? Elimine, e ele some da lista. Achou o lugar certo? Clique em É aqui. Se um número ficar vermelho, aquele encaixe não fecha.', 'Clique num bloco pintado para ir direto a ele, ou num navio da frota para testar outro tamanho. No teclado: <kbd>H</kbd> liga, as setas trocam e <kbd>Delete</kbd> elimina.']],
-    ['<span class="pill" style="background:var(--res)"></span><span class="cl" style="margin-left:14px">1<span class="tg"><i style="width:9px"></i></span></span>', 'Reserve um navio', 'Sabe que uma linha tem um submarino, mas não onde? Clique no navio, embaixo do tabuleiro, e depois no número. Clique no navio de novo para liberar.'],
+    ['<span class="pill" style="width:78px"></span><kbd style="margin-left:14px">Tab</kbd>', 'Pegue o navio com o mouse', ['No computador, clique num navio da frota e ele acompanha o ponteiro. <kbd>Tab</kbd> gira. Clique no tabuleiro para colocar, já com a água em volta.', 'Verde é onde ele cabe, vermelho é onde não cabe. Botão direito ou <kbd>Esc</kbd> solta o navio.']],
+    ['<span class="pill" style="background:var(--res)"></span><span class="cl" style="margin-left:14px">1<span class="tg"><i style="width:9px"></i></span></span>', 'Reserve um navio', 'Sabe que uma linha tem um submarino, mas não onde? Clique no navio, embaixo do tabuleiro, e depois no número da linha. Clique no navio reservado para liberar.'],
     ['<span class="led" style="min-width:64px;font-size:22px">#1</span>', 'Jogue o Diário', ['Todo dia tem um tabuleiro novo em cada nível, igual para todo mundo. O tempo só corre a partir da sua primeira marcação e para quando você sai da tela.', 'Resolver em dias seguidos aumenta a sequência.']],
     ['<kbd>Ctrl</kbd><kbd>Z</kbd>', 'Atalhos do teclado', '<kbd>Ctrl</kbd>+<kbd>Z</kbd> desfaz. As setas movem o foco, <kbd>Espaço</kbd> marca navio e <kbd>A</kbd> marca água.']
   ];
