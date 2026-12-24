@@ -27,6 +27,9 @@
 .gj img{width:min(78%,300px,calc(100dvh - 430px));min-width:150px;height:auto;aspect-ratio:1}
 .gj h2{margin:clamp(12px,2.2vh,22px) 0 0;font:700 clamp(23px,2vw,30px)/1.15 var(--font);letter-spacing:-.015em}
 .gj p{margin:6px 0 0;font-size:15.5px;line-height:1.35;color:var(--muted)}
+/* O cartão inteiro é um link para o próximo nível do jogo (ou o Modo livre, com o dia completo); os níveis ficam por cima */
+.gj{position:relative;transition:background .15s}.tudo{text-decoration:none}.tudo::after{content:'';position:absolute;inset:0;border-radius:12px}.tudo:focus-visible{outline:none}.tudo:focus-visible::after{outline:3px solid #fff;outline-offset:2px}
+.lb,.lv{position:relative;z-index:1}@media(hover:hover){.gj:hover{background:#25242C}}.gj:active:not(:has(.lb:active,.lv:active)){background:#2A2932}
 .sq{color:#D6ACFF;font-weight:600}
 .lvl{width:100%;margin-top:auto;padding-top:clamp(14px,2.4vh,24px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .lb{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;min-height:56px;padding:6px 4px;border-radius:8px;background:var(--deep);text-decoration:none;transition:background .15s}
@@ -94,7 +97,7 @@ let hoje = [];
 function desenhar() {
   hoje = JG.map((G) => ORD.map((lv) => situacao(G, lv)));
   const todos = hoje.flat(), feitos = todos.filter((a) => a.st === 'won' || a.st === 'lost').length, nx = todos.find((a) => a.st === 'play') || todos.find((a) => a.st === 'new');
-  $('#js').innerHTML = JG.map((G, i) => { const seq = Math.max(...hoje[i].map((a) => a.seq)); return '<article class="gj"><img src="arte/' + G.id + '.svg?v=20261223e" alt="" width="300" height="300"><h2>' + G.nome + '</h2><p>' + (seq > 1 ? '<span class="sq">' + seq + ' dias seguidos</span>' : G.desc) + '</p><div class="lvl">' + hoje[i].map((a) => '<a class="lb' + (a === nx ? ' prox' : '') + '"' + rot(G, a) + '><b><span class="lon">' + NOME[a.lv] + '</span><span class="cur">' + CURTO[a.lv] + '</span></b><span class="s-' + a.st + '">' + a.txt.replace(/ pulsos?$/, '<span class="lon">$&</span>') + '</span></a>').join('') + '</div><a class="lv" href="' + G.page + '#livre" aria-label="' + G.nome + ', Modo livre">Modo livre</a></article>'; }).join('');
+  $('#js').innerHTML = JG.map((G, i) => { const seq = Math.max(...hoje[i].map((a) => a.seq)), vez = hoje[i].find((a) => a.st === 'play') || hoje[i].find((a) => a.st === 'new'), abre = G.page + (vez ? '#diario-' + vez.lv : '#livre'); return '<article class="gj"><img src="arte/' + G.id + '.svg?v=20261223e" alt="" width="300" height="300"><h2><a class="tudo" href="' + abre + '" aria-label="' + G.nome + ', ' + (vez ? 'Diário ' + NOME[vez.lv] + ': ' + vez.txt : 'Modo livre') + '">' + G.nome + '</a></h2><p>' + (seq > 1 ? '<span class="sq">' + seq + ' dias seguidos</span>' : G.desc) + '</p><div class="lvl">' + hoje[i].map((a) => '<a class="lb' + (a === nx ? ' prox' : '') + '"' + rot(G, a) + '><b><span class="lon">' + NOME[a.lv] + '</span><span class="cur">' + CURTO[a.lv] + '</span></b><span class="s-' + a.st + '">' + a.txt.replace(/ pulsos?$/, '<span class="lon">$&</span>') + '</span></a>').join('') + '</div><a class="lv" href="' + G.page + '#livre" aria-label="' + G.nome + ', Modo livre">Modo livre</a></article>'; }).join('');
   $('#dn').textContent = 'Diário #' + JF.dayNum(); $('#pg').textContent = feitos === 12 ? 'Tudo jogado hoje' : feitos + ' de 12 desafios jogados';
   $('#copy').hidden = !todos.some((a) => a.parte);
 }
