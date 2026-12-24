@@ -76,10 +76,10 @@ function aviso(t, ms) {
 }
 
 /* ---------- Janela ---------- */
-let abridor = null, jnT = 0, contaT = 0;
+let abridor = null, jnT = 0;
 const janelaAberta = () => { const w = $('#dgw'); return !!w && !w.hidden && !w.classList.contains('out'); };
 function janela(o) {
-  clearTimeout(jnT); clearInterval(contaT); abridor = document.activeElement; aviso('');
+  clearTimeout(jnT); abridor = document.activeElement; aviso('');
   $('#dg-t').textContent = o.titulo; $('#dg-s').textContent = o.sub || ''; $('#dg-s').hidden = !o.sub;
   const b = $('#dg-b'), f = $('#dg-f'); b.textContent = ''; f.textContent = ''; b.hidden = !o.corpo;
   if (o.corpo) b.appendChild(o.corpo);
@@ -89,7 +89,7 @@ function janela(o) {
 }
 function fecharJanela() {
   if (!janelaAberta()) return;
-  clearInterval(contaT); $('.app').inert = false;
+  $('.app').inert = false;
   const fim = () => { $('#scrim').hidden = true; $('#dgw').hidden = true; };
   if (calmo()) fim(); else { $('#scrim').classList.add('out'); $('#dgw').classList.add('out'); jnT = setTimeout(fim, 280); }
   if (abridor && abridor.isConnected && abridor.focus) abridor.focus({ preventScroll: true });
@@ -188,15 +188,16 @@ function rota(grava) {
 }
 
 /* ---------- Resultado do Diário ---------- */
+// Placar: o número da partida bem grande, uma linha embaixo dele e as barrinhas do dia, as mesmas da guia.
 function resultado() {
   const r = J.resultado(); if (!r) return; verBotao();
   const nx = proximo(J.id, dlv), key = r.key, corpo = document.createElement('div');
-  corpo.innerHTML = '<p class="dres">' + r.frase + '</p>' + (r.trilha ? '<p class="trail" aria-hidden="true">' + r.trilha + '</p>' : '') + '<div class="st4">' + r.quadros.map((x) => '<div class="stb"><b>' + x[0] + '</b><span>' + x[1] + '</span></div>').join('') + '</div><p class="nxt"></p><div class="man"></div>';
-  const cd = () => { $('.nxt', corpo).innerHTML = key !== dayKey() ? 'O ' + J.obj + ' novo já está disponível. Feche esta janela para jogar.' : 'Próximo ' + J.obj + ' em <b>' + falta() + '</b>'; };
-  janela({ titulo: 'Diário #' + dayNum(key) + ' · ' + NOME[dlv], sub: dayLong(key), corpo, acoes: [
+  corpo.innerHTML = '<p class="big' + (r.perdeu ? ' lost' : '') + '">' + r.numero + '</p><p class="dres' + (r.recorde ? ' rcd' : '') + '">' + r.rotulo + '</p>' +
+    '<div class="dseg" aria-hidden="true">' + ORD.map((k) => '<i class="sg ' + (J.situacao(k, key) === 'play' ? 'curso' : J.situacao(k, key)) + '"></i>').join('') + '</div>' +
+    (key !== dayKey() ? '<p>O ' + J.obj + ' novo já está disponível. Feche esta janela para jogar.</p>' : '') + '<div class="man"></div>';
+  janela({ titulo: NOME[dlv], corpo, acoes: [
     { nome: nx.nome, cls: 'go', faz() { fecharJanela(); if (nx.lv) { abrirDia(nx.lv); ir('dia'); } else location.href = nx.href; } },
-    { nome: 'Compartilhar', cls: 'sec', faz: (b) => compartilhar(b, J.nome + ' · ' + NOME[dlv] + ' #' + dayNum(key) + ' · ' + dayLabel(key) + '\n' + r.texto + (r.seq > 1 ? '\n🔥 ' + r.seq + ' dias seguidos' : ''), $('.man', corpo)) }] });
-  cd(); contaT = setInterval(cd, 1000);
+    { nome: 'Compartilhar', cls: 'liso', faz: (b) => compartilhar(b, J.nome + ' · ' + NOME[dlv] + ' #' + dayNum(key) + ' · ' + dayLabel(key) + '\n' + r.texto + (r.seq > 1 ? '\n🔥 ' + r.seq + ' dias seguidos' : ''), $('.man', corpo)) }] });
 }
 // Chamado pelo jogo no fim do Diário: marca o nível e abre o resultado depois da animação.
 function fimDoDia(ms) { niveis(); const k = dlv; setTimeout(() => { if (dlv === k && vista === 'jogo' && J.acabou() && !janelaAberta()) resultado(); }, ms); }
@@ -204,10 +205,10 @@ function fimDoDia(ms) { niveis(); const k = dlv; setTimeout(() => { if (dlv === 
 /* ---------- Recordes ---------- */
 function recordes() {
   const r = J.recordes(), lista = (a) => '<ul class="rec">' + a.map((x) => '<li><div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>' + (x[2] === null ? '<span>' + (x[3] || '—') + '</span>' : '<b class="t">' + x[2] + '</b>') + '</li>').join('') + '</ul>';
-  $('#v-rec').innerHTML = '<div class="tit"><img src="arte/' + J.id + '.svg?v=20261224c" alt=""><div><h1>Recordes</h1><p class="sb">' + r.nota + ' Tudo fica guardado neste navegador e, se você entrar com o Google, também na sua conta.</p></div></div>' + lista(r.dia);
+  $('#v-rec').innerHTML = '<div class="tit"><img src="arte/' + J.id + '.svg?v=20261224d" alt=""><div><h1>Recordes</h1><p class="sb">' + r.nota + ' Tudo fica guardado neste navegador e, se você entrar com o Google, também na sua conta.</p></div></div>' + lista(r.dia);
 }
 function passos(a, fim) {
-  $('#v-como').innerHTML = '<div class="tit"><img src="arte/' + J.id + '.svg?v=20261224c" alt=""><div><h1>Como jogar</h1><p class="sb">' + a.length + ' passos, na ordem em que você usa.</p></div></div>' + a.map((s, i) => '<section class="gs"><div class="gi" aria-hidden="true">' + s[0] + '</div><div class="gt"><h2><span class="gn" aria-hidden="true">' + (i + 1) + '</span>' + s[1] + '</h2>' + [].concat(s[2]).map((p) => '<p>' + p + '</p>').join('') + '</div></section>').join('') + (fim ? '<p>' + fim + '</p>' : '');
+  $('#v-como').innerHTML = '<div class="tit"><img src="arte/' + J.id + '.svg?v=20261224d" alt=""><div><h1>Como jogar</h1><p class="sb">' + a.length + ' passos, na ordem em que você usa.</p></div></div>' + a.map((s, i) => '<section class="gs"><div class="gi" aria-hidden="true">' + s[0] + '</div><div class="gt"><h2><span class="gn" aria-hidden="true">' + (i + 1) + '</span>' + s[1] + '</h2>' + [].concat(s[2]).map((p) => '<p>' + p + '</p>').join('') + '</div></section>').join('') + (fim ? '<p>' + fim + '</p>' : '');
 }
 
 /* ---------- Tamanho do tabuleiro ----------

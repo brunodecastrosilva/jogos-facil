@@ -9,10 +9,10 @@
 <meta property="og:title" content="Eco · Jogos Fácil"><meta property="og:description" content="Caça a submarinos por pulsos de sonar: cada pulso mostra a distância até o submarino mais próximo. Um mar novo por dia, em quatro níveis."><meta property="og:type" content="website"><meta property="og:image" content="https://brunodecastrosilva.github.io/jogos-facil/icone-512.png">
 <meta name="theme-color" content="#0E0D11">
 <link rel="preload" href="fontes/dm.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="comum.css?v=20261224c">
-<link rel="icon" href="arte/eco.svg?v=20261224c" type="image/svg+xml">
-<link rel="icon" href="icone-32.png?v=20261224c" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261224c">
+<link rel="stylesheet" href="comum.css?v=20261224d">
+<link rel="icon" href="arte/eco.svg?v=20261224d" type="image/svg+xml">
+<link rel="icon" href="icone-32.png?v=20261224d" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261224d">
 <link rel="manifest" href="site.webmanifest">
 <style>
 .d1{color:#FF6E6E}.d2{color:#FF79C6}.d3{color:#FFB86C}.d4{color:#F1FA8C}.d5{color:#50FA7B}.d6{color:#8BE9FD}.d7{color:#BD93F9}
@@ -20,7 +20,7 @@
 .rg{background:#3D3C33}.k.rg{background:#F1FA8C;box-shadow:inset 0 calc(var(--sb)*-1) 0 #BFC75F}
 .an{display:grid;grid-template-columns:repeat(5,24px);gap:2px}.an span{height:24px;border-radius:4px;font:700 13px/24px var(--num);text-align:center}
 </style>
-<script src="comum.js?v=20261224c"></script>
+<script src="comum.js?v=20261224d"></script>
 </head>
 <body>
 <script>
@@ -129,8 +129,7 @@ const jogo = {
   virou() { if (G) { montar(); desenhar(); } },
   resultado() {
     if (!G || !G.daily || !G.done) return null; const s = st(G.lv), p = G.pings.length, t = trilha();
-    return { key: G.daily, frase: G.subs.length + ' submarinos achados com ' + plural(p, 'pulso', 'pulsos') + '.', trilha: t, seq: JF.sequencia(s), texto: '🔊 ' + G.subs.length + ' submarinos em ' + plural(p, 'pulso', 'pulsos') + '\n' + t,
-      quadros: [[s.played, 'Jogados'], [s.played ? (s.sum / s.played).toFixed(1).replace('.', ',') : '—', 'Média de pulsos'], [JF.sequencia(s), 'Sequência'], [s.best == null ? '—' : s.best, 'Melhor']] };
+    return { key: G.daily, numero: p, recorde: p === s.best, rotulo: (p === 1 ? 'pulso' : 'pulsos') + (p === s.best || s.best == null ? ', sua melhor marca' : ', melhor: ' + s.best), seq: JF.sequencia(s), texto: '🔊 ' + G.subs.length + ' submarinos em ' + plural(p, 'pulso', 'pulsos') + '\n' + t };
   },
   recordes() {
     return { nota: 'Menos pulsos é melhor.',
@@ -185,6 +184,6 @@ function desenhar() {
 }
 JF.ligar(jogo);
 </script>
-<script type="module" src="conta.js?v=20261224c"></script>
+<script type="module" src="conta.js?v=20261224d"></script>
 </body>
 </html>
