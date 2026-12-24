@@ -77,7 +77,9 @@ kbd{margin:0 2px;padding:1px 7px;border-radius:6px;background:var(--raise);font:
 .sbm{width:92%;height:92%;background-image:url(arte/sub.webp?v=2)}.hit .sbm{animation:pop .3s cubic-bezier(.2,.8,.3,1.15)}
 .mk{position:absolute;width:34%;height:34%;border-radius:20%;background:var(--start);transform:rotate(45deg);box-shadow:0 0 0 2px var(--start-ink)}
 .lid{position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;background:var(--bloco);box-shadow:inset 0 2px 0 var(--luz),inset 0 -4px 0 var(--sombra);animation:lid .26s cubic-bezier(.33,0,.2,1) both}
-.rip{position:absolute;z-index:3;pointer-events:none;border:4px solid #50FA7B;border-radius:8px;animation:rip .7s cubic-bezier(.2,.7,.3,1) both}
+/* O anel é recortado na borda do tabuleiro: se passasse dela, surgiria uma barra de rolagem e a tela se mexeria */
+.ripx{position:absolute;inset:0;z-index:3;overflow:hidden;overflow:clip;overflow-clip-margin:3px;pointer-events:none}
+.rip{position:absolute;pointer-events:none;border:4px solid #50FA7B;border-radius:8px;animation:rip .7s cubic-bezier(.2,.7,.3,1) both}
 .wv{animation:wv .7s cubic-bezier(.37,0,.63,1) backwards}
 @keyframes rip{0%{transform:scale(.08);opacity:1}80%{opacity:.9}100%{transform:scale(1);opacity:0}}
 @keyframes pop{from{transform:scale(.4);opacity:0}}
