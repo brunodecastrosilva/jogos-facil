@@ -9,10 +9,10 @@
 <meta property="og:title" content="Frota Fácil · Jogos Fácil"><meta property="og:description" content="Batalha naval solitária: deduza onde está a frota pelos números de cada linha e coluna. Um tabuleiro novo por dia, em quatro níveis, sempre sem chute."><meta property="og:type" content="website"><meta property="og:image" content="https://brunodecastrosilva.github.io/jogos-facil/icone-512.png">
 <meta name="theme-color" content="#0E0D11">
 <link rel="preload" href="fontes/dm.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="comum.css?v=20261224g">
-<link rel="icon" href="arte/frota.svg?v=20261224g" type="image/svg+xml">
-<link rel="icon" href="icone-32.png?v=20261224g" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261224g">
+<link rel="stylesheet" href="comum.css?v=20261224j">
+<link rel="icon" href="arte/frota.svg?v=20261224j" type="image/svg+xml">
+<link rel="icon" href="icone-32.png?v=20261224j" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261224j">
 <link rel="manifest" href="site.webmanifest">
 <style>
 .bd{grid-template-columns:calc(var(--cs)*.8) repeat(var(--n),var(--cs));grid-template-rows:calc(var(--cs)*.8) repeat(var(--n),var(--cs))}
@@ -58,7 +58,7 @@
 .deit .pe{grid-column:1/-1;grid-row:2}.deit .play{grid-template-rows:minmax(0,1fr) auto}.deit .pe{flex-direction:row;justify-content:center;gap:14px}.deit .fleet{flex-wrap:nowrap}.deit .fleet li{height:34px}.deit .pill{width:calc(var(--l)*10px)}.deit .ac .sec{min-width:0}
 .gi .cl{width:32px;height:40px;font-size:20px;flex:none}.gi .pill{--l:1;width:22px;height:13px}.gi .tg i{height:6px}
 </style>
-<script src="comum.js?v=20261224g"></script>
+<script src="comum.js?v=20261224j"></script>
 </head>
 <body>
 <script>
@@ -581,6 +581,7 @@ const jogo = {
     const v = L.get('dia-' + lv); if (okv(v) && v.key === key && v.p.level === lv) { genId++; ocupado = false; comecar(v.p, v, key); return; }
     gerar(lv, 'frota-facil|' + key + '|' + lv, (p) => { comecar(p, null, key); salvar(); });
   },
+  reiniciar() { soltar(); tirar(); T = null; const ms = G.ms + (t0 ? Date.now() - t0 : 0); parar(); G.ms = ms; G.time = Math.max(1, Math.min(5999, Math.floor(ms / 1000))); G.m = G.given.slice(); G.h = G.m.map(() => 0); G.res = []; G.el = []; hist = []; hyp = false; arm = 0; atualizar(false); salvar(); correr(); },
   grade: () => (G ? { cols: G.n + (JF.mob() ? .8 : 1.6), lins: G.n + .8 } : null),
   barra: [['ship', 'Navio', '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8.5" width="18" height="7" rx="3.5" fill="#A9C0C7" stroke="none"/></svg>', 1], ['water', 'Água', '<svg class="ic" style="color:#4FA6BF" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>', 1], ['erase', 'Apagar', '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20H9L4 15l9-9 7 7-6 6"/></svg>', 1], '|', ['undo', 'Desfazer', JF.IC.desfazer]],
   ferramenta(id, mao) { if (T && mao) return; if (mao) jogo.mao = id; else desfazer(); }, desligada: (id) => (T && id !== 'undo') || id === 'undo' && (!G || G.done || !hist.length),
@@ -603,13 +604,13 @@ const jogo = {
     ['<span class="c o hy">' + e + '</span><span class="c o hy">' + d + '</span><span class="c k cab2"></span><span class="c k cab2"></span>', 'Teste os encaixes', ['Clique em Testar encaixes. O jogo pinta todos os lugares onde o maior navio que falta ainda cabe e mostra um por vez, já com a água em volta.', 'Não serve? Elimine, e ele some da lista. Achou o lugar certo? Clique em É aqui. Se um número ficar vermelho, aquele encaixe não fecha.', 'Clique num bloco pintado para ir direto a ele, ou num navio da frota para testar outro tamanho. No teclado: <kbd>H</kbd> liga, as setas trocam e <kbd>Delete</kbd> elimina.']],
     ['<span class="pill" style="width:78px"></span><kbd style="margin-left:14px">Tab</kbd>', 'Pegue o navio com o mouse', ['No computador, clique num navio da frota e ele acompanha o ponteiro. <kbd>Tab</kbd> gira. Clique no tabuleiro para colocar, já com a água em volta.', 'Verde é onde ele cabe, vermelho é onde não cabe. Botão direito ou <kbd>Esc</kbd> solta o navio.']],
     ['<span class="pill" style="background:var(--res)"></span><span class="cl" style="margin-left:14px">1<span class="tg"><i style="width:9px"></i></span></span>', 'Reserve um navio', 'Sabe que uma linha tem um submarino, mas não onde? Clique no navio, embaixo do tabuleiro, e depois no número da linha. Clique no navio reservado para liberar.'],
-    ['<span class="led" style="min-width:64px;font-size:22px">#1</span>', 'Jogue o Diário', ['Todo dia tem um tabuleiro novo em cada nível, igual para todo mundo. O tempo só corre a partir da sua primeira marcação e para quando você sai da tela.', 'Resolver em dias seguidos aumenta a sequência.']],
+    ['<span class="led" style="min-width:64px;font-size:22px">#1</span>', 'Jogue o Diário', ['Todo dia tem um tabuleiro novo em cada nível, igual para todo mundo. O tempo só corre a partir da sua primeira marcação e para quando você sai da tela.', 'Resolver em dias seguidos aumenta a sequência.', 'Para recomeçar do zero, use ⋯ e Reiniciar jogo. O tempo continua contando.']],
     ['<kbd>Ctrl</kbd><kbd>Z</kbd>', 'Atalhos do teclado', '<kbd>Ctrl</kbd>+<kbd>Z</kbd> desfaz. As setas movem o foco, <kbd>Espaço</kbd> marca navio e <kbd>A</kbd> marca água.']
   ];
   jogo.passosFim = 'Todo tabuleiro tem uma só solução e nunca pede chute.';
 }
 JF.ligar(jogo);
 </script>
-<script type="module" src="conta.js?v=20261224g"></script>
+<script type="module" src="conta.js?v=20261224j"></script>
 </body>
 </html>

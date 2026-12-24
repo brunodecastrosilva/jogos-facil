@@ -55,6 +55,7 @@ const IC = {
   casa: ic('<path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/>'), mais: ic('<path d="M12 5v14M5 12h14"/>'), menos: ic('<path d="M5 12h14"/>'),
   dia: ic('<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/>'),
   como: ic('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.5-1.2 1-1.2 1.9M12 17h.01"/>'),
+  reiniciar: ic('<path d="M4 5v5h5"/><path d="M4.600 10A8 8 0 1 1 4 13.500"/>'),
   voltar: ic('<path d="M15 5l-7 7 7 7"/>'), ir: ic('<path d="M9 5l7 7-7 7"/>'), relogio: ic('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
   pontos: ic('<g fill="currentColor" stroke="none"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></g>'),
   fechar: ic('<path d="M6 6l12 12M18 6L6 18"/>'), certo: ic('<path d="M5 12.5l4.5 4.5L19 7"/>'),
@@ -131,7 +132,7 @@ function casca(o) {
     '<div class="nv" role="group" aria-label="Nível"><button class="ib" id="nv-a" type="button">' + IC.voltar + '</button><b id="nv-n" aria-live="polite"></b><button class="ib" id="nv-p" type="button">' + IC.ir + '</button><div class="dseg" id="dseg"></div></div>' +
     '<div class="mst" title="' + o.leds[1] + '"><b class="led" id="led-b" role="img"></b>' + o.icones[1] + '</div></div>' +
     '<button class="ib" id="mb-m" type="button" aria-label="Menu" title="Menu" aria-expanded="false" aria-controls="nav">' + IC.pontos + '</button></header>' +
-    '<nav class="nav" id="nav" aria-label="Menu">' + item('como', IC.como, 'Como jogar') +
+    '<nav class="nav" id="nav" aria-label="Menu">' + item('como', IC.como, 'Como jogar') + '<button class="rl" id="b-rei" type="button" hidden>' + IC.reiniciar + '<span>Reiniciar jogo</span></button>' +
     '<div class="zm" role="group" aria-label="Tamanho dos blocos"><button class="ib" id="z-out" type="button" aria-label="Diminuir os blocos" title="Diminuir">' + IC.menor + '</button><button class="zv" id="z-v" type="button" title="Voltar ao tamanho automático">100%</button><button class="ib" id="z-in" type="button" aria-label="Aumentar os blocos" title="Aumentar">' + IC.maior + '</button></div>' +
     '<button class="rl" id="jf-nav" type="button" data-conta>' + IC.google + '<span>Entrar com Google</span></button></nav>' +
     '<main class="main" id="main"><div class="play" id="v-jogo"><button class="btn sec" id="ver" type="button" hidden>Ver resultado</button>' +
@@ -197,12 +198,19 @@ function resultado() {
     { nome: nx.nome, cls: 'go', faz() { fecharJanela(); if (nx.lv) { abrirDia(nx.lv); ir('dia'); } else location.href = nx.href; } },
     { nome: 'Compartilhar', cls: 'liso', faz: (b) => compartilhar(b, J.nome + ' · ' + NOME[dlv] + ' #' + dayNum(key) + ' · ' + dayLabel(key) + '\n' + r.texto + (r.seq > 1 ? '\n🔥 ' + r.seq + ' dias seguidos' : ''), $('.man', corpo)) }] });
 }
+// Limpa o tabuleiro de hoje. O tempo continua de onde estava: zerar deixaria refazer de cabeça e bater o recorde.
+function reiniciar() {
+  menu(false); const corpo = document.createElement('div'); corpo.innerHTML = '<p>O tabuleiro volta ao começo e as suas marcações somem. O tempo continua contando.</p>';
+  janela({ titulo: 'Reiniciar o jogo?', corpo, acoes: [
+    { nome: 'Reiniciar', cls: 'go', faz() { fecharJanela(); if (!J.andando() || J.acabou()) return; J.reiniciar(); if (vista !== 'jogo') ir('dia'); niveis(); ferramentas(); tocar(); medir(); } },
+    { nome: 'Cancelar', cls: 'liso', faz: fecharJanela }] });
+}
 // Chamado pelo jogo no fim do Diário: marca o nível e abre o resultado depois da animação.
 function fimDoDia(ms) { niveis(); const k = dlv; setTimeout(() => { if (dlv === k && vista === 'jogo' && J.acabou() && !janelaAberta()) resultado(); }, ms); }
 
 /* ---------- Como jogar ---------- */
 function passos(a, fim) {
-  $('#v-como').innerHTML = '<div class="tit"><img src="arte/' + J.id + '.svg?v=20261224e" alt=""><div><h1>Como jogar</h1><p class="sb">' + a.length + ' passos, na ordem em que você usa.</p></div></div>' + a.map((s, i) => '<section class="gs"><div class="gi" aria-hidden="true">' + s[0] + '</div><div class="gt"><h2><span class="gn" aria-hidden="true">' + (i + 1) + '</span>' + s[1] + '</h2>' + [].concat(s[2]).map((p) => '<p>' + p + '</p>').join('') + '</div></section>').join('') + (fim ? '<p>' + fim + '</p>' : '');
+  $('#v-como').innerHTML = '<div class="tit"><img src="arte/' + J.id + '.svg?v=20261224j" alt=""><div><h1>Como jogar</h1><p class="sb">' + a.length + ' passos, na ordem em que você usa.</p></div></div>' + a.map((s, i) => '<section class="gs"><div class="gi" aria-hidden="true">' + s[0] + '</div><div class="gt"><h2><span class="gn" aria-hidden="true">' + (i + 1) + '</span>' + s[1] + '</h2>' + [].concat(s[2]).map((p) => '<p>' + p + '</p>').join('') + '</div></section>').join('') + (fim ? '<p>' + fim + '</p>' : '');
 }
 
 /* ---------- Tamanho do tabuleiro ----------
@@ -267,7 +275,7 @@ function ferramentas() {
 }
 
 /* ---------- Menu ---------- */
-function menu(abre) { const n = $('#nav'), b = $('#mb-m'); if (n.classList.contains('open') === abre) return; n.classList.toggle('open', abre); b.setAttribute('aria-expanded', String(abre)); }
+function menu(abre) { const n = $('#nav'), b = $('#mb-m'); if (n.classList.contains('open') === abre) return; $('#b-rei').disabled = !J.andando() || J.acabou(); n.classList.toggle('open', abre); b.setAttribute('aria-expanded', String(abre)); }
 /* ---------- Onda de vitória: os blocos sobem do centro para fora ---------- */
 function onda(cells, cols) {
   if (calmo()) return; const lins = Math.ceil(cells.length / cols), k = Math.min(55, 900 / Math.hypot(lins / 2, cols / 2));
@@ -291,6 +299,7 @@ function ligar(jogo) {
   $('#z-out').onclick = () => setZoom(zoom - .1); $('#z-in').onclick = () => setZoom(zoom + .1); $('#z-v').onclick = () => setZoom(1);
   $('#dg-x').onclick = fecharJanela; $('#scrim').onclick = fecharJanela;
   $('#b-ini').onclick = (e) => { if (vista !== 'jogo') { e.preventDefault(); ir('dia'); } };
+  $('#b-rei').hidden = !J.reiniciar; $('#b-rei').onclick = reiniciar;
   $('#mb-m').onclick = (e) => { e.stopPropagation(); menu(!$('#nav').classList.contains('open')); };
   document.addEventListener('click', (e) => { if (!e.target.closest('#nav')) menu(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (janelaAberta()) { e.preventDefault(); fecharJanela(); } else menu(false); } });
