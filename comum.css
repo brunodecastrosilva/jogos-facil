@@ -40,8 +40,8 @@ kbd{margin:0 2px;padding:1px 7px;border-radius:6px;background:var(--raise);font:
 .nv{display:grid;grid-template-columns:44px 156px 44px;justify-items:center;align-items:center}.nv>b{font:700 24px/1.2 var(--font);white-space:nowrap}
 .dseg{grid-column:1/-1;display:flex;align-items:center;justify-content:center;margin-top:-6px}
 .sg{position:relative;width:34px;height:22px;padding:0;border:0;background:none}.sg::before{content:'';position:absolute;left:4px;right:4px;top:8px;height:5px;border-radius:3px;background:var(--seg-on);transition:background .15s}
-.sg[aria-pressed="true"]{width:48px}.sg.play::before{background:var(--start)}.sg[aria-pressed="true"]::before{background:var(--acao)}.sg.won::before{background:var(--accent)}.sg.lost::before{background:var(--bad)}
-@media(hover:hover){.sg:hover::before{filter:brightness(1.35)}.sg:not(.won,.lost,.play,[aria-pressed="true"]):hover::before{background:var(--line2);filter:none}}
+.sg[aria-pressed="true"]{width:48px}.sg.curso::before{background:var(--start)}.sg[aria-pressed="true"]::before{background:var(--acao)}.sg.won::before{background:var(--accent)}.sg.lost::before{background:var(--bad)}
+@media(hover:hover){.sg:hover::before{filter:brightness(1.35)}.sg:not(.won,.lost,.curso,[aria-pressed="true"]):hover::before{background:var(--line2);filter:none}}
 /* Menu: o que não é da partida fica guardado aqui */
 .nav{position:absolute;z-index:60;top:78px;right:16px;width:230px;padding:6px;border-radius:12px;background:var(--surface);box-shadow:0 16px 40px rgba(0,0,0,.6);visibility:hidden;opacity:0;translate:0 -6px;transition:opacity .15s,translate .15s,visibility .15s}
 .nav.open{visibility:visible;opacity:1;translate:none}

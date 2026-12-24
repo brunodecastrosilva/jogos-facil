@@ -156,7 +156,7 @@ function niveis() {
   const el = $('#dseg'), key = dayKey();
   const h = ORD.map((k) => {
     const st = J.situacao(k, key), t = NOME[k] + ({ won: ', resolvido hoje', lost: ', perdido hoje', play: ', em andamento' }[st] || '');
-    return '<button class="sg ' + st + '" type="button" data-k="' + k + '" aria-pressed="' + (k === dlv) + '" aria-label="' + t + '" title="' + t + '"></button>';
+    return '<button class="sg ' + (st === 'play' ? 'curso' : st) + '" type="button" data-k="' + k + '" aria-pressed="' + (k === dlv) + '" aria-label="' + t + '" title="' + t + '"></button>';
   }).join('');
   if (el._h !== h) { const f = el.contains(document.activeElement); el._h = h; el.innerHTML = h; if (f) $('[aria-pressed="true"]', el).focus(); }
   const n = $('#nv-n'), nome = innerWidth < 600 ? CURTO[dlv] : NOME[dlv]; if (n.textContent !== nome) n.textContent = nome;
@@ -204,10 +204,10 @@ function fimDoDia(ms) { niveis(); const k = dlv; setTimeout(() => { if (dlv === 
 /* ---------- Recordes ---------- */
 function recordes() {
   const r = J.recordes(), lista = (a) => '<ul class="rec">' + a.map((x) => '<li><div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>' + (x[2] === null ? '<span>' + (x[3] || '—') + '</span>' : '<b class="t">' + x[2] + '</b>') + '</li>').join('') + '</ul>';
-  $('#v-rec').innerHTML = '<div class="tit"><img src="arte/' + J.id + '.svg?v=20261224b" alt=""><div><h1>Recordes</h1><p class="sb">' + r.nota + ' Tudo fica guardado neste navegador e, se você entrar com o Google, também na sua conta.</p></div></div>' + lista(r.dia);
+  $('#v-rec').innerHTML = '<div class="tit"><img src="arte/' + J.id + '.svg?v=20261224c" alt=""><div><h1>Recordes</h1><p class="sb">' + r.nota + ' Tudo fica guardado neste navegador e, se você entrar com o Google, também na sua conta.</p></div></div>' + lista(r.dia);
 }
 function passos(a, fim) {
-  $('#v-como').innerHTML = '<div class="tit"><img src="arte/' + J.id + '.svg?v=20261224b" alt=""><div><h1>Como jogar</h1><p class="sb">' + a.length + ' passos, na ordem em que você usa.</p></div></div>' + a.map((s, i) => '<section class="gs"><div class="gi" aria-hidden="true">' + s[0] + '</div><div class="gt"><h2><span class="gn" aria-hidden="true">' + (i + 1) + '</span>' + s[1] + '</h2>' + [].concat(s[2]).map((p) => '<p>' + p + '</p>').join('') + '</div></section>').join('') + (fim ? '<p>' + fim + '</p>' : '');
+  $('#v-como').innerHTML = '<div class="tit"><img src="arte/' + J.id + '.svg?v=20261224c" alt=""><div><h1>Como jogar</h1><p class="sb">' + a.length + ' passos, na ordem em que você usa.</p></div></div>' + a.map((s, i) => '<section class="gs"><div class="gi" aria-hidden="true">' + s[0] + '</div><div class="gt"><h2><span class="gn" aria-hidden="true">' + (i + 1) + '</span>' + s[1] + '</h2>' + [].concat(s[2]).map((p) => '<p>' + p + '</p>').join('') + '</div></section>').join('') + (fim ? '<p>' + fim + '</p>' : '');
 }
 
 /* ---------- Tamanho do tabuleiro ----------
