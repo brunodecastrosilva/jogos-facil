@@ -9,10 +9,10 @@
 <meta property="og:title" content="Minas Fácil · Jogos Fácil"><meta property="og:description" content="Campo minado sem chute: abra os blocos, marque bandeiras e delimite áreas com bombas. Um campo novo por dia, em quatro níveis."><meta property="og:type" content="website"><meta property="og:image" content="https://brunodecastrosilva.github.io/jogos-facil/icone-512.png">
 <meta name="theme-color" content="#0E0D11">
 <link rel="preload" href="fontes/dm.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="comum.css?v=20261224a">
-<link rel="icon" href="arte/minas.svg?v=20261224a" type="image/svg+xml">
-<link rel="icon" href="icone-32.png?v=20261224a" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261224a">
+<link rel="stylesheet" href="comum.css?v=20261224b">
+<link rel="icon" href="arte/minas.svg?v=20261224b" type="image/svg+xml">
+<link rel="icon" href="icone-32.png?v=20261224b" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261224b">
 <link rel="manifest" href="site.webmanifest">
 <style>
 .w{position:relative;width:calc(var(--cs) + var(--gp));height:calc(var(--cs) + var(--gp))}
@@ -56,7 +56,7 @@
 .gi .w{--cs:40px;flex:none}.gi .g3{--cs:34px;display:grid;grid-template-columns:repeat(3,auto)}.gi .g4{--cs:36px;display:grid;grid-template-columns:repeat(4,auto)}.gi .g3 .w,.gi .g4 .w{--cs:inherit}
 
 </style>
-<script src="comum.js?v=20261224a"></script>
+<script src="comum.js?v=20261224b"></script>
 </head>
 <body>
 <script>
@@ -571,13 +571,13 @@ const jogo = {
     [area(1), 'Delimitar uma área', ['Segure o botão direito e arraste sobre os blocos fechados. Ao soltar, nasce uma área laranja com 1 bomba.', 'Sem arrastar: <kbd>Shift</kbd> + clique em cada bloco. No celular, escolha Área embaixo do campo e toque nos blocos.', 'A área é uma anotação sua: não abre nem trava blocos.']],
     [area(2), 'Dizer quantas bombas a área tem', ['Clique no número da área para somar uma bomba. Botão direito (ou segurar o dedo) subtrai uma. Subtrair de 1 remove a área.', 'Com tantas bombas quantos blocos, a área fica vermelha e o número ganha um “=”. Mais uma bomba a dissolve.']],
     ['<div class="g4">' + w('k au1', '', ar('t l tl') + bg(2)) + w('k au2', '', ar('t r tr') + ar('t b l tl bl') + bg(1)) + w('k au1', '', ar('t b')) + w('k au1', '', ar('t r b tr br')) + w('k au1', '', ar('b l bl')) + w('k au1', '', ar('r b br')) + k + k + '</div>', 'Ler as áreas', ['Onde duas áreas se cruzam, a cor fica mais forte. Passe o ponteiro num bloco para acender a área dele.', 'A área se dissolve quando as bombas dela já têm bandeira. Antes de sumir, ela pulsa duas vezes em vermelho.']],
-    [w('o m bm', MINA) + w('o m', MINA) + w('k wr', fl), 'Fim da partida', ['Abriu uma bomba? Depois da onda, aparecem todas as bombas e as bandeiras erradas, riscadas em vermelho.', 'Use o botão Ver resultado, no alto, para rever o seu resultado.', 'Se fechar a página no meio, o jogo continua de onde parou.']],
-    ['<div class="seg" style="width:100%"><span class="sg" style="display:grid;place-items:center">Fácil</span><span class="sg" style="display:grid;place-items:center;background:var(--seg-on);color:var(--ink)">Médio</span></div>', 'Escolher o nível', ['Use a barra de níveis no alto. Cada nível tem o seu campo do dia.', JF.ORD.map((n) => JF.NOME[n] + ': ' + jogo.sobre(n)).join('<br>')]],
+    [w('o m bm', MINA) + w('o m', MINA) + w('k wr', fl), 'Fim da partida', ['Abriu uma bomba? Depois da onda, aparecem todas as bombas e as bandeiras erradas, riscadas em vermelho.', 'Use o botão Ver resultado, acima do campo, para rever o seu resultado.', 'Se fechar a página no meio, o jogo continua de onde parou.']],
+    ['<div style="display:grid;justify-items:center;gap:10px"><b style="display:flex;align-items:center;gap:14px;font-size:22px">' + JF.IC.voltar + 'Médio' + JF.IC.ir + '</b><span class="dseg" style="margin:0"><i class="sg won"></i><i class="sg" aria-pressed="true"></i><i class="sg"></i><i class="sg"></i></span></div>', 'Escolher o nível', ['Use as setas no alto, ou clique numa das quatro barrinhas para ir direto. Cada nível tem o seu campo do dia. Verde é resolvido, vermelho é perdido e laranja está em andamento.', JF.ORD.map((n) => JF.NOME[n] + ': ' + jogo.sobre(n)).join('<br>')]],
     ['<span class="led">#1</span>', 'Jogar o Diário', ['Todo dia tem um campo novo em cada um dos quatro níveis, igual para todo mundo. É uma tentativa por dia.', 'Ele já começa com uma região aberta. O tempo só corre a partir da sua primeira jogada e para quando você sai da tela.', 'Vencer em dias seguidos aumenta a sequência. O campo muda à meia-noite.']]
   ];
 }
 JF.ligar(jogo);
 </script>
-<script type="module" src="conta.js?v=20261224a"></script>
+<script type="module" src="conta.js?v=20261224b"></script>
 </body>
 </html>

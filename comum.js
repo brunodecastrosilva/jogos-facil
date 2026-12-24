@@ -56,7 +56,7 @@ const IC = {
   dia: ic('<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/>'),
   rec: ic('<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7"/>'),
   como: ic('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.5-1.2 1-1.2 1.9M12 17h.01"/>'),
-  voltar: ic('<path d="M15 5l-7 7 7 7"/>'), relogio: ic('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
+  voltar: ic('<path d="M15 5l-7 7 7 7"/>'), ir: ic('<path d="M9 5l7 7-7 7"/>'), relogio: ic('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
   pontos: ic('<g fill="currentColor" stroke="none"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></g>'),
   fechar: ic('<path d="M6 6l12 12M18 6L6 18"/>'), certo: ic('<path d="M5 12.5l4.5 4.5L19 7"/>'),
   menor: ic('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20M8 10.5h5"/>'), maior: ic('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20M8 10.5h5M10.5 8v5"/>'),
@@ -127,12 +127,15 @@ function casca(o) {
   const g = JOGOS.find((x) => x.id === o.id); L = loja(g.pre);
   const item = (v, i, t) => '<button class="rl" type="button" data-v="' + v + '">' + i + '<span>' + t + '</span></button>';
   document.body.insertAdjacentHTML('beforeend',
-    '<div class="app"><header class="cab"><a class="ib" id="b-ini" href="index.html" aria-label="Início" title="Início"></a><div class="dseg" id="dseg" role="group" aria-label="Nível"></div>' +
+    '<div class="app"><header class="cab"><a class="ib" id="b-ini" href="index.html" aria-label="Início" title="Início"></a>' +
+    '<div class="guia" id="guia"><div class="mst" title="' + o.leds[0] + '">' + o.icones[0] + '<b class="led" id="led-a" role="img"></b></div>' +
+    '<div class="nv" role="group" aria-label="Nível"><button class="ib" id="nv-a" type="button">' + IC.voltar + '</button><b id="nv-n" aria-live="polite"></b><button class="ib" id="nv-p" type="button">' + IC.ir + '</button><div class="dseg" id="dseg"></div></div>' +
+    '<div class="mst" title="' + o.leds[1] + '"><b class="led" id="led-b" role="img"></b>' + o.icones[1] + '</div></div>' +
     '<button class="ib" id="mb-m" type="button" aria-label="Menu" title="Menu" aria-expanded="false" aria-controls="nav">' + IC.pontos + '</button></header>' +
     '<nav class="nav" id="nav" aria-label="Menu">' + item('como', IC.como, 'Como jogar') + item('rec', IC.rec, 'Recordes') +
     '<div class="zm" role="group" aria-label="Tamanho dos blocos"><button class="ib" id="z-out" type="button" aria-label="Diminuir os blocos" title="Diminuir">' + IC.menor + '</button><button class="zv" id="z-v" type="button" title="Voltar ao tamanho automático">100%</button><button class="ib" id="z-in" type="button" aria-label="Aumentar os blocos" title="Aumentar">' + IC.maior + '</button></div>' +
     '<button class="rl" id="jf-nav" type="button" data-conta>' + IC.google + '<span>Entrar com Google</span></button></nav>' +
-    '<main class="main" id="main"><div class="play" id="v-jogo"><div class="top"><div class="mst" title="' + o.leds[0] + '">' + o.icones[0] + '<b class="led" id="led-a" role="img"></b></div><button class="btn sec" id="ver" type="button" hidden>Ver resultado</button><div class="mst" title="' + o.leds[1] + '"><b class="led" id="led-b" role="img"></b>' + o.icones[1] + '</div></div>' +
+    '<main class="main" id="main"><div class="play" id="v-jogo"><button class="btn sec" id="ver" type="button" hidden>Ver resultado</button>' +
     '<div class="palco" id="palco"><div class="bw" id="bw"><div class="bd" id="bd" role="group" aria-label="Tabuleiro"></div></div></div>' + (o.pe || '') + '<div class="mtb" id="mtb" role="toolbar" aria-label="Ferramentas"></div></div>' +
     '<div class="page" id="v-rec" hidden></div><div class="page" id="v-como" hidden></div></main></div>' +
     '<div class="scrim" id="scrim" hidden></div><div class="dgw" id="dgw" hidden><div class="dg" id="dg" role="dialog" aria-modal="true" aria-labelledby="dg-t" tabindex="-1"><div class="dgh"><div><h2 id="dg-t"></h2><p id="dg-s"></p></div><button class="ib" id="dg-x" type="button" aria-label="Fechar">' + IC.fechar + '</button></div><div id="dg-b"></div><div class="dgf" id="dg-f"></div></div></div>' +
@@ -142,21 +145,24 @@ function casca(o) {
 
 /* ---------- Mostradores ---------- */
 function led(q, txt, lab) { const e = $('#led-' + q); if (e.textContent !== String(txt)) e.textContent = txt; if (lab) e.setAttribute('aria-label', lab); }
-// Com a partida encerrada, aparece o botão que reabre o resultado.
-function encerrou(sim) { $('#ver').hidden = !sim; }
+// O botão que reabre o resultado aparece junto com a janela do fim, ou ao abrir um nível já jogado: o tabuleiro não muda de tamanho no meio da animação.
+function encerrou(sim) { if (!sim) $('#ver').hidden = true; }
+const verBotao = () => { $('#ver').hidden = !J.acabou(); };
 
 /* ---------- Níveis ---------- */
+// Um nível por vez: o nome entre as setas e uma barrinha por nível, que também leva direto a ele.
+const vizinho = (d) => ORD[(ORD.indexOf(dlv) + d + 4) % 4];
 function niveis() {
   const el = $('#dseg'), key = dayKey();
   const h = ORD.map((k) => {
-    const st = J.situacao(k, key), d = { won: ', resolvido hoje', lost: ', perdido hoje', play: ', em andamento' }[st] || '';
-    return '<button class="sg" type="button" data-k="' + k + '" aria-pressed="' + (k === dlv) + '" aria-label="' + NOME[k] + d + '">' + (innerWidth < 600 ? CURTO[k] : NOME[k]) +
-      (st === 'won' ? '<span class="ck" aria-hidden="true">✓</span>' : st === 'lost' ? '<span class="xk" aria-hidden="true">✗</span>' : st === 'play' && k !== dlv ? '<span class="pk" aria-hidden="true"></span>' : '') + '</button>';
+    const st = J.situacao(k, key), t = NOME[k] + ({ won: ', resolvido hoje', lost: ', perdido hoje', play: ', em andamento' }[st] || '');
+    return '<button class="sg ' + st + '" type="button" data-k="' + k + '" aria-pressed="' + (k === dlv) + '" aria-label="' + t + '" title="' + t + '"></button>';
   }).join('');
-  if (el._h !== h) { el._h = h; el.innerHTML = h; }
-  el.setAttribute('aria-label', 'Nível');
+  if (el._h !== h) { const f = el.contains(document.activeElement); el._h = h; el.innerHTML = h; if (f) $('[aria-pressed="true"]', el).focus(); }
+  const n = $('#nv-n'), nome = innerWidth < 600 ? CURTO[dlv] : NOME[dlv]; if (n.textContent !== nome) n.textContent = nome;
+  [['#nv-a', -1, 'Nível anterior: '], ['#nv-p', 1, 'Próximo nível: ']].forEach((x) => { const b = $(x[0]); b.title = x[2] + NOME[vizinho(x[1])]; b.setAttribute('aria-label', b.title); });
 }
-function depois() { rota(true); niveis(); ferramentas(); }
+function depois() { rota(true); niveis(); ferramentas(); verBotao(); }
 function abrirDia(lv) { J.sair(); aberto = true; dlv = lv; L.set('dia-nivel', lv); J.abrirDia(lv, dayKey()); depois(); tocar(); }
 function ir(v) {
   menu(false);
@@ -167,7 +173,7 @@ function ir(v) {
   $$('.rl[data-v]').forEach((b) => { if (b.dataset.v === c) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   if (v === 'rec') recordes();
   if (v !== 'jogo') $('#main').scrollTop = 0;
-  const ini = $('#b-ini'), jg = v === 'jogo'; ini.innerHTML = jg ? IC.casa : IC.voltar; ini.title = jg ? 'Início' : 'Voltar ao jogo'; ini.setAttribute('aria-label', ini.title); $('#dseg').classList.toggle('some', !jg);
+  const ini = $('#b-ini'), jg = v === 'jogo'; ini.innerHTML = jg ? IC.casa : IC.voltar; ini.title = jg ? 'Início' : 'Voltar ao jogo'; ini.setAttribute('aria-label', ini.title); $('#guia').classList.toggle('some', !jg); if (jg) verBotao();
   if (antes !== v) aviso('');
   ferramentas(); tocar(); medir();
 }
@@ -183,7 +189,7 @@ function rota(grava) {
 
 /* ---------- Resultado do Diário ---------- */
 function resultado() {
-  const r = J.resultado(); if (!r) return;
+  const r = J.resultado(); if (!r) return; verBotao();
   const nx = proximo(J.id, dlv), key = r.key, corpo = document.createElement('div');
   corpo.innerHTML = '<p class="dres">' + r.frase + '</p>' + (r.trilha ? '<p class="trail" aria-hidden="true">' + r.trilha + '</p>' : '') + '<div class="st4">' + r.quadros.map((x) => '<div class="stb"><b>' + x[0] + '</b><span>' + x[1] + '</span></div>').join('') + '</div><p class="nxt"></p><div class="man"></div>';
   const cd = () => { $('.nxt', corpo).innerHTML = key !== dayKey() ? 'O ' + J.obj + ' novo já está disponível. Feche esta janela para jogar.' : 'Próximo ' + J.obj + ' em <b>' + falta() + '</b>'; };
@@ -198,10 +204,10 @@ function fimDoDia(ms) { niveis(); const k = dlv; setTimeout(() => { if (dlv === 
 /* ---------- Recordes ---------- */
 function recordes() {
   const r = J.recordes(), lista = (a) => '<ul class="rec">' + a.map((x) => '<li><div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>' + (x[2] === null ? '<span>' + (x[3] || '—') + '</span>' : '<b class="t">' + x[2] + '</b>') + '</li>').join('') + '</ul>';
-  $('#v-rec').innerHTML = '<div class="tit"><img src="arte/' + J.id + '.svg?v=20261224a" alt=""><div><h1>Recordes</h1><p class="sb">' + r.nota + ' Tudo fica guardado neste navegador e, se você entrar com o Google, também na sua conta.</p></div></div>' + lista(r.dia);
+  $('#v-rec').innerHTML = '<div class="tit"><img src="arte/' + J.id + '.svg?v=20261224b" alt=""><div><h1>Recordes</h1><p class="sb">' + r.nota + ' Tudo fica guardado neste navegador e, se você entrar com o Google, também na sua conta.</p></div></div>' + lista(r.dia);
 }
 function passos(a, fim) {
-  $('#v-como').innerHTML = '<div class="tit"><img src="arte/' + J.id + '.svg?v=20261224a" alt=""><div><h1>Como jogar</h1><p class="sb">' + a.length + ' passos, na ordem em que você usa.</p></div></div>' + a.map((s, i) => '<section class="gs"><div class="gi" aria-hidden="true">' + s[0] + '</div><div class="gt"><h2><span class="gn" aria-hidden="true">' + (i + 1) + '</span>' + s[1] + '</h2>' + [].concat(s[2]).map((p) => '<p>' + p + '</p>').join('') + '</div></section>').join('') + (fim ? '<p>' + fim + '</p>' : '');
+  $('#v-como').innerHTML = '<div class="tit"><img src="arte/' + J.id + '.svg?v=20261224b" alt=""><div><h1>Como jogar</h1><p class="sb">' + a.length + ' passos, na ordem em que você usa.</p></div></div>' + a.map((s, i) => '<section class="gs"><div class="gi" aria-hidden="true">' + s[0] + '</div><div class="gt"><h2><span class="gn" aria-hidden="true">' + (i + 1) + '</span>' + s[1] + '</h2>' + [].concat(s[2]).map((p) => '<p>' + p + '</p>').join('') + '</div></section>').join('') + (fim ? '<p>' + fim + '</p>' : '');
 }
 
 /* ---------- Tamanho do tabuleiro ----------
@@ -215,7 +221,7 @@ function medirJa() {
   const m = mob(), p = $('#palco'), pad = (m ? 8 : 16) + (g.borda || 0), W = p.clientWidth - pad, H = p.clientHeight - pad;
   if (W < 40) return;
   // Se couber inteiro com blocos razoáveis, cabe sem rolar; senão, blocos de tamanho confortável e o tabuleiro rola.
-  const livre = deitado() ? 22 : m ? 26 : 22, min = m ? 30 : 26, cabe = (gp) => Math.min((W - gp * Math.ceil(g.cols - 1)) / g.cols, m && !deitado() ? 99 : (H - gp * Math.ceil(g.lins - 1)) / g.lins);
+  const livre = deitado() ? 20 : m ? 26 : 22, min = m ? 30 : 26, cabe = (gp) => Math.min((W - gp * Math.ceil(g.cols - 1)) / g.cols, m && !deitado() ? 99 : (H - gp * Math.ceil(g.lins - 1)) / g.lins);
   let gp = 4, cs = cabe(4); if (cs < 34) { gp = 3; cs = cabe(3); }
   if (m) { const t = Math.min(cs, (H - 4 * Math.ceil(g.lins - 1)) / g.lins); if (t >= 36 || t >= cs * .88) cs = t; } // no celular, encolhe um pouco se assim couber inteiro
   cs = Math.max(10, Math.floor((cs >= livre ? Math.min(64, cs) : min) * zoom));
@@ -286,6 +292,7 @@ function ligar(jogo) {
   const z = L.get('zoom-f'); montarFerramentas(); toqueLongo($('#bd')); pinca($('#palco'));
   $$('.rl[data-v]').forEach((b) => { b.onclick = () => ir(b.dataset.v); });
   $('#dseg').onclick = (e) => { const b = e.target.closest('[data-k]'); if (b) { if (vista !== 'jogo') ir('dia'); if (b.dataset.k !== dlv) abrirDia(b.dataset.k); } };
+  $('#nv-a').onclick = () => abrirDia(vizinho(-1)); $('#nv-p').onclick = () => abrirDia(vizinho(1));
   $('#z-out').onclick = () => setZoom(zoom - .1); $('#z-in').onclick = () => setZoom(zoom + .1); $('#z-v').onclick = () => setZoom(1);
   $('#dg-x').onclick = fecharJanela; $('#scrim').onclick = fecharJanela;
   $('#b-ini').onclick = (e) => { if (vista !== 'jogo') { e.preventDefault(); ir('dia'); } };
@@ -295,7 +302,7 @@ function ligar(jogo) {
   $('#ver').onclick = resultado;
   passos(J.passos, J.passosFim);
   // Traz logo as peças que só aparecem durante a partida, para não piscarem na primeira vez.
-  (window.requestIdleCallback || setTimeout)(() => ({ minas: ['bandeira', 'mina'], frota: ['onda', 'onda-laranja'], eco: ['sub', 'onda-clara'] }[J.id]).forEach((n) => { new Image().src = 'arte/' + n + '.webp?v=1'; }));
+  (window.requestIdleCallback || setTimeout)(() => ({ minas: ['bandeira', 'mina'], frota: ['onda', 'onda-laranja'], eco: ['sub', 'onda-clara'] }[J.id]).forEach((n) => { new Image().src = 'arte/' + n + '.webp?v=2'; }));
   const r = rota(), dl = L.get('dia-nivel'); dlv = r || (NOME[dl] ? dl : 'medio');
   setZoom(typeof z === 'number' && z >= .5 && z <= 3 ? z : 1);
   ir('dia'); medirJa();
