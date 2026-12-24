@@ -132,7 +132,7 @@ function casca(o) {
     '<div class="nv" role="group" aria-label="Nível"><button class="ib" id="nv-a" type="button">' + IC.voltar + '</button><b id="nv-n" aria-live="polite"></b><button class="ib" id="nv-p" type="button">' + IC.ir + '</button><div class="dseg" id="dseg"></div></div>' +
     '<div class="mst" title="' + o.leds[1] + '"><b class="led" id="led-b" role="img"></b>' + o.icones[1] + '</div></div>' +
     '<button class="ib" id="mb-m" type="button" aria-label="Menu" title="Menu" aria-expanded="false" aria-controls="nav">' + IC.pontos + '</button></header>' +
-    '<nav class="nav" id="nav" aria-label="Menu">' + item('como', IC.como, 'Como jogar') + '<button class="rl" id="b-rei" type="button" hidden>' + IC.reiniciar + '<span>Reiniciar jogo</span></button><button class="rl" id="b-op" type="button" role="switch" hidden><i class="lig"></i><span></span></button>' +
+    '<nav class="nav" id="nav" aria-label="Menu">' + item('como', IC.como, 'Como jogar') + '<button class="rl" id="b-rei" type="button" hidden>' + IC.reiniciar + '<span>Reiniciar jogo</span></button>' +
     '<div class="zm" role="group" aria-label="Tamanho dos blocos"><button class="ib" id="z-out" type="button" aria-label="Diminuir os blocos" title="Diminuir">' + IC.menor + '</button><button class="zv" id="z-v" type="button" title="Voltar ao tamanho automático">100%</button><button class="ib" id="z-in" type="button" aria-label="Aumentar os blocos" title="Aumentar">' + IC.maior + '</button></div>' +
     '<button class="rl" id="jf-nav" type="button" data-conta>' + IC.google + '<span>Entrar com Google</span></button></nav>' +
     '<main class="main" id="main"><div class="play" id="v-jogo"><button class="btn sec" id="ver" type="button" hidden>Ver resultado</button>' +
@@ -210,7 +210,7 @@ function fimDoDia(ms) { niveis(); const k = dlv; setTimeout(() => { if (dlv === 
 
 /* ---------- Como jogar ---------- */
 function passos(a, fim) {
-  $('#v-como').innerHTML = '<div class="tit"><img src="arte/' + J.id + '.svg?v=20261224k" alt=""><div><h1>Como jogar</h1><p class="sb">' + a.length + ' passos, na ordem em que você usa.</p></div></div>' + a.map((s, i) => '<section class="gs"><div class="gi" aria-hidden="true">' + s[0] + '</div><div class="gt"><h2><span class="gn" aria-hidden="true">' + (i + 1) + '</span>' + s[1] + '</h2>' + [].concat(s[2]).map((p) => '<p>' + p + '</p>').join('') + '</div></section>').join('') + (fim ? '<p>' + fim + '</p>' : '');
+  $('#v-como').innerHTML = '<div class="tit"><img src="arte/' + J.id + '.svg?v=20261224m" alt=""><div><h1>Como jogar</h1><p class="sb">' + a.length + ' passos, na ordem em que você usa.</p></div></div>' + a.map((s, i) => '<section class="gs"><div class="gi" aria-hidden="true">' + s[0] + '</div><div class="gt"><h2><span class="gn" aria-hidden="true">' + (i + 1) + '</span>' + s[1] + '</h2>' + [].concat(s[2]).map((p) => '<p>' + p + '</p>').join('') + '</div></section>').join('') + (fim ? '<p>' + fim + '</p>' : '');
 }
 
 /* ---------- Tamanho do tabuleiro ----------
@@ -275,7 +275,7 @@ function ferramentas() {
 }
 
 /* ---------- Menu ---------- */
-function menu(abre) { const n = $('#nav'), b = $('#mb-m'); if (n.classList.contains('open') === abre) return; $('#b-rei').disabled = !J.andando() || J.acabou(); if (J.opcao) $('#b-op').setAttribute('aria-checked', String(J.opcao.ligada())); n.classList.toggle('open', abre); b.setAttribute('aria-expanded', String(abre)); }
+function menu(abre) { const n = $('#nav'), b = $('#mb-m'); if (n.classList.contains('open') === abre) return; $('#b-rei').disabled = !J.andando() || J.acabou(); n.classList.toggle('open', abre); b.setAttribute('aria-expanded', String(abre)); }
 /* ---------- Onda de vitória: os blocos sobem do centro para fora ---------- */
 function onda(cells, cols) {
   if (calmo()) return; const lins = Math.ceil(cells.length / cols), k = Math.min(55, 900 / Math.hypot(lins / 2, cols / 2));
@@ -299,8 +299,6 @@ function ligar(jogo) {
   $('#z-out').onclick = () => setZoom(zoom - .1); $('#z-in').onclick = () => setZoom(zoom + .1); $('#z-v').onclick = () => setZoom(1);
   $('#dg-x').onclick = fecharJanela; $('#scrim').onclick = fecharJanela;
   $('#b-ini').onclick = (e) => { if (vista !== 'jogo') { e.preventDefault(); ir('dia'); } };
-  // Opção própria do jogo que depende do ponteiro: só aparece onde há mouse.
-  if (J.opcao && matchMedia('(hover:hover)').matches) { const b = $('#b-op'); b.hidden = false; $('span', b).textContent = J.opcao.nome; b.onclick = () => { J.opcao.alternar(); b.setAttribute('aria-checked', String(J.opcao.ligada())); }; }
   $('#b-rei').hidden = !J.reiniciar; $('#b-rei').onclick = reiniciar;
   $('#mb-m').onclick = (e) => { e.stopPropagation(); menu(!$('#nav').classList.contains('open')); };
   document.addEventListener('click', (e) => { if (!e.target.closest('#nav')) menu(false); });
