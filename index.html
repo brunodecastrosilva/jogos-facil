@@ -9,10 +9,10 @@
 <meta property="og:title" content="Jogos Fácil"><meta property="og:description" content="Quebra-cabeças de lógica diários: campo minado sem chute, batalha naval solitária e caça a submarinos pelo sonar. Um desafio por dia em quatro níveis."><meta property="og:type" content="website"><meta property="og:image" content="https://brunodecastrosilva.github.io/jogos-facil/icone-512.png">
 <meta name="theme-color" content="#0E0D11">
 <link rel="preload" href="fontes/dm.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="comum.css?v=20261224e">
-<link rel="icon" href="arte/minas.svg?v=20261224e" type="image/svg+xml">
-<link rel="icon" href="icone-32.png?v=20261224e" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261224e">
+<link rel="stylesheet" href="comum.css?v=20261224f">
+<link rel="icon" href="arte/minas.svg?v=20261224f" type="image/svg+xml">
+<link rel="icon" href="icone-32.png?v=20261224f" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261224f">
 <link rel="manifest" href="site.webmanifest">
 <style>
 /* Início: o dia de hoje numa linha e um cartão por jogo, com o personagem grande e os quatro níveis a um clique. */
@@ -22,6 +22,16 @@
 .hj h1{margin:0;font:700 clamp(26px,2.2vw,34px)/1.15 var(--font);letter-spacing:-.02em}
 .hj p{margin:4px 0 0;color:var(--muted);font-size:15.5px}.hj p b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}.hj p span+span::before{content:'';display:inline-block;width:18px}
 .tr{display:flex;align-items:center;gap:10px}
+/* Jogar | Ranking */
+.hj>div:first-child{flex:1 1 0}.tr{flex:1 1 0;justify-content:flex-end}
+.abas{display:flex;gap:4px;padding:4px;border-radius:10px;background:var(--surface)}.abas button{min-height:40px;padding:0 18px;border:0;border-radius:7px;background:none;color:var(--muted);font-weight:600;transition:background .15s,color .15s}
+.abas [aria-pressed="true"]{background:var(--acao);color:var(--acao-ink);font-weight:700}@media(hover:hover){.abas button:not([aria-pressed="true"]):hover{color:var(--ink)}}
+.cr2{padding:22px clamp(14px,1.4vw,22px);border-radius:12px;background:var(--surface);min-width:0}.cr2 h2{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 16px;font:700 24px/1.15 var(--font)}.cr2 h2 img{width:64px;height:64px}
+.cr2 ol{list-style:none;margin:0;padding:0}.cr2 li{display:grid;grid-template-columns:26px minmax(0,1fr) auto 66px;gap:8px;align-items:center;height:42px;padding:0 10px;border-radius:8px;font-size:16px}.cr2 li b{font-variant-numeric:tabular-nums}.cr2 li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cr2 li i{font-style:normal;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}.cr2 small{font-size:13px;font-weight:500;color:var(--muted)}
+.cr2 li b:first-child{color:var(--muted)}.cr2 li.p1 b:first-child{color:#F1FA8C}.cr2 li.p2 b:first-child{color:#C6C8DC}.cr2 li.p3 b:first-child{color:#FFB86C}.cr2 li.eu{background:var(--raise);font-weight:700}
+.cr2 p{margin:0;padding:34px 0;text-align:center;color:var(--muted)}
+.par{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;min-height:48px;margin:0;color:var(--muted)}.par b{color:var(--ink)}.par input{width:190px;height:46px;padding:0 14px;border:2px solid var(--line2);border-radius:8px;background:var(--deep);color:var(--ink);font:600 16px var(--font)}.par .btn{min-height:46px}.par .liso{padding:0 8px}
+.abas[hidden],.js[hidden],.par[hidden]{display:none}
 .js{flex:0 1 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,26px)}
 .gj{display:flex;flex-direction:column;align-items:center;padding:clamp(18px,3.4vh,34px) clamp(14px,1.4vw,22px) clamp(14px,1.4vw,22px);border-radius:12px;background:var(--surface);text-align:center}
 .pers{width:min(78%,300px,calc(100dvh - 400px));min-width:150px;height:auto;aspect-ratio:1}
@@ -29,12 +39,12 @@
 /* O cartão inteiro é um link para o próximo nível do jogo; os níveis ficam por cima */
 .gj{position:relative;transition:background .15s}.tudo{text-decoration:none}.tudo::after{content:'';position:absolute;inset:0;border-radius:12px}.tudo:focus-visible{outline:none}.tudo:focus-visible::after{outline:3px solid #fff;outline-offset:2px}
 .lb{position:relative;z-index:1}@media(hover:hover){.gj:hover{background:#25242C}}.gj:active:not(:has(.lb:active)){background:#2A2932}
-.lvl{width:100%;margin-top:auto;padding-top:clamp(14px,2.4vh,24px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.lb{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;min-height:56px;padding:6px 4px;border-radius:8px;background:var(--deep);text-decoration:none;transition:background .15s}
+.lvl{width:100%;margin-top:auto;padding-top:clamp(14px,2.4vh,24px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.lb{letter-spacing:-.01em;display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;min-height:56px;padding:6px 4px;border-radius:8px;background:var(--deep);text-decoration:none;transition:background .15s}
 .lb b{font-size:14.5px;line-height:1.25;font-weight:600;white-space:nowrap}.lb>span{font-size:14px;line-height:1.25;font-weight:600;color:var(--muted);white-space:nowrap}
 .lb>.s-won{color:var(--accent)}.lb>.s-lost{color:var(--bad)}.lb>.s-play{color:var(--start)}.lb .cur{display:none}
-/* O próximo desafio do dia vem em roxo: é o botão principal da página */
-.lb.prox{background:var(--acao)}.lb.prox b,.lb.prox>span{color:var(--acao-ink)}
+/* Roxo: tudo que está em andamento, ou o próximo desafio quando não há nada em andamento */
+.lb.prox{background:var(--acao)}.lb.prox b,.lb.prox>span{color:var(--acao-ink);font-weight:700}
 @media(hover:hover){.lb:hover{background:var(--seg-on)}.lb.prox:hover{background:#D6ACFF}}
 @media(max-width:1460px){.lb b .lon{display:none}.lb b .cur{display:inline}}@media(max-width:1100px){.lb .lon{display:none}}
 .man{position:fixed;right:16px;top:84px;z-index:9;width:min(420px,calc(100% - 32px));padding:16px;border-radius:10px;background:var(--hover);box-shadow:0 16px 40px rgba(0,0,0,.6)}.man:empty{display:none}.man .nxt{margin:0;font-size:14px;color:var(--muted)}
@@ -45,9 +55,12 @@
 .pers{grid-row:1/5;width:auto;height:min(16vh,230px);min-width:0}.gj h2{grid-row:2;grid-column:2;margin:0}.lvl{grid-row:5;grid-column:1/-1;text-align:center}}
 @media(max-width:600px){.hp{padding:12px max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));gap:10px}
 .hj{padding:0 4px}.hj h1{font-size:20px}.hj p{margin:1px 0 0;font-size:13.5px}#pg{display:none}.hj p span+span::before{content:none}
-.tr{gap:2px}.tr .btn{width:44px;padding:0;background:none}.tr .btn>span{display:none}
+.hj{flex-wrap:wrap}.abas{order:3;width:100%}.abas button{flex:1;min-height:36px}.cr2{padding:10px}.cr2 h2{font-size:19px;gap:10px;margin:0 0 6px;justify-content:flex-start}.cr2 h2 img{width:34px;height:34px}.cr2 li{height:30px;font-size:15px}.cr2 p{padding:14px 0}#rk{flex:1 1 auto}.par{font-size:14px;min-height:40px}.par .btn{min-height:40px}.tr{gap:2px}.tr .btn{width:44px;padding:0;background:none}.tr .btn>span{display:none}
 .js{gap:10px}.gj{padding:12px 10px 10px;min-height:150px}.pers{height:min(14.5vh,128px);margin-left:4px}.gj h2{font-size:24px}.lvl{gap:6px;padding-top:10px}.lb{min-height:52px}.lb b{font-size:14.5px}.lb>span{font-size:13px}}
-@media(max-height:500px){.hp{gap:8px;padding:8px max(10px,env(safe-area-inset-left))}.hj h1{font-size:19px;display:inline}.hj p{display:none}.tr .btn{min-height:40px}
+@media(min-width:601px) and (max-width:860px) and (min-height:501px){.cr2{padding:14px 18px}.cr2 h2{margin:0 0 8px}.cr2 h2 img{width:46px;height:46px}.cr2 li{height:36px}}
+@media(max-width:600px) and (max-height:700px){.hj{flex-wrap:nowrap}.hj p{display:none}.abas{order:0;width:auto;padding:3px}.abas button{min-height:34px;padding:0 11px;font-size:14px}.cr2{padding:8px 10px}.cr2 h2{margin:0 0 2px}.cr2 h2 img{width:28px;height:28px}.cr2 li{height:26px}}
+@media(max-width:600px) and (max-height:760px){.cr2 li:nth-child(n+4):not(.eu){display:none}}
+@media(max-height:500px){.abas button{min-height:34px}.cr2{padding:8px 10px}.cr2 h2{font-size:17px;margin:0 0 4px}.cr2 h2 img{width:28px;height:28px}.cr2 li{height:27px;font-size:14px;padding:0 6px}.cr2 p{padding:10px 0}.par{min-height:40px;font-size:14px}.par .btn,.par input{min-height:38px;height:38px}.hp{gap:8px;padding:8px max(10px,env(safe-area-inset-left))}.hj h1{font-size:19px;display:inline}.hj p{display:none}.tr .btn{min-height:40px}
 .js{flex:1;gap:10px}.gj{padding:12px 10px 10px;justify-content:space-between}.pers{width:clamp(76px,28vh,116px);min-width:0}.gj h2{margin-top:6px;font-size:19px}.lvl{grid-template-columns:1fr 1fr;gap:6px;padding-top:4px}.lb{min-height:46px}.lb b{font-size:14px}.lb>span{font-size:13px}.lb .lon{display:none}.lb b .cur{display:inline}}/* Gracinhas dos personagens: só no Início. Só rodam com o mouse em cima, no foco ou no clique. */
 .pers svg{display:block;width:100%;height:100%;overflow:visible}.pers *{transform-box:view-box}
 @media(prefers-reduced-motion:no-preference){
@@ -89,18 +102,21 @@
 
 
 </style>
-<script src="comum.js?v=20261224e"></script>
+<script src="comum.js?v=20261224f"></script>
 </head>
 <body>
 <main class="hp">
 <header class="hj">
   <div><h1 id="dn"></h1><p><span id="pg"></span><span>Novos desafios em <b id="cd"></b></span></p></div>
+  <div class="abas" role="group" aria-label="Mostrar" hidden><button type="button" data-aba="jogar" aria-pressed="true">Jogar</button><button type="button" data-aba="ranking" aria-pressed="false">Ranking</button></div>
   <div class="tr">
     <button class="btn ghost" id="copy" type="button" aria-label="Compartilhar os resultados de hoje" title="Compartilhar os resultados de hoje" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5L12 3.5l4 4M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"/></svg><span id="copy-t">Compartilhar</span></button>
     <button class="btn ghost" id="jf-ib" type="button" data-conta></button>
   </div>
 </header>
 <section class="js" id="js" aria-label="Jogos"></section>
+<section class="js" id="rk" aria-label="Ranking de hoje" hidden></section>
+<div class="par" id="par" hidden></div>
 </main>
 <div class="man" id="man"></div><p class="toast" id="toast" role="status" hidden></p>
 <script>
@@ -131,7 +147,7 @@ function desenhar() {
   if ($('.vai')) return;
   hoje = JG.map((G) => ORD.map((lv) => situacao(G, lv)));
   const todos = hoje.flat(), feitos = todos.filter((a) => a.st === 'won' || a.st === 'lost').length, nx = todos.find((a) => a.st === 'play') || todos.find((a) => a.st === 'new');
-  $('#js').innerHTML = JG.map((G, i) => { const vez = hoje[i].find((a) => a.st === 'play') || hoje[i].find((a) => a.st === 'new'), abre = G.page + '#diario-' + (vez ? vez.lv : ORD[0]); return '<article class="gj"><div class="pers" aria-hidden="true">' + ARTE[G.id] + '</div><h2><a class="tudo" href="' + abre + '" aria-label="' + G.nome + ', ' + (vez ? 'Diário ' + NOME[vez.lv] + ': ' + vez.txt : 'tudo jogado hoje, ver os resultados') + '">' + G.nome + '</a></h2><div class="lvl">' + hoje[i].map((a) => '<a class="lb' + (a === nx ? ' prox' : '') + '"' + rot(G, a) + '><b><span class="lon">' + NOME[a.lv] + '</span><span class="cur">' + CURTO[a.lv] + '</span></b><span class="s-' + a.st + '">' + a.txt.replace(/ pulsos?$/, '<span class="lon">$&</span>') + '</span></a>').join('') + '</div></article>'; }).join('');
+  $('#js').innerHTML = JG.map((G, i) => { const vez = hoje[i].find((a) => a.st === 'play') || hoje[i].find((a) => a.st === 'new'), abre = G.page + '#diario-' + (vez ? vez.lv : ORD[0]); return '<article class="gj"><div class="pers" aria-hidden="true">' + ARTE[G.id] + '</div><h2><a class="tudo" href="' + abre + '" aria-label="' + G.nome + ', ' + (vez ? 'Diário ' + NOME[vez.lv] + ': ' + vez.txt : 'tudo jogado hoje, ver os resultados') + '">' + G.nome + '</a></h2><div class="lvl">' + hoje[i].map((a) => '<a class="lb' + (a === nx || a.st === 'play' ? ' prox' : '') + '"' + rot(G, a) + '><b><span class="lon">' + NOME[a.lv] + '</span><span class="cur">' + CURTO[a.lv] + '</span></b><span class="s-' + a.st + '">' + a.txt.replace(/ pulsos?$/, '<span class="lon">$&</span>') + '</span></a>').join('') + '</div></article>'; }).join('');
   $('#dn').textContent = 'Diário #' + JF.dayNum(); $('#pg').textContent = feitos === 12 ? 'Tudo jogado hoje' : feitos + ' de 12 desafios jogados';
   $('#copy').hidden = !todos.some((a) => a.parte);
 }
@@ -155,11 +171,46 @@ $('#copy').onclick = () => {
 };
 addEventListener('pointerdown', (e) => { if (!e.target.closest('#man')) $('#man').textContent = ''; });
 let dia = JF.dayKey(); const relogio = () => { $('#cd').textContent = JF.falta(); if (dia !== JF.dayKey()) { dia = JF.dayKey(); desenhar(); } };
-desenhar(); relogio(); setInterval(relogio, 1000);
+
+/* ---------- Ranking do dia: os dados vêm de conta.js ---------- */
+const CH = { minas: 'm', frota: 'f', eco: 'e' }, medida = (id, t) => (id === 'eco' ? String(t) : JF.fmt(t));
+let aba = 'jogar', mudar = false, vezRk = 0;
+const li = (id, x) => { const e = document.createElement('li'); e.className = (x.pos < 4 ? 'p' + x.pos : '') + (x.eu ? ' eu' : ''); [['b', x.pos], ['span', x.n], ['b', x.p], ['i', medida(id, x.t)]].forEach((v) => { const c = document.createElement(v[0]); c.textContent = v[1]; e.appendChild(c); }); const s = document.createElement('small'); s.textContent = x.p === 1 ? ' ponto' : ' pontos'; e.children[2].appendChild(s); return e; };
+function quadros(d, aviso) {
+  $('#rk').replaceChildren(...JG.map((G) => {
+    const a = document.createElement('article'); a.className = 'cr2'; a.innerHTML = '<h2><img src="arte/' + G.id + '.svg" alt="">' + G.nome + '</h2>';
+    const l = d && d[CH[G.id]]; if (l && l.length) { const o = document.createElement('ol'); l.forEach((x) => o.appendChild(li(G.id, x))); a.appendChild(o); } else { const p = document.createElement('p'); p.textContent = aviso || 'Ninguém pontuou ainda hoje'; a.appendChild(p); }
+    return a;
+  }));
+}
+function participar() {
+  const C = window.JFConta, el = $('#par'); if (!C) { el.textContent = ''; return; }
+  if (!C.logado) el.innerHTML = '<button class="btn ghost" type="button" data-conta data-fixo>' + JF.IC.google + '<span>Entrar com Google para participar</span></button>';
+  else if (!C.apelido || mudar) {
+    el.innerHTML = '<label for="ap">Seu apelido, visível para todos:</label><form style="display:contents"><input id="ap" maxlength="16" autocomplete="off" required><button class="btn go" type="submit">Participar</button></form>'; $('#ap').value = C.apelido;
+    $('form', el).onsubmit = async (e) => { e.preventDefault(); const v = C.limpar($('#ap').value); if (v.length < 2) { JF.aviso('Use de 2 a 16 letras ou números.'); return; } mudar = false; await C.entrarRanking(v); ranking(); };
+  } else {
+    el.innerHTML = '<span>Você aparece como <b></b></span><button class="btn liso" type="button">Mudar</button><button class="btn liso" type="button">Sair</button>'; $('b', el).textContent = C.apelido;
+    const [m, s] = $$('button', el); m.onclick = () => { mudar = true; participar(); $('#ap').focus(); }; s.onclick = async () => { await C.sairRanking(); ranking(); };
+  }
+}
+async function ranking() {
+  if (aba !== 'ranking') return; const v = ++vezRk; participar(); if (!$('#rk .cr2')) quadros(null, 'Carregando…');
+  try { if (!window.JFConta) return; const d = await window.JFConta.ranking(); if (v === vezRk) quadros(d); } catch (e) { console.warn('[ranking]', e); if (v === vezRk) quadros(null, 'Sem conexão com o ranking agora'); }
+}
+function abrir(k) {
+  const h = $('#js').offsetHeight; aba = k; $$('.abas button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.aba === k)));
+  const r = k === 'ranking'; $('#js').hidden = r; $('#rk').hidden = $('#par').hidden = !r;
+  try { history.replaceState(null, '', r ? '#ranking' : location.pathname + location.search); } catch (e) { /* segue */ }
+  if (r) { if (h && innerWidth > 860) $('#rk').style.minHeight = Math.max(0, h - 48 - 24) + 'px'; else $('#rk').style.minHeight = ''; ranking(); }
+}
+$('.abas').onclick = (e) => { const b = e.target.closest('[data-aba]'); if (b && b.dataset.aba !== aba) abrir(b.dataset.aba); };
+addEventListener('jf-conta', () => { if (!$('#ap') || document.activeElement !== $('#ap')) ranking(); });
+desenhar(); relogio(); if (location.hash === '#ranking' && !$('.abas').hidden) abrir('ranking'); setInterval(relogio, 1000);
 addEventListener('pageshow', (e) => { if (e.persisted) desenhar(); }); addEventListener('storage', desenhar);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) desenhar(); });
 }
 </script>
-<script type="module" src="conta.js?v=20261224e"></script>
+<script type="module" src="conta.js?v=20261224f"></script>
 </body>
 </html>

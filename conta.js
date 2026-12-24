@@ -105,6 +105,7 @@ async function syncAll(first) {
   try {
     const { F, db } = fb, ref = F.doc(db, 'users', user.uid);
     const snap = await F.getDoc(ref), rem = snap.exists() ? snap.data() : {}, rd = rem.d || {}, rmt = rem.mt || {};
+    if (localStorage.getItem(AP) === null && rem.ap) guardarAp(rem.ap); // apelido escolhido em outro aparelho
     const keys = new Set(localKeys().concat(Object.keys(rd).filter((k) => SYNC.test(k))));
     const outD = {}, outMt = {}; let changedLocal = false, changedRemote = false;
     keys.forEach((k) => {
@@ -116,8 +117,8 @@ async function syncAll(first) {
       if (js !== rd[k]) changedRemote = true;
     });
     try { raw.call(localStorage, MT_KEY, JSON.stringify(mt)); } catch (e) { /* segue */ }
-    if (changedRemote || !snap.exists()) await F.setDoc(ref, { d: outD, mt: outMt, nome: user.displayName || '', em: F.serverTimestamp() });
-    setState('ok');
+    if (changedRemote || !snap.exists()) await F.setDoc(ref, { d: outD, mt: outMt, nome: user.displayName || '', em: F.serverTimestamp() }, { merge: true });
+    setState('ok'); avisar(); publicar();
     if (changedLocal && first) {
       const last = +sessionStorage.getItem('jf-reload') || 0;
       if (Date.now() - last > 15000) { sessionStorage.setItem('jf-reload', String(Date.now())); location.reload(); }
@@ -127,6 +128,48 @@ async function syncAll(first) {
   }
 }
 function push() { syncAll(false); }
+
+/* ---------- Ranking do dia ----------
+   ranking/{dia}/j/{uid}: apelido e, por jogo, pontos (Fácil 1, Médio 2, Difícil 3, Especialista 4), desempate (segundos ou pulsos)
+   e s, o número que ordena. Só entra quem fez login e escolheu um apelido. */
+const AP = 'jogos-facil:apelido', PESO = 1e7;
+const RK = { m: ['minas-facil', (h) => (h.w === 1 ? Math.floor(h.ms / 1000) : -1)], f: ['frota-facil', (h) => h.t], e: ['eco', (h) => h.n] };
+const apelido = () => localStorage.getItem(AP) || '';
+const guardarAp = (v) => { try { raw.call(localStorage, AP, v); } catch (e) { /* segue */ } };
+const limpar = (v) => String(v).replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 16);
+function meus(dia) {
+  const o = {};
+  Object.keys(RK).forEach((g) => {
+    let p = 0, t = 0;
+    JF.ORD.forEach((lv, i) => { const s = parse(localStorage.getItem(RK[g][0] + ':diario-' + lv)), h = s && s.hist && s.hist[dia], v = h ? RK[g][1](h) : -1; if (v >= 0) { p += i + 1; t += Math.round(v); } });
+    if (p) { t = Math.min(t, PESO - 1); o[g] = { p, t, s: p * PESO - t }; }
+  });
+  return o;
+}
+const meuDoc = (dia) => fb.F.doc(fb.db, 'ranking', dia, 'j', user.uid);
+let publicado = '';
+async function publicar() {
+  if (!user || !apelido()) return; const dia = JF.dayKey(), m = meus(dia); if (!Object.keys(m).length) return;
+  const o = Object.assign({ n: apelido() }, m), t = dia + JSON.stringify(o); if (t === publicado) return;
+  try { await fb.F.setDoc(meuDoc(dia), Object.assign(o, { q: fb.F.serverTimestamp() })); publicado = t; } catch (e) { console.warn('[ranking]', e); }
+}
+async function lerRanking() {
+  await load(); if (user) await publicar();
+  const { F, db } = fb, dia = JF.dayKey(), col = F.collection(db, 'ranking', dia, 'j'), eu = user && apelido() ? meus(dia) : {}, o = {};
+  await Promise.all(Object.keys(RK).map(async (g) => {
+    const s = await F.getDocs(F.query(col, F.orderBy(g + '.s', 'desc'), F.limit(5)));
+    o[g] = s.docs.map((d, i) => { const v = d.data(); return { pos: i + 1, n: String(v.n), p: v[g].p, t: v[g].t, eu: !!user && d.id === user.uid }; });
+    if (eu[g] && !o[g].some((x) => x.eu)) { const c = await F.getCount(F.query(col, F.where(g + '.s', '>', eu[g].s))); o[g] = o[g].slice(0, 4).concat({ pos: c.data().count + 1, n: apelido(), p: eu[g].p, t: eu[g].t, eu: true }); }
+  }));
+  return o;
+}
+async function mudarAp(v) { guardarAp(v); publicado = ''; await fb.F.setDoc(fb.F.doc(fb.db, 'users', user.uid), { ap: v }, { merge: true }).catch((e) => console.warn('[ranking]', e)); }
+window.JFConta = {
+  get logado() { return !!user; }, get apelido() { return apelido(); }, limpar, ranking: lerRanking,
+  async entrarRanking(v) { await mudarAp(v); await publicar(); },
+  async sairRanking() { await mudarAp(''); await fb.F.deleteDoc(meuDoc(JF.dayKey())).catch((e) => console.warn('[ranking]', e)); }
+};
+const avisar = () => dispatchEvent(new Event('jf-conta'));
 
 async function entrar() {
   try {
@@ -173,14 +216,14 @@ document.addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePanel(true); });
 function paint() {
   const nome = user ? (user.displayName || 'Conta').split(' ')[0] : '';
-  document.querySelectorAll('[data-conta]').forEach((b) => {
+  document.querySelectorAll('[data-conta]:not([data-fixo])').forEach((b) => {
     b.innerHTML = user ? foto() + '<span>' + esc(b.id === 'jf-nav' ? 'Conta · ' + nome : nome) + '</span>' : G_ICON + '<span>' + (b.id === 'jf-nav' ? 'Entrar com Google' : 'Entrar') + '</span>';
     b.setAttribute('aria-label', user ? 'Conta: ' + (user.displayName || user.email) : 'Entrar com Google'); b.setAttribute('aria-haspopup', 'dialog');
   });
 }
 function setState(s) { state = s; if (panel && user) { const p = panel.querySelector('.st'); if (p) p.textContent = STXT[s]; } }
 
-paint();
+paint(); avisar();
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && user) { clearTimeout(pushT); push(); } });
 
 /* Sem conta neste aparelho, o Firebase nem é carregado: fica para quando a pessoa abrir o painel. */
@@ -189,7 +232,8 @@ function ligar() {
   if (!ligado) ligado = load().then(({ A, auth }) => {
     A.getRedirectResult(auth).catch((e) => console.warn('[conta] redirect', e));
     A.onAuthStateChanged(auth, (u) => {
-      user = u; paint(); try { raw.call(localStorage, 'jogos-facil:conta', u ? '1' : '0'); } catch (e) { /* segue */ }
+      if (!u) localStorage.removeItem(AP); // o apelido é da conta, não do aparelho
+      user = u; paint(); avisar(); try { raw.call(localStorage, 'jogos-facil:conta', u ? '1' : '0'); } catch (e) { /* segue */ }
       if (u) syncAll(true); else setState('off');
     });
   }).catch((e) => { ligado = null; console.warn('[conta] Firebase não carregou', e); });
