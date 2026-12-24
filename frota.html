@@ -7,9 +7,9 @@
 <title>Frota Fácil · Jogos Fácil</title>
 <meta name="description" content="Batalha naval solitária: deduza onde está a frota pelos números de cada linha e coluna. Um tabuleiro novo por dia, em quatro níveis, sempre sem chute.">
 <meta property="og:title" content="Frota Fácil · Jogos Fácil"><meta property="og:description" content="Batalha naval solitária: deduza onde está a frota pelos números de cada linha e coluna. Um tabuleiro novo por dia, em quatro níveis, sempre sem chute."><meta property="og:type" content="website"><meta property="og:image" content="https://brunodecastrosilva.github.io/jogos-facil/icone-512.png">
-<meta name="theme-color" content="#1B2128">
-<link rel="preload" href="fontes/next.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="comum.css?v=20261223b">
+<meta name="theme-color" content="#0E0D11">
+<link rel="preload" href="fontes/dm.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="comum.css?v=20261223c">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="icon" href="icone-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -19,34 +19,33 @@
 /* Números das linhas e colunas */
 .cl{position:relative;display:flex;flex-direction:column;gap:calc(var(--cs)*.05);align-items:center;justify-content:center;padding:0;border:0;border-radius:var(--rx);background:none;font:700 calc(var(--cs)*.46)/1 var(--num);color:var(--ink);transition:background .12s,color .2s}
 .cl.hv{background:var(--hover)}@media(hover:hover){.cl:hover{background:var(--hover)}}
-.bd.alvo .cl{background:rgba(169,155,255,.16);box-shadow:inset 0 0 0 1px var(--res)}
-.cl.ok{color:var(--accent)}.cl.full{color:#8494A1}.cl.over{color:var(--bad);text-decoration:underline wavy;text-decoration-thickness:1.5px;text-underline-offset:.15em}
+.bd.alvo .cl{background:rgba(139,233,253,.18)}
+.cl.ok{color:var(--accent)}.cl.full{color:#7E86A8}.cl.over{color:var(--bad);text-decoration:underline wavy;text-decoration-thickness:1.5px;text-underline-offset:.15em}
 .tg{display:flex;flex-wrap:wrap;gap:2px;justify-content:center}.tg i{height:max(4px,calc(var(--cs)*.12));border-radius:9px;background:var(--res)}
 .bd .c.o{cursor:pointer}.bd .c.gv{cursor:default}
-.gv{background:#2A3742}
+.gv{background:#2A2932}
 .pin{position:absolute;left:9%;top:9%;width:max(4px,11%);aspect-ratio:1;border-radius:50%;background:var(--accent);z-index:2}
 .hu.new{animation:pop .24s cubic-bezier(.2,.8,.3,1.15)}.k.rise{animation:rise .22s cubic-bezier(.2,.8,.3,1.1)}@keyframes rise{from{transform:translateY(4px);opacity:.4}}
 /* Hipótese em âmbar, erro em vermelho */
 .hy{outline:2px dashed var(--start);outline-offset:-3px}
-.hy .hh{background:linear-gradient(180deg,#FFF3DA 0,#FFCB78 24%,#D98A1E 62%,#6B3D05 100%)}.hy .hv{background:linear-gradient(90deg,#FFF3DA 0,#FFCB78 24%,#D98A1E 62%,#6B3D05 100%)}
-.hy .hs{background:radial-gradient(circle at 34% 28%,#FFF3DA 0,#FFCB78 20%,#D98A1E 58%,#6B3D05 100%)}.hy .hq{background:linear-gradient(160deg,#FFE9BD 0,#F5B654 30%,#C97C17 68%,#6B3D05 100%)}.hy .wvs{color:var(--start);opacity:.95}
+.hy .hh,.hy .hs{background:var(--esc),linear-gradient(180deg,#FFB86C 50%,#E8934A 50%)}.hy .hv{background:var(--esc),linear-gradient(90deg,#FFB86C 50%,#E8934A 50%)}.hy .hq{background:linear-gradient(180deg,#FFB86C 50%,#E8934A 50%)}.hy .wvs{color:var(--start);opacity:.95}
 .er{outline:2px dashed var(--bad);outline-offset:-3px}
-.pe{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;min-height:44px}.pe .btn{min-height:42px;font-size:15px;border-radius:12px}.pe p{margin:0;font-weight:700;color:var(--start)}.pe p.bad{color:var(--bad)}
+.pe{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;min-height:44px}.pe .btn{min-height:42px;font-size:15px;border-radius:8px}.pe p{margin:0;font-weight:700;color:var(--start)}.pe p.bad{color:var(--bad)}
 .wait{margin:0;grid-column:1/-1;padding:72px 24px;color:var(--muted);text-align:center}
 .bd.vazio{display:block;width:auto}
 /* Painel da Frota */
-.fleet{flex:none;min-width:calc(var(--cs)*2 + 116px);max-height:100%;overflow:auto;margin-top:calc(8px + var(--cs)*.8 + 4px);padding:14px 18px;border-radius:20px;background:var(--surface)}
-.fleet h2{margin:0;font:800 19px/1.2 var(--font)}.fleet p{margin:2px 0 8px;font-size:14px;color:var(--muted)}
+.fleet{flex:none;min-width:calc(var(--cs)*2 + 116px);max-height:100%;overflow:auto;margin-top:calc(8px + var(--cs)*.8 + 4px);padding:14px 18px;border-radius:10px;background:var(--surface)}
+.fleet h2{margin:0;font:700 19px/1.2 var(--font)}.fleet p{margin:2px 0 8px;font-size:14px;color:var(--muted)}
 .fleet ul{list-style:none;margin:0;padding:0}
 .fleet li{display:flex;align-items:center;gap:6px;height:max(26px,calc(var(--cs)*.7))}
 .shp{height:100%;padding:0 8px;margin-left:-8px;border:0;border-radius:10px;background:none;display:flex;align-items:center}
 @media(hover:hover){.shp:hover:not(:disabled){background:var(--hover)}}.shp:disabled{cursor:default}
-.shp[aria-pressed="true"]{background:var(--seg-on);box-shadow:inset 0 0 0 2px var(--res)}
+.shp[aria-pressed="true"]{background:var(--seg-on)}
 .pill{flex:none;width:calc(var(--l)*var(--cs)*.5);height:max(9px,calc(var(--cs)*.32));border-radius:99px;background:var(--aco)}
-.rs .pill{background:var(--res)}.rt{font-size:13px;font-weight:700;color:#CFC6FF;white-space:nowrap}
+.rs .pill{background:var(--res)}.rt{font-size:13px;font-weight:700;color:var(--res);white-space:nowrap}
 .fd .pill{opacity:.3}.fleet .ic{width:20px;height:20px;color:var(--accent)}
 .fleet .warn{max-width:220px;margin:8px 0 0;color:var(--bad);font-weight:700}
-.mob .fleet{width:100%;max-width:560px;min-width:0;margin:0;padding:6px 12px;border-radius:14px;overflow:visible}
+.mob .fleet{width:100%;max-width:560px;min-width:0;margin:0;padding:6px 12px;border-radius:8px;overflow:visible}
 .mob .fleet h2,.mob .fleet>p:not(.warn){display:none}.mob .fleet ul{display:flex;flex-wrap:wrap;justify-content:center;gap:0 8px}.mob .fleet li{height:38px;gap:0}.mob .rt{font-size:12px}.mob .fleet .ic{width:16px;height:16px;margin-left:-4px}
 .mob .pill{width:calc(var(--l)*14px);height:11px}
 .mob .pe{min-height:0;gap:6px;padding-bottom:4px}.mob .pe .btn{font-size:14px;padding:6px 12px}.mob #hy-un{display:none}
@@ -54,7 +53,7 @@
 .deit .pe{position:absolute;left:0;bottom:4px;width:84px;flex-direction:column}.deit .pe .btn{width:84px;font-size:12px;padding:4px}.deit .pe p{font-size:11px;text-align:center}
 .gi .cl{width:32px;height:40px;font-size:20px;flex:none}.gi .pill{--l:1;width:22px;height:13px}.gi .tg i{height:6px}
 </style>
-<script src="comum.js?v=20261223b"></script>
+<script src="comum.js?v=20261223c"></script>
 </head>
 <body>
 <script>
@@ -514,6 +513,6 @@ const jogo = {
 }
 JF.ligar(jogo);
 </script>
-<script type="module" src="conta.js?v=20261223b"></script>
+<script type="module" src="conta.js?v=20261223c"></script>
 </body>
 </html>

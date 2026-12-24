@@ -7,20 +7,20 @@
 <title>Eco · Jogos Fácil</title>
 <meta name="description" content="Caça a submarinos por pulsos de sonar: cada pulso mostra a distância até o submarino mais próximo. Um mar novo por dia, em quatro níveis.">
 <meta property="og:title" content="Eco · Jogos Fácil"><meta property="og:description" content="Caça a submarinos por pulsos de sonar: cada pulso mostra a distância até o submarino mais próximo. Um mar novo por dia, em quatro níveis."><meta property="og:type" content="website"><meta property="og:image" content="https://brunodecastrosilva.github.io/jogos-facil/icone-512.png">
-<meta name="theme-color" content="#1B2128">
-<link rel="preload" href="fontes/next.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="comum.css?v=20261223b">
+<meta name="theme-color" content="#0E0D11">
+<link rel="preload" href="fontes/dm.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="comum.css?v=20261223c">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="icon" href="icone-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <style>
-.d1{color:#FF4747;text-shadow:0 0 10px rgba(255,71,71,.7)}.d2{color:#FF8038;text-shadow:0 0 8px rgba(255,128,56,.55)}.d3{color:#FFB52E}.d4{color:#FFE14D}.d5{color:#B4E66E}.d6{color:#86E3CB}.d7{color:#A9DFF5}
+.d1{color:#FF6E6E}.d2{color:#FF79C6}.d3{color:#FFB86C}.d4{color:#F1FA8C}.d5{color:#50FA7B}.d6{color:#8BE9FD}.d7{color:#BD93F9}
 /* Anel do eco: onde o submarino mais próximo pode estar */
-.rg{background:#4A4430}.k.rg{background:linear-gradient(rgba(255,208,92,.72),rgba(255,196,80,.72)),var(--bloco);box-shadow:inset 0 clamp(1px,calc(var(--cs)*.04),2px) 0 #FFE9B5,inset 0 calc(var(--sb)*-1) 0 #8F6B2A}
+.rg{background:#3D3C33}.k.rg{background:#F1FA8C;box-shadow:inset 0 calc(var(--sb)*-1) 0 #BFC75F}
 .an{display:grid;grid-template-columns:repeat(5,24px);gap:2px}.an span{height:24px;border-radius:4px;font:700 13px/24px var(--num);text-align:center}
 </style>
-<script src="comum.js?v=20261223b"></script>
+<script src="comum.js?v=20261223c"></script>
 </head>
 <body>
 <script>
@@ -122,7 +122,7 @@ bd.addEventListener('focusin', (e) => { const i = alvo(e); if (i < 0) return; ce
 
 const LOSANGO = '<i class="mk" aria-hidden="true"></i>';
 const PULSO = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg>';
-const SUSPEITA = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" transform="rotate(45 12 12)" fill="#FFB547" stroke="none"/></svg>';
+const SUSPEITA = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" transform="rotate(45 12 12)" fill="#FFB86C" stroke="none"/></svg>';
 const jogo = {
   obj: 'mar', garantia: 'Quanto menos pulsos, melhor.', mao: 'ping',
   sobre: (k) => LV[k].w + ' × ' + LV[k].h + ' com ' + LV[k].s + ' submarinos.',
@@ -195,6 +195,6 @@ function desenhar() {
 }
 JF.ligar(jogo);
 </script>
-<script type="module" src="conta.js?v=20261223b"></script>
+<script type="module" src="conta.js?v=20261223c"></script>
 </body>
 </html>

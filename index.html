@@ -7,71 +7,71 @@
 <title>Jogos Fácil</title>
 <meta name="description" content="Quebra-cabeças de lógica diários: campo minado sem chute, batalha naval solitária e caça a submarinos pelo sonar. Um desafio por dia em quatro níveis.">
 <meta property="og:title" content="Jogos Fácil"><meta property="og:description" content="Quebra-cabeças de lógica diários: campo minado sem chute, batalha naval solitária e caça a submarinos pelo sonar. Um desafio por dia em quatro níveis."><meta property="og:type" content="website"><meta property="og:image" content="https://brunodecastrosilva.github.io/jogos-facil/icone-512.png">
-<meta name="theme-color" content="#1B2128">
-<link rel="preload" href="fontes/next.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="comum.css?v=20261223b">
+<meta name="theme-color" content="#0E0D11">
+<link rel="preload" href="fontes/dm.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="comum.css?v=20261223c">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="icon" href="icone-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <style>
-/* Início: o sonar mostra os 12 desafios de hoje; ao lado, uma faixa por jogo com os quatro níveis a um clique. */
+/* Início: céu de noite com o sonar do dia; embaixo, um cartão por jogo com os quatro níveis a um clique. */
 :root{--lado:clamp(16px,2.6vw,44px)}
 .hp{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .ht{flex:none;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--lado)}
-.ht .brand{margin:0;padding:0;overflow:visible}.tr{display:flex;align-items:center;gap:10px}
-.pg{flex:1;min-height:0;display:grid;grid-template-columns:minmax(280px,.52fr) minmax(0,1.48fr);gap:clamp(24px,3.4vw,64px);padding:4px var(--lado) clamp(18px,3vh,36px)}
+.ht .brand{margin:0;padding:0;overflow:visible;font-size:18px}.ht .brand img{width:36px;height:36px}.tr{display:flex;align-items:center;gap:10px}
+.pg{flex:1;min-height:0;display:flex;flex-direction:column;gap:clamp(14px,2.6vh,28px);padding-bottom:clamp(18px,3.4vh,40px)}
+.hj{position:relative;flex:1 1 0;min-height:270px;display:flex;align-items:center;justify-content:center;gap:clamp(24px,3vw,52px);padding:14px var(--lado) clamp(34px,6vh,64px);background:#5D4F94 url(arte/cena.svg?v=20261223c) center bottom/cover no-repeat}
+.hj h1{margin:0;font:700 clamp(30px,3vw,44px)/1.1 var(--font);letter-spacing:-.02em}
+.hj p{margin:6px 0 0;color:#E3E0F2;font-size:16px;font-weight:500}.hj p b{color:var(--ink);font-variant-numeric:tabular-nums}
+.hj .go{margin-top:18px;min-height:50px;padding:8px 24px;font-size:17px}
 /* Sonar do dia: cada terço é um jogo, cada anel é um nível (Fácil no centro) */
-.hj{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.4vh,24px);min-width:0;text-align:center}
-.dia{position:relative;width:min(100%,460px,calc(100dvh - 280px));aspect-ratio:1;border-radius:50%;background:linear-gradient(180deg,#4B5A68,#2B353F 40%,#1F272F);box-shadow:0 10px 26px rgba(0,0,0,.35)}
-.dia>span{position:absolute;inset:8%;border-radius:50%;pointer-events:none}
-.dia .tela{background:repeating-radial-gradient(circle closest-side,transparent 0 calc(20% - 1px),rgba(190,225,230,.13) calc(20% - .5px) calc(20% + .5px),transparent calc(20% + 1px) 20.6%),radial-gradient(circle at 50% 38%,#26474C,#1A2F36 62%,#14232A);box-shadow:inset 0 5px 14px rgba(0,0,0,.45)}
+.dia{position:relative;flex:none;width:min(420px,calc(100dvh - 400px));min-width:236px;aspect-ratio:1;border-radius:50%;background:#44475A;box-shadow:0 0 0 7px rgba(248,248,242,.12)}
+.dia>span{position:absolute;inset:9%;border-radius:50%;pointer-events:none}
+.dia .tela{background:radial-gradient(circle closest-side,#4B3D7D 0 20%,#40336C 20.3% 40%,#362B5C 40.3% 60%,#2D244D 60.3% 80%,#251E3F 80.3%)}
 /* O feixe dá duas voltas ao abrir e para apontando o próximo desafio: depois disso nada mais se mexe. */
-.dia .feixe{--fim:0deg;background:conic-gradient(from 0deg,transparent 296deg,rgba(98,217,191,.05) 305deg,rgba(98,217,191,.42) 358deg,transparent 360deg);transform:rotate(var(--fim));animation:feixe 4.2s cubic-bezier(.3,.5,.25,1) 1}
+.dia .feixe{--fim:0deg;background:conic-gradient(transparent 296deg,rgba(80,250,123,.16) 296deg 318deg,rgba(80,250,123,.3) 318deg 340deg,rgba(80,250,123,.55) 340deg 358deg,transparent 358deg);transform:rotate(var(--fim));animation:feixe 4.2s cubic-bezier(.3,.5,.25,1) 1}
 @keyframes feixe{from{transform:rotate(calc(var(--fim) - 720deg))}}
-.dia .raio{inset:8% auto auto 50%;width:1px;height:42%;border-radius:0;transform-origin:50% 100%;background:rgba(190,225,230,.16)}
-.dia svg.aro{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.aro text{font:700 8px var(--font);fill:#E3EAEF}
-.pt{position:absolute;width:11%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;text-decoration:none}
-.pt i{width:42%;height:42%;border-radius:50%;display:grid;place-items:center;background:#A9BCC6;box-shadow:0 1px 3px rgba(0,0,0,.4);transition:scale .15s}
-.pt svg{display:block;width:66%;height:66%;stroke-width:4;color:#0E2B26}
+.dia .raio{inset:9% auto auto 50%;width:2px;margin-left:-1px;height:41%;border-radius:0;transform-origin:50% 100%;background:#191627}
+.dia svg.aro{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.aro text{font:700 9.5px var(--font);fill:#F8F8F2}
+.pt{position:absolute;width:12%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;text-decoration:none}
+.pt i{width:46%;height:46%;border-radius:50%;display:grid;place-items:center;background:#A9A3D0;transition:scale .15s}
+.pt svg{display:block;width:70%;height:70%;stroke-width:4.4;color:#0B2413}
 .pt.s-play i{background:var(--start)}
-.pt.s-won i,.pt.s-lost i{width:66%;height:66%}.pt.s-won i{background:linear-gradient(180deg,#8DEAD5,#46BFA4)}.pt.s-lost i{background:linear-gradient(180deg,#FFB0A4,#E8776A)}.pt.s-lost svg{color:#3A0F09}
-.pt.prox i{width:62%;height:62%;background:radial-gradient(circle at 40% 34%,#FFE3AF,var(--start) 55%)}
+.pt.s-won i,.pt.s-lost i{width:72%;height:72%}.pt.s-won i{background:#50FA7B}.pt.s-lost i{background:#FF5555}.pt.s-lost svg{color:#2C0606}
+.pt.prox i{width:72%;height:72%;background:#FF79C6}.pt.prox.s-play i{background:var(--start)}
 .pt.on i{scale:1.35}
-.hj h1{margin:0;font:800 clamp(24px,2.2vw,32px)/1.1 var(--font)}
-.hj p{margin:5px 0 0;color:var(--muted);font-size:15.5px}.hj p b{color:var(--ink);font-family:var(--num);font-variant-numeric:tabular-nums}
-.hj .go{min-height:52px;padding:8px 26px;font-size:18px}
-/* Faixas dos jogos: texto e níveis de um lado, capa do outro */
-.js{display:flex;flex-direction:column;gap:clamp(10px,2vh,20px);min-width:0;min-height:0}
-.gj{flex:1 1 0;min-height:158px;max-height:360px;display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,31%,460px);grid-template-rows:1fr auto;border-radius:20px;overflow:hidden;background:var(--surface)}
-.gj>img{grid-column:2;grid-row:1/3;width:100%;height:100%;min-height:0;object-fit:cover;display:block;background:var(--deep)}
-.gt1{padding:clamp(14px,2.4vh,26px) clamp(16px,1.7vw,28px) 0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:4px 12px}
-.gt1 h2{margin:0;font:800 clamp(24px,min(2.3vw,4.6vh),36px)/1.1 var(--font)}
-.gt1 p{grid-column:1/-1;margin:0;font-size:clamp(14.5px,1.1vw,17px);line-height:1.35;color:var(--muted)}.gt1 h2 small{margin-left:12px;font:700 14px/1 var(--font);color:var(--start);vertical-align:middle;white-space:nowrap}
-.lvl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px clamp(16px,1.7vw,28px) clamp(14px,2.4vh,26px)}
-.lb{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;min-height:54px;padding:6px 12px;border-radius:12px;background:var(--raise);text-decoration:none;transition:background .15s}
-.lb b{font-size:16px;line-height:1.2}.lb>span{font-size:14px;line-height:1.2;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Cartões dos jogos */
+.js{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.5vw,24px);padding:0 var(--lado);width:100%;max-width:1760px;margin:0 auto}
+.gj{position:relative;display:flex;flex-direction:column;gap:clamp(12px,2vh,20px);padding:clamp(16px,2.4vh,24px) clamp(14px,1.3vw,22px) clamp(14px,1.3vw,22px);border-radius:10px;background:var(--surface)}
+.gt1{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:16px}
+.gt1 img{grid-row:1/3;width:clamp(76px,11.5vh,112px);height:auto;aspect-ratio:1}
+.gt1 h2{align-self:end;margin:0;font:700 clamp(20px,1.6vw,26px)/1.15 var(--font);letter-spacing:-.01em}
+.gt1 p{grid-column:2/4;align-self:start;margin:4px 0 0;font-size:15px;line-height:1.35;color:var(--muted)}
+.sq{position:absolute;top:-12px;right:16px;padding:3px 9px;border-radius:5px;background:#2B2244;color:#D6ACFF;font:700 12.5px/1.4 var(--font)}
+.lv{align-self:end;padding:8px;margin:-8px -8px -6px 0;border-radius:6px;font-weight:600;font-size:14px;color:var(--muted);text-decoration:none;white-space:nowrap}
+.lvl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.lb{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;min-height:54px;padding:6px 10px;border-radius:6px;background:var(--deep);text-decoration:none;transition:background .15s}
+.lb b{font-size:14.5px;line-height:1.25;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lb>span{font-size:13.5px;line-height:1.25;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lb>.s-won{color:var(--accent)}.lb>.s-lost{color:var(--bad)}.lb>.s-play{color:var(--start)}.lb .cur{display:none}
-.lv{align-self:start;display:flex;align-items:center;min-height:40px;margin:-3px -8px 0 0;padding:0 12px;border-radius:10px;font-weight:700;font-size:15px;color:var(--muted);text-decoration:none;white-space:nowrap}
-.lb.on{background:var(--hover)}@media(hover:hover){.lb:hover{background:var(--hover)}.lv:hover{background:var(--raise);color:var(--ink)}}
-@media(max-height:560px){.gt1 p{display:none}}@media(max-width:1180px){.lb b{font-size:15px}.lb .cur{display:inline}.lb .lon{display:none}}
-.man{position:fixed;right:16px;top:72px;z-index:9;width:min(420px,calc(100% - 32px));padding:16px;border-radius:18px;background:var(--surface);box-shadow:0 16px 40px rgba(0,0,0,.6)}.man:empty{display:none}.man .nxt{margin:0;font-size:14px;color:var(--muted)}
-/* Tablet em pé: sonar no alto, faixas embaixo */
-@media(max-width:860px) and (min-height:501px){.pg{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:24px}.hj{display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto auto 1fr;gap:16px 32px;justify-items:start;text-align:left}.dia{width:min(44vw,34vh);grid-row:1/5}.hj .tx{grid-row:2;grid-column:2}.hj .go{grid-row:3;grid-column:2}}
-/* Celular: só os três jogos, ocupando a tela */
+.lb.on{background:var(--seg-on)}@media(hover:hover){.lb:hover{background:var(--seg-on)}.lv:hover{background:var(--raise);color:var(--ink)}}
+@media(max-width:1760px){.lb b .cur{display:inline}.lb b .lon{display:none}}@media(max-width:1180px){.lb .lon{display:none}.gt1 p{display:none}.gt1 h2{align-self:end}.lv{grid-column:2;grid-row:2;justify-self:start;align-self:start;margin:0 0 0 -8px}}
+.man{position:fixed;right:16px;top:72px;z-index:9;width:min(420px,calc(100% - 32px));padding:16px;border-radius:10px;background:var(--surface);box-shadow:0 16px 40px rgba(0,0,0,.6)}.man:empty{display:none}.man .nxt{margin:0;font-size:14px;color:var(--muted)}
+/* Tablet em pé: um cartão por linha */
+@media(max-width:860px){.js{grid-template-columns:1fr;gap:18px}.hj{min-height:350px}.dia{width:min(34vw,264px)}.gt1 p{display:block}.lv{grid-column:3;grid-row:1;align-self:end;margin:-8px -8px -6px 0}}
+/* Celular: só os três jogos; do cenário fica só o céu */
 @media(max-width:600px),(max-height:500px){
-.ht{position:sticky;top:0;z-index:5;height:52px;padding:0 max(12px,env(safe-area-inset-left));background:var(--bar)}
-.ht .brand{font-size:17px}.ht .brand img{width:28px;height:28px}
+.hp{background:linear-gradient(#17151F,#33294F 45%,#5D4F94)}
+.ht{position:sticky;top:0;z-index:5;height:52px;padding:0 max(12px,env(safe-area-inset-left));background:var(--bg)}
+.ht .brand{font-size:17px}.ht .brand img{width:32px;height:32px}
 .tr{gap:4px}.tr .btn{width:44px;padding:0;background:none}.tr .btn>span{display:none}
-.pg{display:flex;padding:10px max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}.hj{display:none}
-.js{flex:1;gap:10px}.gj{min-height:152px;max-height:none;border-radius:18px;grid-template-columns:minmax(0,1fr) 46%}
-.gj>img{grid-row:1;height:0;min-height:100%}
-.gt1{padding:12px 0 8px 14px;grid-template-columns:1fr;gap:0}.gt1 p{display:none}.gt1 h2{font-size:24px}.gt1 h2 small{display:block;margin:6px 0 0;font-size:13px}
-.lv{justify-self:start;min-height:44px;margin:0 0 0 -8px;padding:0 8px}
-.lvl{grid-column:1/-1;gap:6px;padding:8px}.lb{padding:6px 9px;min-height:52px}.lb b{font-size:14.5px}.lb>span{font-size:13px}}
-@media(max-height:500px){.js{flex-direction:row}.gj{grid-template-columns:minmax(0,1fr) 38%}.lvl{grid-template-columns:1fr 1fr}.gt1 h2{font-size:21px}}
+.hj{display:none}.pg{padding:14px max(10px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+.js{flex:1;padding:0;gap:14px;grid-auto-rows:minmax(0,1fr)}.gj{min-height:170px;justify-content:space-between;padding:12px 10px 10px}
+.gt1{flex:1;padding:0 4px}.gt1 img{width:auto;height:min(15.5vh,118px)}.gt1 p{display:none}.gt1 h2{font-size:23px}.lv{grid-column:2;grid-row:2;justify-self:start;align-self:start;min-height:40px;margin:0 0 0 -8px;display:flex;align-items:center}
+.lvl{gap:6px}.lb{padding:6px 9px;min-height:52px}.lb .lon{display:none}}
+@media(max-height:500px){.js{grid-template-columns:repeat(3,minmax(0,1fr))}.gt1{column-gap:10px}.gt1 img{height:76px}.gt1 h2{font-size:19px}.lvl{grid-template-columns:1fr 1fr}}
 </style>
-<script src="comum.js?v=20261223b"></script>
+<script src="comum.js?v=20261223c"></script>
 </head>
 <body>
 <div class="hp">
@@ -85,8 +85,7 @@
 <main class="pg">
   <section class="hj" aria-label="Hoje">
     <div class="dia" id="dia"></div>
-    <div class="tx"><h1 id="dn"></h1><p id="pg"></p><p>Novos desafios em <b id="cd"></b></p></div>
-    <a class="btn go" id="h-go" href="#"></a>
+    <div class="tx"><h1 id="dn"></h1><p id="pg"></p><p>Novos desafios em <b id="cd"></b></p><a class="btn go" id="h-go" href="#"></a></div>
   </section>
   <section class="js" id="js" aria-label="Jogos"></section>
 </main>
@@ -123,10 +122,10 @@ let hoje = [];
 const ABERTURA = [60, 22, 86, 46], polar = (a, r) => [50 + r * Math.sin(a * Math.PI / 180), 50 - r * Math.cos(a * Math.PI / 180)];
 $('#dia').innerHTML = '<span class="tela"></span>' + JG.map((G, i) => '<span class="raio" style="transform:rotate(' + i * 120 + 'deg)"></span>').join('') + '<span class="feixe"></span>'
   + '<svg class="aro" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="a0" d="M100 10.6A89.4 89.4 0 0 1 177.42 144.7"/><path id="a1" d="M17.13 147.85A95.7 95.7 0 0 0 182.87 147.85"/><path id="a2" d="M22.58 144.7A89.4 89.4 0 0 1 100 10.6"/></defs>' + JG.map((G, i) => '<text text-anchor="middle"><textPath href="#a' + i + '" startOffset="50%">' + G.nome + '</textPath></text>').join('') + '</svg>'
-  + JG.map((G, i) => ORD.map((lv, j) => { const p = polar(i * 120 + ABERTURA[j], 42 * (j + 1) / 5); return '<a class="pt" data-p="' + i + '-' + j + '" style="left:' + p[0].toFixed(2) + '%;top:' + p[1].toFixed(2) + '%"><i></i></a>'; }).join('')).join('');
+  + JG.map((G, i) => ORD.map((lv, j) => { const p = polar(i * 120 + ABERTURA[j], 41 * (j + 1) / 5); return '<a class="pt" data-p="' + i + '-' + j + '" style="left:' + p[0].toFixed(2) + '%;top:' + p[1].toFixed(2) + '%"><i></i></a>'; }).join('')).join('');
 function desenhar() {
   hoje = JG.map((G) => ORD.map((lv) => situacao(G, lv)));
-  $('#js').innerHTML = JG.map((G, i) => { const seq = Math.max(...hoje[i].map((a) => a.seq)); return '<article class="gj"><div class="gt1"><h2>' + G.nome + (seq > 1 ? '<small>🔥 ' + seq + ' dias seguidos</small>' : '') + '</h2><a class="lv" href="' + G.page + '#livre" aria-label="' + G.nome + ', Modo livre">Modo livre</a><p>' + G.desc + '</p></div><img src="capas/' + G.id + '.webp?v=20261223b" alt="" width="900" height="600" decoding="async"><div class="lvl">' + hoje[i].map((a, j) => '<a class="lb" data-p="' + i + '-' + j + '"' + rot(G, a) + '><b><span class="lon">' + NOME[a.lv] + '</span><span class="cur">' + CURTO[a.lv] + '</span></b><span class="s-' + a.st + '">' + a.txt.replace(/ pulsos?$/, '<span class="lon">$&</span>') + '</span></a>').join('') + '</div></article>'; }).join('');
+  $('#js').innerHTML = JG.map((G, i) => { const seq = Math.max(...hoje[i].map((a) => a.seq)); return '<article class="gj">' + (seq > 1 ? '<span class="sq">' + seq + ' dias seguidos</span>' : '') + '<div class="gt1"><img src="arte/' + G.id + '.svg?v=20261223c" alt="" width="120" height="120"><h2>' + G.nome + '</h2><a class="lv" href="' + G.page + '#livre" aria-label="' + G.nome + ', Modo livre">Modo livre</a><p>' + G.desc + '</p></div><div class="lvl">' + hoje[i].map((a, j) => '<a class="lb" data-p="' + i + '-' + j + '"' + rot(G, a) + '><b><span class="lon">' + NOME[a.lv] + '</span><span class="cur">' + CURTO[a.lv] + '</span></b><span class="s-' + a.st + '">' + a.txt.replace(/ pulsos?$/, '<span class="lon">$&</span>') + '</span></a>').join('') + '</div></article>'; }).join('');
   const todos = hoje.flatMap((t, i) => t.map((a, j) => Object.assign({ G: JG[i], j }, a))), feitos = todos.filter((a) => a.st === 'won' || a.st === 'lost').length;
   const nx = todos.find((a) => a.st === 'play') || todos.find((a) => a.st === 'new'), f = $('.feixe');
   f.hidden = !nx; if (nx) f.style.setProperty('--fim', (todos.indexOf(nx) >> 2) * 120 + ABERTURA[nx.j] + 2 + 'deg');
@@ -150,6 +149,6 @@ addEventListener('pageshow', (e) => { if (e.persisted) desenhar(); }); addEventL
 document.addEventListener('visibilitychange', () => { if (!document.hidden) desenhar(); });
 }
 </script>
-<script type="module" src="conta.js?v=20261223b"></script>
+<script type="module" src="conta.js?v=20261223c"></script>
 </body>
 </html>
