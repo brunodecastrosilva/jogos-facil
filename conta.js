@@ -195,4 +195,4 @@ function ligar() {
   }).catch((e) => { ligado = null; console.warn('[conta] Firebase não carregou', e); });
   return ligado;
 }
-if (localStorage.getItem('jogos-facil:conta') !== '0') ligar();
+if (localStorage.getItem('jogos-facil:conta') !== '0') (window.requestIdleCallback || setTimeout)(ligar); // depois de a página estar pronta

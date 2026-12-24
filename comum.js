@@ -64,11 +64,8 @@ const IC = {
   google: '<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.5 0 20.1 0 24s1 7.5 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>'
 };
 // Desenhos usados dentro dos blocos e nas capas do Início.
-const ONDA = '<svg class="ic wvs" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>';
-const SUB = '<svg viewBox="0 0 40 40" aria-hidden="true"><use href="#jf-sub"/></svg>';
-const MINA = '<span class="mw" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#jf-mina"/></svg></span>', FLAG = '<span class="fg"><svg viewBox="0 0 40 40"><use href="#jf-flag"/></svg></span>';
-// Desenhos usados muitas vezes no tabuleiro: ficam uma vez na página e cada bloco só aponta para eles.
-const SIMBOLOS = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="jf-mina" viewBox="13 11 94 94"><g transform="rotate(0 60 58)"><path fill="#8C7BB8" d="M55.5 20h9v13h-9z"/><rect x="52" y="14.5" width="16" height="8" rx="3" fill="#FF79C6"/></g><g transform="rotate(45 60 58)"><path fill="#6F6099" d="M55.5 20h9v13h-9z"/><rect x="52" y="14.5" width="16" height="8" rx="3" fill="#D9569F"/></g><g transform="rotate(90 60 58)"><path fill="#6F6099" d="M55.5 20h9v13h-9z"/><rect x="52" y="14.5" width="16" height="8" rx="3" fill="#D9569F"/></g><g transform="rotate(135 60 58)"><path fill="#6F6099" d="M55.5 20h9v13h-9z"/><rect x="52" y="14.5" width="16" height="8" rx="3" fill="#D9569F"/></g><g transform="rotate(180 60 58)"><path fill="#6F6099" d="M55.5 20h9v13h-9z"/><rect x="52" y="14.5" width="16" height="8" rx="3" fill="#D9569F"/></g><g transform="rotate(225 60 58)"><path fill="#6F6099" d="M55.5 20h9v13h-9z"/><rect x="52" y="14.5" width="16" height="8" rx="3" fill="#FF79C6"/></g><g transform="rotate(270 60 58)"><path fill="#8C7BB8" d="M55.5 20h9v13h-9z"/><rect x="52" y="14.5" width="16" height="8" rx="3" fill="#FF79C6"/></g><g transform="rotate(315 60 58)"><path fill="#8C7BB8" d="M55.5 20h9v13h-9z"/><rect x="52" y="14.5" width="16" height="8" rx="3" fill="#FF79C6"/></g><circle cx="60" cy="58" r="29" fill="#565A73" /><clipPath id="m1"><circle cx="60" cy="58" r="29" fill="#000" /></clipPath><path clip-path="url(#m1)" fill="#191A21" fill-opacity="0.32" d="M60 -10h90v150h-90z"/><path fill="none" stroke="#8C90AE" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M40 45a24 24 0 0 1 12-10" /><circle cx="60" cy="33.5" r="1.9" fill="#2D3044" /><circle cx="83" cy="50" r="1.9" fill="#2D3044" /><circle cx="37" cy="66" r="1.9" fill="#2D3044" /><circle cx="82" cy="68" r="1.9" fill="#2D3044" /><path fill="#F1FA8C" d="M38 49 57 57.5C57 64 52.5 67 47.5 66 41 65 37 57.5 38 49Z" /><path fill="#D3DB6A" d="M82 49 63 57.5C63 64 67.5 67 72.5 66 79 65 83 57.5 82 49Z" /><circle cx="50" cy="59.5" r="3.3" fill="#D13B46" /><circle cx="70" cy="59.5" r="3.3" fill="#D13B46" /><circle cx="50.6" cy="59" r="1.3" fill="#191A21" /><circle cx="69.4" cy="59" r="1.3" fill="#191A21" /><path fill="none" stroke="#191A21" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" d="M36 47 57.5 56.5M84 47 62.5 56.5" /><path fill="#191A21" d="M42 71.5C53 76.5 67 76.5 78 71.5 76.5 81.5 69 85.5 60 85.5S43.5 81.5 42 71.5Z" /><path fill="#F8F8F2" d="M44.5 72.6 47 79 51 74.4 54.5 80.5 58 75.3 62 75.3 65.5 80.5 69 74.4 73 79 75.5 72.6C66 76 54 76 44.5 72.6Z" /><path fill="#C6C8DC" d="M50 83.6 53 79.8 56.5 85.3ZM63.5 85.3 67 79.8 70 83.6Z" /></symbol><symbol id="jf-sub" viewBox="6 8 98 92"><path fill="#BD93F9" d="M13 52 25 61 25 69 13 78C9 70 9 60 13 52Z" /><path fill="#9A6FDB" d="M13 65H25V69L13 78C10.5 74 10 69 10.2 65Z" /><path fill="#6F4FAE" d="M21 61h8v8h-8z" /><path fill="#FFB86C" d="M50 30h26l4 18H46Z" /><path fill="#E8934A" d="M63 30h13l4 18H63Z" /><path fill="none" stroke="#6F4FAE" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M58 30V17H70" /><path fill="#BD93F9" d="M68 12.5h8v9h-8z" /><path fill="#8BE9FD" d="M74 12.5h3.4v9H74z" /><path fill="#8A4E17" d="M53 35.5h20v5H53z" /><g fill="#FFB86C"><rect x="24" y="44" width="76" height="44" rx="22"/></g><clipPath id="s1"><rect x="24" y="44" width="76" height="44" rx="22"/></clipPath><path clip-path="url(#s1)" fill="#E8934A" d="M20 70H104V92H20z"/><path fill="none" stroke="#FFDCB4" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M34 50.4H60" /><circle cx="34" cy="54" r="1.7" fill="#A8611F" /><circle cx="34" cy="78" r="1.7" fill="#A8611F" /><circle cx="44" cy="50" r="1.7" fill="#A8611F" /><circle cx="44" cy="83" r="1.7" fill="#A8611F" /><circle cx="94" cy="58" r="1.7" fill="#A8611F" /><circle cx="94" cy="75" r="1.7" fill="#A8611F" /><path fill="#191A21" d="M29 66.5C33 72.5 41 72.5 45.5 66.5 45 76 41 79 37.4 79S29.4 76 29 66.5Z" /><path fill="#F8F8F2" d="M31 68.6 32.7 73 35.2 70.5ZM43.6 68.6 41.9 73 39.4 70.5Z" /><circle cx="69" cy="66" r="18.5" fill="#8A4E17" /><circle cx="69" cy="66" r="15.5" fill="#F8F8F2" /><clipPath id="s2"><circle cx="69" cy="66" r="15.5" fill="#000" /></clipPath><path clip-path="url(#s2)" fill="#6B6E99" fill-opacity="0.3" d="M73 -10h90v150h-90z"/><path fill="none" stroke="#FF5555" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M56 58l5 3M55 70l5.5-1.6M62 79l2.4-4.4M79 55.5l-3 3.4" /><circle cx="71" cy="67" r="9" fill="#BD93F9" /><path fill="#9A6FDB" d="M71 58a9 9 0 0 1 0 18Z" /><circle cx="71.6" cy="67.4" r="4.8" fill="#191A21" /><circle cx="68.8" cy="63.6" r="2.4" fill="#F8F8F2" /><path fill="#E8934A" d="M52.6 61A17 17 0 0 1 85.4 61C80 56.4 60 55 52.6 61Z" /><path fill="none" stroke="#8A4E17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M51.6 61.6C60 55 79 56 86.4 61.6" /><path fill="#E8934A" d="M44 86 40 98H56L58 88Z" /></symbol><symbol id="jf-flag" viewBox="0 0 40 40"><path fill="#C1C3D8" d="M10 3h4v32h-4z"/><path fill="#F8F8F2" d="M10 3h2v32h-2z"/><path fill="#FF5555" d="M14 4 35 7 29 13.5 35 20 14 22Z"/><path fill="#D13B46" d="M14 13.4H29.1L35 20 14 22Z"/><path fill="#44475A" d="M4 35c1-4 15-4 16 0v2H4z"/></symbol></svg>';
+// São imagens prontas, uma só na memória: desenho vetorial dentro de cada bloco clonava milhares de elementos e travava a página.
+const ONDA = '<i class="wvs"></i>', SUB = '<i class="sbm"></i>', MINA = '<i class="mw"></i>', FLAG = '<i class="fg"></i>';
 
 /* ---------- Aviso ---------- */
 let avT = 0;
@@ -129,13 +126,13 @@ let J = null, L = null, aberto = false, dlv = 'medio', vista = 'jogo', zoom = 1,
 function casca(o) {
   const g = JOGOS.find((x) => x.id === o.id); L = loja(g.pre);
   const item = (v, i, t) => '<button class="rl" type="button" data-v="' + v + '">' + i + '<span>' + t + '</span></button>';
-  document.body.insertAdjacentHTML('beforeend', SIMBOLOS +
+  document.body.insertAdjacentHTML('beforeend',
     '<div class="app"><header class="cab"><a class="ib" id="b-ini" href="index.html" aria-label="Início" title="Início"></a><div class="dseg" id="dseg" role="group" aria-label="Nível"></div>' +
     '<button class="ib" id="mb-m" type="button" aria-label="Menu" title="Menu" aria-expanded="false" aria-controls="nav">' + IC.pontos + '</button></header>' +
     '<nav class="nav" id="nav" aria-label="Menu">' + item('como', IC.como, 'Como jogar') + item('rec', IC.rec, 'Recordes') +
     '<div class="zm" role="group" aria-label="Tamanho dos blocos"><button class="ib" id="z-out" type="button" aria-label="Diminuir os blocos" title="Diminuir">' + IC.menor + '</button><button class="zv" id="z-v" type="button" title="Voltar ao tamanho automático">100%</button><button class="ib" id="z-in" type="button" aria-label="Aumentar os blocos" title="Aumentar">' + IC.maior + '</button></div>' +
     '<button class="rl" id="jf-nav" type="button" data-conta>' + IC.google + '<span>Entrar com Google</span></button></nav>' +
-    '<main class="main" id="main"><div class="play" id="v-jogo"><div class="top"><div class="mst" title="' + o.leds[0] + '">' + o.icones[0] + '<b class="led" id="led-a" role="img"></b></div><button class="face idle" id="face" type="button">' + o.arte + '</button><div class="mst" title="' + o.leds[1] + '"><b class="led" id="led-b" role="img"></b>' + o.icones[1] + '</div></div>' +
+    '<main class="main" id="main"><div class="play" id="v-jogo"><div class="top"><div class="mst" title="' + o.leds[0] + '">' + o.icones[0] + '<b class="led" id="led-a" role="img"></b></div><button class="btn sec" id="ver" type="button" hidden>Ver resultado</button><div class="mst" title="' + o.leds[1] + '"><b class="led" id="led-b" role="img"></b>' + o.icones[1] + '</div></div>' +
     '<div class="palco" id="palco"><div class="bw" id="bw"><div class="bd" id="bd" role="group" aria-label="Tabuleiro"></div></div></div>' + (o.pe || '') + '<div class="mtb" id="mtb" role="toolbar" aria-label="Ferramentas"></div></div>' +
     '<div class="page" id="v-rec" hidden></div><div class="page" id="v-como" hidden></div></main></div>' +
     '<div class="scrim" id="scrim" hidden></div><div class="dgw" id="dgw" hidden><div class="dg" id="dg" role="dialog" aria-modal="true" aria-labelledby="dg-t" tabindex="-1"><div class="dgh"><div><h2 id="dg-t"></h2><p id="dg-s"></p></div><button class="ib" id="dg-x" type="button" aria-label="Fechar">' + IC.fechar + '</button></div><div id="dg-b"></div><div class="dgf" id="dg-f"></div></div></div>' +
@@ -145,13 +142,8 @@ function casca(o) {
 
 /* ---------- Mostradores ---------- */
 function led(q, txt, lab) { const e = $('#led-' + q); if (e.textContent !== String(txt)) e.textContent = txt; if (lab) e.setAttribute('aria-label', lab); }
-// estado: 'idle' parado, '' girando, 'busy' preparando, 'won', 'lost'
-function sonar(estado) {
-  const f = $('#face'), c = 'face' + (estado ? ' ' + estado : ''), fim = estado === 'won' || estado === 'lost';
-  if (f.className !== c) f.className = c + (estado === 'busy' || f.matches(':hover') ? ' viva' : '');
-  const t = fim ? 'Ver o resultado' : J.nome + ', ' + NOME[dlv];
-  if (f.title !== t) { f.title = t; f.setAttribute('aria-label', (estado === 'won' ? 'Vitória. ' : estado === 'lost' ? 'Derrota. ' : '') + t); }
-}
+// Com a partida encerrada, aparece o botão que reabre o resultado.
+function encerrou(sim) { $('#ver').hidden = !sim; }
 
 /* ---------- Níveis ---------- */
 function niveis() {
@@ -193,7 +185,7 @@ function rota(grava) {
 function resultado() {
   const r = J.resultado(); if (!r) return;
   const nx = proximo(J.id, dlv), key = r.key, corpo = document.createElement('div');
-  corpo.innerHTML = '<div class="tit"><img src="arte/' + ($('#face').classList.contains('lost') ? 'caveira' : 'feliz') + '.svg" alt=""><p class="dres">' + r.frase + '</p></div>' + (r.trilha ? '<p class="trail" aria-hidden="true">' + r.trilha + '</p>' : '') + '<div class="st4">' + r.quadros.map((x) => '<div class="stb"><b>' + x[0] + '</b><span>' + x[1] + '</span></div>').join('') + '</div><p class="nxt"></p><div class="man"></div>';
+  corpo.innerHTML = '<p class="dres">' + r.frase + '</p>' + (r.trilha ? '<p class="trail" aria-hidden="true">' + r.trilha + '</p>' : '') + '<div class="st4">' + r.quadros.map((x) => '<div class="stb"><b>' + x[0] + '</b><span>' + x[1] + '</span></div>').join('') + '</div><p class="nxt"></p><div class="man"></div>';
   const cd = () => { $('.nxt', corpo).innerHTML = key !== dayKey() ? 'O ' + J.obj + ' novo já está disponível. Feche esta janela para jogar.' : 'Próximo ' + J.obj + ' em <b>' + falta() + '</b>'; };
   janela({ titulo: 'Diário #' + dayNum(key) + ' · ' + NOME[dlv], sub: dayLong(key), corpo, acoes: [
     { nome: nx.nome, cls: 'go', faz() { fecharJanela(); if (nx.lv) { abrirDia(nx.lv); ir('dia'); } else location.href = nx.href; } },
@@ -206,10 +198,10 @@ function fimDoDia(ms) { niveis(); const k = dlv; setTimeout(() => { if (dlv === 
 /* ---------- Recordes ---------- */
 function recordes() {
   const r = J.recordes(), lista = (a) => '<ul class="rec">' + a.map((x) => '<li><div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>' + (x[2] === null ? '<span>' + (x[3] || '—') + '</span>' : '<b class="t">' + x[2] + '</b>') + '</li>').join('') + '</ul>';
-  $('#v-rec').innerHTML = '<div class="tit"><img src="arte/' + J.id + '.svg?v=20261223g" alt=""><div><h1>Recordes</h1><p class="sb">' + r.nota + ' Tudo fica guardado neste navegador e, se você entrar com o Google, também na sua conta.</p></div></div>' + lista(r.dia);
+  $('#v-rec').innerHTML = '<div class="tit"><img src="arte/' + J.id + '.svg?v=20261224a" alt=""><div><h1>Recordes</h1><p class="sb">' + r.nota + ' Tudo fica guardado neste navegador e, se você entrar com o Google, também na sua conta.</p></div></div>' + lista(r.dia);
 }
 function passos(a, fim) {
-  $('#v-como').innerHTML = '<div class="tit"><img src="arte/' + J.id + '.svg?v=20261223g" alt=""><div><h1>Como jogar</h1><p class="sb">' + a.length + ' passos, na ordem em que você usa.</p></div></div>' + a.map((s, i) => '<section class="gs"><div class="gi" aria-hidden="true">' + s[0] + '</div><div class="gt"><h2><span class="gn" aria-hidden="true">' + (i + 1) + '</span>' + s[1] + '</h2>' + [].concat(s[2]).map((p) => '<p>' + p + '</p>').join('') + '</div></section>').join('') + (fim ? '<p>' + fim + '</p>' : '');
+  $('#v-como').innerHTML = '<div class="tit"><img src="arte/' + J.id + '.svg?v=20261224a" alt=""><div><h1>Como jogar</h1><p class="sb">' + a.length + ' passos, na ordem em que você usa.</p></div></div>' + a.map((s, i) => '<section class="gs"><div class="gi" aria-hidden="true">' + s[0] + '</div><div class="gt"><h2><span class="gn" aria-hidden="true">' + (i + 1) + '</span>' + s[1] + '</h2>' + [].concat(s[2]).map((p) => '<p>' + p + '</p>').join('') + '</div></section>').join('') + (fim ? '<p>' + fim + '</p>' : '');
 }
 
 /* ---------- Tamanho do tabuleiro ----------
@@ -220,7 +212,7 @@ function medir() { cancelAnimationFrame(mT); mT = requestAnimationFrame(medirJa)
 function medirJa() {
   if (!J || vista !== 'jogo') return;
   const g = J.grade(); if (!g) return;
-  const m = mob(), p = $('#palco'), pad = m ? 8 : 16, W = p.clientWidth - pad, H = p.clientHeight - pad;
+  const m = mob(), p = $('#palco'), pad = (m ? 8 : 16) + (g.borda || 0), W = p.clientWidth - pad, H = p.clientHeight - pad;
   if (W < 40) return;
   // Se couber inteiro com blocos razoáveis, cabe sem rolar; senão, blocos de tamanho confortável e o tabuleiro rola.
   const livre = deitado() ? 22 : m ? 26 : 22, min = m ? 30 : 26, cabe = (gp) => Math.min((W - gp * Math.ceil(g.cols - 1)) / g.cols, m && !deitado() ? 99 : (H - gp * Math.ceil(g.lins - 1)) / g.lins);
@@ -300,12 +292,10 @@ function ligar(jogo) {
   $('#mb-m').onclick = (e) => { e.stopPropagation(); menu(!$('#nav').classList.contains('open')); };
   document.addEventListener('click', (e) => { if (!e.target.closest('#nav')) menu(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (janelaAberta()) { e.preventDefault(); fecharJanela(); } else menu(false); } });
-  const rosto = $('#face'); if (matchMedia('(hover:hover)').matches) { rosto.onpointerenter = () => rosto.classList.add('viva'); rosto.onpointerleave = () => rosto.classList.remove('viva'); }
-  $('#face').onclick = () => {
-    if (J.ocupado && J.ocupado()) return;
-    if (J.acabou()) resultado(); else aviso('Um ' + J.obj + ' novo por dia em cada nível.');
-  };
+  $('#ver').onclick = resultado;
   passos(J.passos, J.passosFim);
+  // Traz logo as peças que só aparecem durante a partida, para não piscarem na primeira vez.
+  (window.requestIdleCallback || setTimeout)(() => ({ minas: ['bandeira', 'mina'], frota: ['onda', 'onda-laranja'], eco: ['sub', 'onda-clara'] }[J.id]).forEach((n) => { new Image().src = 'arte/' + n + '.webp?v=1'; }));
   const r = rota(), dl = L.get('dia-nivel'); dlv = r || (NOME[dl] ? dl : 'medio');
   setZoom(typeof z === 'number' && z >= .5 && z <= 3 ? z : 1);
   ir('dia'); medirJa();
@@ -327,6 +317,6 @@ function virada() {
   if (J.diaDe() !== k && !J.andando() && !janelaAberta()) abrirDia(dlv);
 }
 
-return { SITE, ORD, NOME, CURTO, JOGOS, IC, ONDA, SUB, MINA, FLAG, SIMBOLOS, $, $$, mob, deitado, calmo, dd2, dayKey, dayNum, dayLabel, dayLong, prevKey, falta, fmt, sorteio, loja, sequencia, aviso, janela, fecharJanela, janelaAberta, compartilhar, casca, ligar, led, sonar, niveis, resultado, fimDoDia, ferramentas, medir, onda, seta, toque: () => dedo !== 'mouse',
+return { SITE, ORD, NOME, CURTO, JOGOS, IC, ONDA, SUB, MINA, FLAG, $, $$, mob, deitado, calmo, dd2, dayKey, dayNum, dayLabel, dayLong, prevKey, falta, fmt, sorteio, loja, sequencia, aviso, janela, fecharJanela, janelaAberta, compartilhar, casca, ligar, led, encerrou, niveis, resultado, fimDoDia, ferramentas, medir, onda, seta, toque: () => dedo !== 'mouse',
   get dlv() { return dlv; }, get vista() { return vista; } };
 })();

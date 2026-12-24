@@ -9,10 +9,10 @@
 <meta property="og:title" content="Jogos Fácil"><meta property="og:description" content="Quebra-cabeças de lógica diários: campo minado sem chute, batalha naval solitária e caça a submarinos pelo sonar. Um desafio por dia em quatro níveis."><meta property="og:type" content="website"><meta property="og:image" content="https://brunodecastrosilva.github.io/jogos-facil/icone-512.png">
 <meta name="theme-color" content="#0E0D11">
 <link rel="preload" href="fontes/dm.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="comum.css?v=20261223g">
-<link rel="icon" href="icone.svg" type="image/svg+xml">
-<link rel="icon" href="icone-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="comum.css?v=20261224a">
+<link rel="icon" href="arte/minas.svg?v=20261224a" type="image/svg+xml">
+<link rel="icon" href="icone-32.png?v=20261224a" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261224a">
 <link rel="manifest" href="site.webmanifest">
 <style>
 /* Início: o dia de hoje numa linha e um cartão por jogo, com o personagem grande e os quatro níveis a um clique. */
@@ -48,9 +48,48 @@
 .tr{gap:2px}.tr .btn{width:44px;padding:0;background:none}.tr .btn>span{display:none}
 .js{gap:10px}.gj{padding:12px 10px 10px;min-height:150px}.pers{height:min(14.5vh,128px);margin-left:4px}.gj h2{font-size:24px}.lvl{gap:6px;padding-top:10px}.lb{min-height:52px}.lb b{font-size:14.5px}.lb>span{font-size:13px}}
 @media(max-height:500px){.hp{gap:8px;padding:8px max(10px,env(safe-area-inset-left))}.hj h1{font-size:19px;display:inline}.hj p{display:none}.tr .btn{min-height:40px}
-.js{flex:1;gap:10px}.gj{padding:12px 10px 10px;justify-content:space-between}.pers{width:clamp(76px,28vh,116px);min-width:0}.gj h2{margin-top:6px;font-size:19px}.lvl{grid-template-columns:1fr 1fr;gap:6px;padding-top:4px}.lb{min-height:46px}.lb b{font-size:14px}.lb>span{font-size:13px}.lb .lon{display:none}.lb b .cur{display:inline}}
+.js{flex:1;gap:10px}.gj{padding:12px 10px 10px;justify-content:space-between}.pers{width:clamp(76px,28vh,116px);min-width:0}.gj h2{margin-top:6px;font-size:19px}.lvl{grid-template-columns:1fr 1fr;gap:6px;padding-top:4px}.lb{min-height:46px}.lb b{font-size:14px}.lb>span{font-size:13px}.lb .lon{display:none}.lb b .cur{display:inline}}/* Gracinhas dos personagens: só no Início. Só rodam com o mouse em cima, no foco ou no clique. */
+.pers svg{display:block;width:100%;height:100%;overflow:visible}.pers *{transform-box:view-box}
+@media(prefers-reduced-motion:no-preference){
+.gj{transition:background .15s,translate .25s var(--curva)}
+.gj.viva{translate:0 -5px}
+/* Minas: a caveira espia para os lados, o capacete balança e as bolhas sobem; no clique, dá um susto */
+.viva .cap{transform-origin:60px 100px;animation:balanca 1.5s ease-in-out infinite}
+.viva .ol{animation:espia 1.9s ease-in-out infinite}.viva .cr{animation:treme .28s linear infinite}
+.viva .bo circle{animation:sobe 1.5s ease-in infinite}.viva .bo circle:nth-child(2){animation-delay:-.9s}.viva .bo circle:nth-child(3){animation-delay:-.45s}
+.vai .cap{transform-origin:60px 60px;animation:sacode .5s linear}.vai .cr{transform-origin:60px 57px;animation:susto .5s cubic-bezier(.2,1.6,.4,1) both}
+/* Frota: o navio balança nas ondas e as velas enchem; no clique, zarpa */
+.viva .nv{transform-origin:60px 96px;animation:navega 1.8s ease-in-out infinite}.viva .vl{transform-origin:66px 40px;animation:vento .9s ease-in-out infinite alternate}
+.viva .ba{transform-origin:66px 10px;animation:tremula .28s ease-in-out infinite alternate}.viva .o1{animation:mare 1.8s ease-in-out infinite}.viva .o2{animation:mare 1.8s ease-in-out -.9s infinite}
+.vai .nw{clip-path:url(#nc)}.vai .nv{animation:zarpa .55s cubic-bezier(.5,-.35,.9,.6) both}
+/* Eco: o peixe nada e a isca manda ecos; no clique, morde */
+.viva .px{transform-origin:60px 60px;animation:nada 1.6s ease-in-out infinite}.viva .cd{transform-origin:90px 65px;animation:cauda .32s ease-in-out infinite alternate}
+.viva .bc{transform-origin:38px 63px;animation:boca .8s ease-in-out infinite alternate}.viva .on circle{transform-origin:21px 28px;animation:ecoa 1.4s ease-out infinite}.viva .on circle:nth-child(2){animation-delay:.7s}
+.viva .lz{transform-origin:21px 28px;animation:brilha .7s ease-in-out infinite alternate}
+.vai .px{transform-origin:50px 70px;animation:bote .55s cubic-bezier(.3,1.4,.5,1) both}.vai .bc{transform-origin:38px 63px;animation:nhac .18s linear 3}
+}
+@keyframes balanca{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes espia{0%,12%,88%,100%{transform:none}25%,42%{transform:translateX(-2.8px)}58%,75%{transform:translateX(2.8px)}}
+@keyframes treme{0%,100%{transform:none}50%{transform:translateY(1px)}}
+@keyframes sobe{0%{transform:translateY(16px);opacity:0}25%{opacity:1}100%{transform:translateY(-22px);opacity:0}}
+@keyframes sacode{0%,100%{transform:none}15%,55%{transform:rotate(-6deg)}35%,75%{transform:rotate(6deg)}}
+@keyframes susto{0%{transform:none}45%,100%{transform:scale(1.5)}}
+@keyframes navega{0%,100%{transform:rotate(-4deg) translateY(1px)}50%{transform:rotate(4deg) translateY(-2.5px)}}
+@keyframes vento{to{transform:scaleX(1.06) skewX(-3deg)}}
+@keyframes tremula{from{transform:skewY(-7deg)}to{transform:skewY(9deg) scaleX(1.1)}}
+@keyframes mare{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+@keyframes zarpa{0%{transform:none}30%{transform:translateX(9px) rotate(3deg)}100%{transform:translateX(-128px) rotate(-5deg)}}
+@keyframes nada{0%,100%{transform:translateY(2px) rotate(2deg)}50%{transform:translateY(-3px) rotate(-3deg)}}
+@keyframes cauda{from{transform:scaleX(.72)}to{transform:scaleX(1.08)}}
+@keyframes boca{from{transform:scaleY(.42)}to{transform:none}}
+@keyframes ecoa{0%{transform:scale(.5);opacity:.95}100%{transform:scale(2.7);opacity:0}}
+@keyframes brilha{from{transform:scale(.8)}to{transform:scale(1.25)}}
+@keyframes bote{0%{transform:none}30%{transform:translate(9px,-2px) scale(.9) rotate(5deg)}65%,100%{transform:translate(-6px,3px) scale(1.4) rotate(-7deg)}}
+@keyframes nhac{0%,100%{transform:none}50%{transform:scaleY(.12)}}
+
+
 </style>
-<script src="comum.js?v=20261223g"></script>
+<script src="comum.js?v=20261224a"></script>
 </head>
 <body>
 <main class="hp">
@@ -121,6 +160,6 @@ addEventListener('pageshow', (e) => { if (e.persisted) desenhar(); }); addEventL
 document.addEventListener('visibilitychange', () => { if (!document.hidden) desenhar(); });
 }
 </script>
-<script type="module" src="conta.js?v=20261223g"></script>
+<script type="module" src="conta.js?v=20261224a"></script>
 </body>
 </html>
