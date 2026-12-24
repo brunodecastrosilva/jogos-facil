@@ -9,7 +9,7 @@
 <meta property="og:title" content="Frota Fácil · Jogos Fácil"><meta property="og:description" content="Batalha naval solitária: deduza onde está a frota pelos números de cada linha e coluna. Um tabuleiro novo por dia, em quatro níveis, sempre sem chute."><meta property="og:type" content="website"><meta property="og:image" content="https://brunodecastrosilva.github.io/jogos-facil/icone-512.png">
 <meta name="theme-color" content="#0E0D11">
 <link rel="preload" href="fontes/dm.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="comum.css?v=20261223f">
+<link rel="stylesheet" href="comum.css?v=20261223g">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="icon" href="icone-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -30,35 +30,33 @@
 .hy{outline:2px dashed var(--start);outline-offset:-3px}
 .hy .hh,.hy .hs{background:var(--esc),linear-gradient(180deg,#FFB86C 50%,#E8934A 50%)}.hy .hv{background:var(--esc),linear-gradient(90deg,#FFB86C 50%,#E8934A 50%)}.hy .hq{background:linear-gradient(180deg,#FFB86C 50%,#E8934A 50%)}.hy .wvs{color:var(--start);opacity:.95}
 .er{outline:2px dashed var(--bad);outline-offset:-3px}
-.pe{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;min-height:44px}.pe .btn{min-height:42px;font-size:15px;border-radius:8px}.pe p{margin:0;font-weight:700;color:var(--start)}.pe p.bad{color:var(--bad)}
 .wait{margin:0;grid-column:1/-1;padding:72px 24px;color:var(--muted);text-align:center}
 .bd.vazio{display:block;width:auto}
-/* Painel da Frota */
-.fleet{flex:none;min-width:calc(var(--cs)*2 + 116px);max-height:100%;overflow:auto;margin-top:calc(8px + var(--cs)*.8 + 4px);padding:14px 18px;border-radius:10px;background:var(--surface)}
-.fleet h2{margin:0;font:700 19px/1.2 var(--font)}.fleet p{margin:2px 0 8px;font-size:14px;color:var(--muted)}
-.fleet ul{list-style:none;margin:0;padding:0}
-.fleet li{display:flex;align-items:center;gap:6px;height:max(26px,calc(var(--cs)*.7))}
-.shp{height:100%;padding:0 8px;margin-left:-8px;border:0;border-radius:10px;background:none;display:flex;align-items:center}
-@media(hover:hover){.shp:hover:not(:disabled){background:var(--hover)}}.shp:disabled{cursor:default}
+/* A frota embaixo do tabuleiro: verde é navio achado */
+.bd{padding-right:calc(var(--cs)*.8 + var(--gp))}.mob .bd{padding-right:0}
+.pe{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
+.fleet{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 4px}
+.fleet li{display:flex;align-items:center;height:34px}
+.shp{height:100%;padding:0 7px;border:0;border-radius:8px;background:none;display:flex;align-items:center}
+@media(hover:hover){.shp:hover:not(:disabled){background:var(--raise)}}.shp:disabled{cursor:default}
 .shp[aria-pressed="true"]{background:var(--seg-on)}
-.pill{flex:none;width:calc(var(--l)*var(--cs)*.5);height:max(9px,calc(var(--cs)*.32));border-radius:99px;background:var(--aco)}
-.rs .pill{background:var(--res)}.rt{font-size:13px;font-weight:700;color:var(--res);white-space:nowrap}
-.fd .pill{opacity:.3}.fleet .ic{width:20px;height:20px;color:var(--accent)}
-.fleet .warn{max-width:220px;margin:8px 0 0;color:var(--bad);font-weight:700}
-.mob .fleet{width:100%;max-width:560px;min-width:0;margin:0;padding:6px 12px;border-radius:8px;overflow:visible}
-.mob .fleet h2,.mob .fleet>p:not(.warn){display:none}.mob .fleet ul{display:flex;flex-wrap:wrap;justify-content:center;gap:0 8px}.mob .fleet li{height:38px;gap:0}.mob .rt{font-size:12px}.mob .fleet .ic{width:16px;height:16px;margin-left:-4px}
-.mob .pill{width:calc(var(--l)*14px);height:11px}
-.mob .pe{min-height:0;gap:6px;padding-bottom:4px}.mob .pe .btn{font-size:14px;padding:6px 12px}.mob #hy-un{display:none}
-.deit .fleet{width:auto;max-height:100%;overflow:auto}.deit .fleet ul{flex-direction:column}.deit .fleet li{height:27px}
-.deit .pe{position:absolute;left:0;bottom:4px;width:84px;flex-direction:column}.deit .pe .btn{width:84px;font-size:12px;padding:4px}.deit .pe p{font-size:11px;text-align:center}
+.pill{flex:none;width:calc(var(--l)*17px);height:12px;border-radius:99px;background:var(--aco)}
+.rs .pill{background:var(--res)}.rt{margin-right:6px;font-size:13px;font-weight:600;color:var(--res);white-space:nowrap}
+.fd .pill{background:var(--accent);opacity:.5}
+.warn{position:absolute;bottom:100%;left:50%;translate:-50% 0;margin:0;padding:8px 14px;border-radius:8px;background:var(--hover);color:var(--bad);font-weight:600;font-size:14px;width:max-content;max-width:min(420px,94vw);text-align:center;z-index:4}
+.ac,.hip{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px}
+@media(min-width:1000px) and (min-height:501px){.pe{display:grid;grid-template-columns:1fr auto 1fr;width:100%;column-gap:22px}.ac{display:contents}#hy-un{grid-area:1/1;justify-self:end}.fleet{grid-area:1/2}.hip{grid-area:1/3;justify-content:flex-start}}
+.ac .btn{min-height:42px;font-size:15px;font-weight:600}.ac .sec{min-width:148px;background:var(--surface);color:var(--muted)}@media(hover:hover){.ac .sec:hover:not(:disabled){background:var(--raise);color:var(--ink);filter:none}}.ac p{margin:0;font-weight:600;color:var(--start)}.ac p.bad{color:var(--bad)}
+.mob .pe{gap:4px}.mob .fleet li{height:30px}.mob .pill{width:calc(var(--l)*13px);height:11px}.mob .shp{padding:0 5px}.mob .ac .btn{font-size:14px;padding:6px 12px}.mob #hy-un{display:none}
+.deit .pe{grid-column:1/-1;grid-row:2}.deit .play{grid-template-rows:minmax(0,1fr) auto}.deit .pe{flex-direction:row;justify-content:center;gap:14px}.deit .fleet{flex-wrap:nowrap}.deit .fleet li{height:34px}.deit .pill{width:calc(var(--l)*10px)}.deit .ac .sec{min-width:0}
 .gi .cl{width:32px;height:40px;font-size:20px;flex:none}.gi .pill{--l:1;width:22px;height:13px}.gi .tg i{height:6px}
 </style>
-<script src="comum.js?v=20261223f"></script>
+<script src="comum.js?v=20261223g"></script>
 </head>
 <body>
 <script>
 'use strict';
-const { $ } = JF, L = JF.casca({ id: 'frota', leds: ['Partes a achar', 'Tempo'], lado: '<aside class="fleet" aria-label="Frota"><h2>Frota</h2><p id="fl-s"></p><ul id="fl"></ul><p class="warn" id="fl-w" role="status" hidden></p></aside>', pe: '<div class="pe" id="pe"><button class="btn sec" id="hy-un" type="button">Desfazer</button><button class="btn sec" id="hy-on" type="button">Testar hipótese</button><p id="hy-s" role="status" hidden></p><button class="btn pri" id="hy-ok" type="button" hidden>Confirmar</button><button class="btn del" id="hy-no" type="button" hidden>Descartar</button></div>' });
+const { $ } = JF, L = JF.casca({ id: 'frota', leds: ['Partes a achar', 'Tempo'], icones: ['<i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F8F8F2" d="M8 7h8a5 5 0 0 1 5 5H3a5 5 0 0 1 5-5Z"/><path fill="#C1C3D8" d="M3 12h18a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5Z"/><circle cx="12" cy="12" r="1.8" fill="#44475A"/></svg></i>', JF.IC.relogio], arte: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><clipPath id="nc"><circle cx="60" cy="60" r="58"/></clipPath><g clip-path="url(#nc)"><path fill="#8064B8" d="M0 0h120v120H0z"/><circle cx="80" cy="40" r="27" fill="#F1FA8C" /><clipPath id="n1"><circle cx="80" cy="40" r="27" fill="#000" /></clipPath><path clip-path="url(#n1)" fill="#C99A3B" fill-opacity="0.28" d="M84 -10h90v150h-90z"/><circle cx="72" cy="30" r="4.2" fill="#D3DB6A" /><circle cx="88" cy="48" r="5.5" fill="#C7CC62" /><circle cx="90" cy="28" r="3" fill="#C7CC62" /><circle cx="70" cy="48" r="2.6" fill="#D3DB6A" /><circle cx="16" cy="36" r="1.3" fill="#F8F8F2" fill-opacity=".8"/><circle cx="30" cy="20" r="1" fill="#F8F8F2" fill-opacity=".8"/><circle cx="42" cy="12" r="1.4" fill="#F8F8F2" fill-opacity=".8"/><circle cx="12" cy="58" r="1" fill="#F8F8F2" fill-opacity=".8"/><circle cx="28" cy="48" r="0.9" fill="#F8F8F2" fill-opacity=".8"/><circle cx="108" cy="70" r="1.1" fill="#F8F8F2" fill-opacity=".8"/><g class="o1"><path fill="#3B2C6B" d="M0 90C8 85 16 85 24 90S40 95 48 90 64 85 72 90 88 95 96 90 112 85 120 90V120H0Z" /><path fill="#2A1F50" d="M0 101C8 96 16 96 24 101S40 106 48 101 64 96 72 101 88 106 96 101 112 96 120 101V120H0Z" /></g></g><g class="nw"><g class="nv"><path fill="#5B4636" d="M40 22h4v52h-4zM66 14h4.6v60H66zM88 32h3.6v42H88z" /><path fill="#42322A" d="M70.6 14h0v60h-2.3V14zM44 22v52h-2V22zM91.6 32v42h-1.8V32z" /><g class="vl"><path fill="#F8F8F2" d="M26 30C36 27 48 27 58 30 60 40 60 50 56 60L51 54 47 62 42 55 37 61 33 54 27 59C23 49 23 39 26 30Z" /><path fill="#C6C8DC" d="M42 27.8C48 27.8 53 28.6 58 30 60 40 60 50 56 60L51 54 47 62 42 55Z" /><path fill="#F8F8F2" d="M53 21C62 18 76 18 85 21 88 34 88 48 84 62L78 55 73 64 68 56 62 63 58 55 53 60C49 47 49 34 53 21Z" /><path fill="#C6C8DC" d="M69 18.8C75 18.8 80 19.4 85 21 88 34 88 48 84 62L78 55 73 64 69 57.5Z" /><path fill="#F8F8F2" d="M82 38C88 36 96 36 101 38 103 47 103 54 100 62L95 57 91 63 87 57 82 61C79 53 79 46 82 38Z" /><path fill="#C6C8DC" d="M91 36.6C95 36.6 98 37 101 38 103 47 103 54 100 62L95 57 91 63Z" /><path fill="#8064B8" d="M33 38c3-1.5 5 .5 4 4s-5 2-4-4ZM62 30c4-1 6 2 4 6s-7 0-4-6ZM76 44c3-1 5 1 4 4s-6 0-4-4ZM92 45c2-1 4 0 3 3s-4 0-3-3Z" /></g><g class="ba"><path fill="#FF79C6" d="M66 13V4L82 7.5 77 10.5 82 14Z" /><path fill="#D9569F" d="M74 5.8 82 7.5 77 10.5 82 14 74 13.5Z" /></g><path fill="#50C7B0" d="M18 70 30 73H92L108 62C108 78 101 92 92 98H38C27 92 20 82 18 70Z" /><clipPath id="n2"><path d="M18 70 30 73H92L108 62C108 78 101 92 92 98H38C27 92 20 82 18 70Z"/></clipPath><path clip-path="url(#n2)" fill="#2F9C8B" d="M63 50h60v60H63z"/><g clip-path="url(#n2)"><path fill="none" stroke="#1F6F68" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14 80H112M14 88H112" /><path fill="none" stroke="#1F6F68" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M44 73v7M58 80v8M76 73v7M88 80v8M34 80v8" /></g><circle cx="40" cy="83.8" r="4.4" fill="#191A21" /><circle cx="40" cy="83.8" r="2.9" fill="#F1FA8C" /><circle cx="54" cy="83.8" r="4.4" fill="#191A21" /><circle cx="54" cy="83.8" r="2.9" fill="#F1FA8C" /><circle cx="68" cy="83.8" r="4.4" fill="#191A21" /><circle cx="68" cy="83.8" r="2.9" fill="#F1FA8C" /><circle cx="82" cy="83.8" r="4.4" fill="#191A21" /><circle cx="82" cy="83.8" r="2.9" fill="#F1FA8C" /><path fill="none" stroke="#D3DB6A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M16 69.5 30 73H92L109 61.5" /><path fill="none" stroke="#5B4636" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M18 70 5 61" /></g></g><g clip-path="url(#nc)"><g class="o2"><path fill="#4A3885" d="M6 97C14 92 20 92 27 97S42 102 49 97 64 92 71 97 86 102 93 97 106 92 114 97C104 112 84 118 60 118S16 112 6 97Z" /></g></g></svg>', pe: '<div class="pe" id="pe"><ul class="fleet" id="fl" aria-label="Frota"></ul><p class="warn" id="fl-w" role="status" hidden></p><div class="ac"><button class="btn sec" id="hy-un" type="button">Desfazer</button><div class="hip"><button class="btn sec" id="hy-on" type="button">Testar hipótese</button><p id="hy-s" role="status" hidden></p><button class="btn pri" id="hy-ok" type="button" hidden>Confirmar</button><button class="btn del" id="hy-no" type="button" hidden>Descartar</button></div></div></div>' });
 /*ENGINE-START*/
 function engine(){
   // Estados de um bloco: 0 desconhecido, 1 água, 2 navio.
@@ -280,7 +278,7 @@ function parar() { clearInterval(relogio); if (t0 && G) { G.ms += Date.now() - t
 function gerar(lv, semente, pronto) {
   const id = ++genId; parar(); ocupado = true; G = null; hist = []; hyp = false; arm = 0;
   bd.className = 'bd vazio'; bd.innerHTML = '<p class="wait" role="status">Preparando um tabuleiro sem chute…</p>'; cells = [];
-  $('#fl').innerHTML = ''; $('#fl-s').textContent = TAM[lv][0]; $('#fl-w').hidden = true; $('#pe').style.visibility = 'hidden';
+  $('#fl').innerHTML = ''; $('#fl-w').hidden = true; $('#pe').style.visibility = 'hidden';
   JF.led('b', '0:00'); JF.led('a', '–'); JF.sonar('busy');
   const fim = (p) => { if (id !== genId) return; ocupado = false; pronto(p); }, local = () => setTimeout(() => fim(E.make(lv, semente ? JF.sorteio(semente) : null)), 40);
   try {
@@ -295,7 +293,7 @@ function comecar(p, v, dia) {
   G.daily = dia; G.dlv = p.level;
   hyp = !G.done && G.h.some(Boolean); G.total = p.sol.filter((x) => x === S).length; arm = 0; hist = [];
   if (G.done) { G.m = G.m.map((x) => x || W); G.h.fill(0); }
-  montar(); atualizar(false); $('#fl-s').textContent = TAM[G.level][0]; $('#pe').style.visibility = '';
+  montar(); atualizar(false); $('#pe').style.visibility = '';
   JF.led('b', JF.fmt(G.time)); JF.sonar(G.done ? 'won' : 'idle'); if (G.time && !G.done) correr();
   JF.medir(); JF.ferramentas();
 }
@@ -382,7 +380,7 @@ function frota() {
   let armado = false;
   const h = G.fleet.map((l) => {
     usados[l] = (usados[l] || 0) + 1; const k = usados[l], nf = Math.min(f[l] || 0, tem[l]), rs = por[l] || []; let cls = '', fim = '', lab = nomeNavio(l), ri = '', dis = '', pr = 'false';
-    if (k <= nf) { cls = 'fd'; fim = JF.IC.certo; lab += ', achado'; dis = ' disabled'; }
+    if (k <= nf) { cls = 'fd'; lab += ', achado'; dis = ' disabled'; }
     else if (k - nf <= rs.length) { ri = rs[k - nf - 1]; cls = 'rs'; const ln = nomeLinha(G.res[ri].line); fim = '<span class="rt">' + ln + '</span>'; lab += ', reservado para a ' + ln + '. Clique para liberar'; }
     else { lab += ', livre. Clique para reservar'; if (arm === l && !armado) { armado = true; pr = 'true'; } }
     return '<li class="' + cls + '"><button class="shp" type="button" data-l="' + l + '" data-r="' + ri + '" aria-pressed="' + pr + '" aria-label="' + lab + '" title="' + (dis ? '' : ri === '' ? 'Reservar para uma linha ou coluna' : 'Liberar') + '"' + dis + '><span class="pill" style="--l:' + l + '"></span></button>' + fim + '</li>';
@@ -458,15 +456,14 @@ addEventListener('keydown', (e) => {
 });
 function vencer() {
   parar(); G.done = true; G.m = G.m.map((x) => x || W); hyp = false; atualizar(true); JF.onda(cells, G.n); JF.led('b', JF.fmt(G.time)); JF.sonar('won'); salvar(); JF.ferramentas();
-  const t = 'Frota localizada em ' + JF.fmt(G.time) + '.';
   const s = est(G.dlv), k = G.daily;
   if (!s.hist[k]) { s.hist[k] = { t: G.time }; s.played++; s.streak = s.lastWin === JF.prevKey(k) ? s.streak + 1 : 1; s.lastWin = k; s.max = Math.max(s.max || 0, s.streak); if (s.best == null || G.time < s.best) s.best = G.time; L.set('diario-' + G.dlv, s); }
-  JF.aviso(t); JF.fimDoDia(1500);
+  JF.fimDoDia(1500);
 }
 
 const jogo = {
   id: 'frota', obj: 'tabuleiro', mao: 'ship',
-  dica: ['Botão esquerdo marca navio, direito marca água.', 'Escolha Navio ou Água e toque nos blocos.'].map((v) => 'Os números dizem quantas partes de navio há em cada linha e coluna. ' + v),
+  dica: ['Clique marca navio, botão direito marca água', 'Escolha Navio ou Água e toque nos blocos'],
   sobre: (k) => TAM[k].join('. '), acabou: () => !!G && G.done, andando: () => !!G && !G.done && (hist.length > 0 || G.time > 0), diaDe: () => (G ? G.daily : JF.dayKey()), ocupado: () => ocupado,
   sair() { salvar(); parar(); }, salvar, pausar: parar, retomar() { if (G && !G.done && (G.time || hist.length)) correr(); },
   situacao(lv, key) { const v = L.get('dia-' + lv); return v && v.key === key ? (v.done ? 'won' : v.time > 0 ? 'play' : '') : ''; },
@@ -474,7 +471,7 @@ const jogo = {
     const v = L.get('dia-' + lv); if (okv(v) && v.key === key && v.p.level === lv) { genId++; ocupado = false; comecar(v.p, v, key); return; }
     gerar(lv, 'frota-facil|' + key + '|' + lv, (p) => { comecar(p, null, key); salvar(); });
   },
-  grade() { if (!G) return null; const lado = !JF.mob(); return { cols: G.n + .8 + (lado ? 2 : 0), lins: G.n + .8, lado: lado ? 144 : JF.deitado() ? 130 : 0 }; },
+  grade: () => (G ? { cols: G.n + (JF.mob() ? .8 : 1.6), lins: G.n + .8 } : null),
   barra: [['ship', 'Navio', '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8.5" width="18" height="7" rx="3.5" fill="#A9C0C7" stroke="none"/></svg>', 1], ['water', 'Água', JF.ONDA.replace(' wvs', '').replace('<svg', '<svg style="color:#4FA6BF"'), 1], ['erase', 'Apagar', '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20H9L4 15l9-9 7 7-6 6"/></svg>', 1], '|', ['undo', 'Desfazer', JF.IC.desfazer]],
   ferramenta(id, mao) { if (mao) jogo.mao = id; else desfazer(); }, desligada: (id) => id === 'undo' && (!G || G.done || !hist.length),
   resultado() {
@@ -492,12 +489,12 @@ const jogo = {
     [k + o(g) + o(s), 'Ache a frota escondida', 'Cada bloco esconde água ou uma parte de navio. Descubra onde está cada navio.'],
     [n(3) + o(e) + o(m) + o(d), 'Leia os números', 'O número diz quantas partes de navio há naquela linha ou coluna.'],
     [o(s) + o(g) + o(e) + o(d), 'Navios nunca se encostam', 'Eles ficam retos e separados por água, inclusive na diagonal.'],
-    [k + o(q) + o(g), 'Marque navio e água', ['Botão esquerdo marca navio e o direito marca água. Clique de novo para limpar. Segure e arraste para marcar vários.', 'No celular, escolha Navio, Água ou Apagar na barra de baixo e toque nos blocos. Segurar o dedo num bloco marca água.']],
+    [k + o(q) + o(g), 'Marque navio e água', ['Botão esquerdo marca navio e o direito marca água. Clique de novo para limpar. Segure e arraste para marcar vários.', 'No celular, escolha Navio, Água ou Apagar embaixo e toque nos blocos. Segurar o dedo num bloco marca água.']],
     [o(e + '<i class="pin"></i>') + o(g + '<i class="pin"></i>'), 'Use as pistas fixas', 'Blocos com o ponto verde já vêm revelados. A forma mostra se é ponta, meio ou submarino.'],
     [n(2, 'ok') + n(1, 'full') + n(4, 'over'), 'Acompanhe as cores dos números', ['Verde: a conta fechou. Apagado: linha resolvida. Vermelho ondulado: passou do número ou não dá mais para chegar nele.', 'Clique no número para completar a linha com água.']],
-    ['<span class="pill" style="width:66px;opacity:.3"></span>' + JF.IC.certo.replace('<svg', '<svg style="color:var(--accent)"'), 'Confira a frota', 'O painel da Frota apaga e marca com ✓ cada navio completo, cercado por água nas pontas.'],
+    ['<span class="pill" style="width:66px"></span><span class="pill" style="width:44px;margin-left:12px;background:var(--accent);opacity:.5"></span>', 'Confira a frota', 'Os navios embaixo do tabuleiro ficam verdes quando estão completos e cercados por água nas pontas.'],
     ['<span class="c o hy">' + e + '</span><span class="c o hy">' + d + '</span><span class="c o hy">' + g + '</span>', 'Teste uma hipótese', 'Clique em Testar hipótese e marque em âmbar. Deu contradição? Descarte tudo de uma vez. Fechou? Confirme. A tecla <kbd>H</kbd> também liga.'],
-    ['<span class="pill" style="background:var(--res)"></span><span class="cl" style="margin-left:14px">1<span class="tg"><i style="width:9px"></i></span></span>', 'Reserve um navio', 'Sabe que uma linha tem um submarino, mas não onde? Clique no navio na Frota e depois no número. Clique no navio de novo para liberar.'],
+    ['<span class="pill" style="background:var(--res)"></span><span class="cl" style="margin-left:14px">1<span class="tg"><i style="width:9px"></i></span></span>', 'Reserve um navio', 'Sabe que uma linha tem um submarino, mas não onde? Clique no navio, embaixo do tabuleiro, e depois no número. Clique no navio de novo para liberar.'],
     ['<span class="led" style="min-width:64px;font-size:22px">#1</span>', 'Jogue o Diário', ['Todo dia tem um tabuleiro novo em cada nível, igual para todo mundo. O tempo só corre a partir da sua primeira marcação e para quando você sai da tela.', 'Resolver em dias seguidos aumenta a sequência.']],
     ['<kbd>Ctrl</kbd><kbd>Z</kbd>', 'Atalhos do teclado', '<kbd>Ctrl</kbd>+<kbd>Z</kbd> desfaz. As setas movem o foco, <kbd>Espaço</kbd> marca navio e <kbd>A</kbd> marca água.']
   ];
@@ -505,6 +502,6 @@ const jogo = {
 }
 JF.ligar(jogo);
 </script>
-<script type="module" src="conta.js?v=20261223f"></script>
+<script type="module" src="conta.js?v=20261223g"></script>
 </body>
 </html>

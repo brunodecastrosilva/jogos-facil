@@ -9,7 +9,7 @@
 <meta property="og:title" content="Jogos Fácil"><meta property="og:description" content="Quebra-cabeças de lógica diários: campo minado sem chute, batalha naval solitária e caça a submarinos pelo sonar. Um desafio por dia em quatro níveis."><meta property="og:type" content="website"><meta property="og:image" content="https://brunodecastrosilva.github.io/jogos-facil/icone-512.png">
 <meta name="theme-color" content="#0E0D11">
 <link rel="preload" href="fontes/dm.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="comum.css?v=20261223f">
+<link rel="stylesheet" href="comum.css?v=20261223g">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="icon" href="icone-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -24,51 +24,11 @@
 .tr{display:flex;align-items:center;gap:10px}
 .js{flex:0 1 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,26px)}
 .gj{display:flex;flex-direction:column;align-items:center;padding:clamp(18px,3.4vh,34px) clamp(14px,1.4vw,22px) clamp(14px,1.4vw,22px);border-radius:12px;background:var(--surface);text-align:center}
-.pers{width:min(78%,300px,calc(100dvh - 430px));min-width:150px;height:auto;aspect-ratio:1}
+.pers{width:min(78%,300px,calc(100dvh - 400px));min-width:150px;height:auto;aspect-ratio:1}
 .gj h2{margin:clamp(12px,2.2vh,22px) 0 0;font:700 clamp(23px,2vw,30px)/1.15 var(--font);letter-spacing:-.015em}
-.gj p{margin:6px 0 0;font-size:15.5px;line-height:1.35;color:var(--muted)}
 /* O cartão inteiro é um link para o próximo nível do jogo; os níveis ficam por cima */
 .gj{position:relative;transition:background .15s}.tudo{text-decoration:none}.tudo::after{content:'';position:absolute;inset:0;border-radius:12px}.tudo:focus-visible{outline:none}.tudo:focus-visible::after{outline:3px solid #fff;outline-offset:2px}
 .lb{position:relative;z-index:1}@media(hover:hover){.gj:hover{background:#25242C}}.gj:active:not(:has(.lb:active)){background:#2A2932}
-/* Gracinhas: só rodam com o mouse em cima, o foco do teclado ou no clique; paradas, não gastam nada */
-.pers svg{display:block;width:100%;height:100%;overflow:visible}.pers *{transform-box:view-box}
-@media(prefers-reduced-motion:no-preference){
-.gj{transition:background .15s,translate .25s var(--curva)}
-.gj.viva{translate:0 -5px}
-/* Minas: a caveira espia para os lados, o capacete balança e as bolhas sobem; no clique, dá um susto */
-.viva .cap{transform-origin:60px 100px;animation:balanca 1.5s ease-in-out infinite}
-.viva .ol{animation:espia 1.9s ease-in-out infinite}.viva .cr{animation:treme .28s linear infinite}
-.viva .bo circle{animation:sobe 1.5s ease-in infinite}.viva .bo circle:nth-child(2){animation-delay:-.9s}.viva .bo circle:nth-child(3){animation-delay:-.45s}
-.vai .cap{transform-origin:60px 60px;animation:sacode .5s linear}.vai .cr{transform-origin:60px 57px;animation:susto .5s cubic-bezier(.2,1.6,.4,1) both}
-/* Frota: o navio balança nas ondas e as velas enchem; no clique, zarpa */
-.viva .nv{transform-origin:60px 96px;animation:navega 1.8s ease-in-out infinite}.viva .vl{transform-origin:66px 40px;animation:vento .9s ease-in-out infinite alternate}
-.viva .ba{transform-origin:66px 10px;animation:tremula .28s ease-in-out infinite alternate}.viva .o1{animation:mare 1.8s ease-in-out infinite}.viva .o2{animation:mare 1.8s ease-in-out -.9s infinite}
-.vai .nw{clip-path:url(#nc)}.vai .nv{animation:zarpa .55s cubic-bezier(.5,-.35,.9,.6) both}
-/* Eco: o peixe nada e a isca manda ecos; no clique, morde */
-.viva .px{transform-origin:60px 60px;animation:nada 1.6s ease-in-out infinite}.viva .cd{transform-origin:90px 65px;animation:cauda .32s ease-in-out infinite alternate}
-.viva .bc{transform-origin:38px 63px;animation:boca .8s ease-in-out infinite alternate}.viva .on circle{transform-origin:21px 28px;animation:ecoa 1.4s ease-out infinite}.viva .on circle:nth-child(2){animation-delay:.7s}
-.viva .lz{transform-origin:21px 28px;animation:brilha .7s ease-in-out infinite alternate}
-.vai .px{transform-origin:50px 70px;animation:bote .55s cubic-bezier(.3,1.4,.5,1) both}.vai .bc{transform-origin:38px 63px;animation:nhac .18s linear 3}
-}
-@keyframes balanca{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
-@keyframes espia{0%,12%,88%,100%{transform:none}25%,42%{transform:translateX(-2.8px)}58%,75%{transform:translateX(2.8px)}}
-@keyframes treme{0%,100%{transform:none}50%{transform:translateY(1px)}}
-@keyframes sobe{0%{transform:translateY(16px);opacity:0}25%{opacity:1}100%{transform:translateY(-22px);opacity:0}}
-@keyframes sacode{0%,100%{transform:none}15%,55%{transform:rotate(-6deg)}35%,75%{transform:rotate(6deg)}}
-@keyframes susto{0%{transform:none}45%,100%{transform:scale(1.5)}}
-@keyframes navega{0%,100%{transform:rotate(-4deg) translateY(1px)}50%{transform:rotate(4deg) translateY(-2.5px)}}
-@keyframes vento{to{transform:scaleX(1.06) skewX(-3deg)}}
-@keyframes tremula{from{transform:skewY(-7deg)}to{transform:skewY(9deg) scaleX(1.1)}}
-@keyframes mare{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
-@keyframes zarpa{0%{transform:none}30%{transform:translateX(9px) rotate(3deg)}100%{transform:translateX(-128px) rotate(-5deg)}}
-@keyframes nada{0%,100%{transform:translateY(2px) rotate(2deg)}50%{transform:translateY(-3px) rotate(-3deg)}}
-@keyframes cauda{from{transform:scaleX(.72)}to{transform:scaleX(1.08)}}
-@keyframes boca{from{transform:scaleY(.42)}to{transform:none}}
-@keyframes ecoa{0%{transform:scale(.5);opacity:.95}100%{transform:scale(2.7);opacity:0}}
-@keyframes brilha{from{transform:scale(.8)}to{transform:scale(1.25)}}
-@keyframes bote{0%{transform:none}30%{transform:translate(9px,-2px) scale(.9) rotate(5deg)}65%,100%{transform:translate(-6px,3px) scale(1.4) rotate(-7deg)}}
-@keyframes nhac{0%,100%{transform:none}50%{transform:scaleY(.12)}}
-.sq{color:#D6ACFF;font-weight:600}
 .lvl{width:100%;margin-top:auto;padding-top:clamp(14px,2.4vh,24px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .lb{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;min-height:56px;padding:6px 4px;border-radius:8px;background:var(--deep);text-decoration:none;transition:background .15s}
 .lb b{font-size:14.5px;line-height:1.25;font-weight:600;white-space:nowrap}.lb>span{font-size:14px;line-height:1.25;font-weight:600;color:var(--muted);white-space:nowrap}
@@ -82,15 +42,15 @@
 @media(max-width:860px) and (min-height:501px){
 .js{flex:1 1 auto;grid-template-columns:1fr;grid-auto-rows:minmax(0,1fr)}
 .gj{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto auto 1fr auto;column-gap:clamp(14px,3.4vw,30px);justify-items:start;align-items:center;text-align:left}
-.pers{grid-row:1/5;width:auto;height:min(17vh,230px);min-width:0}.gj h2{grid-row:2;grid-column:2;margin:0}.gj p{grid-row:1;grid-column:2;align-self:end;display:none}.lvl{grid-row:5;grid-column:1/-1;text-align:center}}
+.pers{grid-row:1/5;width:auto;height:min(16vh,230px);min-width:0}.gj h2{grid-row:2;grid-column:2;margin:0}.lvl{grid-row:5;grid-column:1/-1;text-align:center}}
 @media(max-width:600px){.hp{padding:12px max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));gap:10px}
 .hj{padding:0 4px}.hj h1{font-size:20px}.hj p{margin:1px 0 0;font-size:13.5px}#pg{display:none}.hj p span+span::before{content:none}
 .tr{gap:2px}.tr .btn{width:44px;padding:0;background:none}.tr .btn>span{display:none}
-.js{gap:10px}.gj{padding:12px 10px 10px;min-height:168px}.pers{height:min(16vh,128px);margin-left:4px}.gj h2{font-size:24px}.lvl{gap:6px;padding-top:10px}.lb{min-height:52px}.lb b{font-size:14.5px}.lb>span{font-size:13px}}
+.js{gap:10px}.gj{padding:12px 10px 10px;min-height:150px}.pers{height:min(14.5vh,128px);margin-left:4px}.gj h2{font-size:24px}.lvl{gap:6px;padding-top:10px}.lb{min-height:52px}.lb b{font-size:14.5px}.lb>span{font-size:13px}}
 @media(max-height:500px){.hp{gap:8px;padding:8px max(10px,env(safe-area-inset-left))}.hj h1{font-size:19px;display:inline}.hj p{display:none}.tr .btn{min-height:40px}
-.js{flex:1;gap:10px}.gj{padding:12px 10px 10px;justify-content:space-between}.pers{width:clamp(76px,28vh,116px);min-width:0}.gj h2{margin-top:6px;font-size:19px}.gj p{display:none}.lvl{grid-template-columns:1fr 1fr;gap:6px;padding-top:4px}.lb{min-height:46px}.lb b{font-size:14px}.lb>span{font-size:13px}.lb .lon{display:none}.lb b .cur{display:inline}}
+.js{flex:1;gap:10px}.gj{padding:12px 10px 10px;justify-content:space-between}.pers{width:clamp(76px,28vh,116px);min-width:0}.gj h2{margin-top:6px;font-size:19px}.lvl{grid-template-columns:1fr 1fr;gap:6px;padding-top:4px}.lb{min-height:46px}.lb b{font-size:14px}.lb>span{font-size:13px}.lb .lon{display:none}.lb b .cur{display:inline}}
 </style>
-<script src="comum.js?v=20261223f"></script>
+<script src="comum.js?v=20261223g"></script>
 </head>
 <body>
 <main class="hp">
@@ -112,12 +72,7 @@ $('#jf-ib').innerHTML = JF.IC.google + '<span>Entrar</span>';
 
 // Desenhos na própria página, para os personagens reagirem ao mouse e ao clique.
 const ARTE = {"minas": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><clipPath id=\"Bc\"><circle cx=\"60\" cy=\"60\" r=\"58\"/></clipPath><g clip-path=\"url(#Bc)\"><path fill=\"#1F8F75\" d=\"M0 0h120v120H0z\"/><circle cx=\"60\" cy=\"60\" r=\"49\" fill=\"#2FA98C\" /><circle cx=\"60\" cy=\"60\" r=\"36\" fill=\"#45C4A4\" /><path fill=\"#146B58\" d=\"M0 92C20 84 34 96 52 90S100 86 120 94V120H0Z\" /><g class=\"bo\"><circle cx=\"16\" cy=\"28\" r=\"3.8\" fill=\"#BFF5E6\" /><circle cx=\"25\" cy=\"17\" r=\"2.2\" fill=\"#BFF5E6\" /><circle cx=\"12\" cy=\"42\" r=\"1.8\" fill=\"#BFF5E6\" /></g></g><g class=\"cap\"><g clip-path=\"url(#Bc)\"><path fill=\"#B9722F\" d=\"M24 92C30 84 90 84 96 92L108 122H12Z\" /><path fill=\"#94541C\" d=\"M60 86C76 86 92 87 96 92L108 122H60Z\" /><circle cx=\"32\" cy=\"99\" r=\"2.6\" fill=\"#FFE0AE\" /><circle cx=\"46\" cy=\"99\" r=\"2.6\" fill=\"#FFE0AE\" /><circle cx=\"74\" cy=\"99\" r=\"2.6\" fill=\"#FFE0AE\" /><circle cx=\"88\" cy=\"99\" r=\"2.6\" fill=\"#FFE0AE\" /></g><path fill=\"#94541C\" d=\"M12 48h14v22H12z\" /><path fill=\"#7A4313\" d=\"M94 48h14v22H94z\" /><path fill=\"#FFC57A\" d=\"M8 52h6v14H8zM106 52h6v14h-6z\" /><path fill=\"#FFB86C\" d=\"M60 18C84 18 98 34 98 56 98 74 90 84 82 90H38C30 84 22 74 22 56 22 34 36 18 60 18Z\" /><clipPath id=\"e1\"><path d=\"M60 18C84 18 98 34 98 56 98 74 90 84 82 90H38C30 84 22 74 22 56 22 34 36 18 60 18Z\"/></clipPath><path clip-path=\"url(#e1)\" fill=\"#E8934A\" d=\"M60 10h50v90H60z\"/><path fill=\"none\" stroke=\"#FFDDB0\" stroke-width=\"4.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M33 42C37 33 44 27 52 25\" /><path fill=\"#94541C\" d=\"M50 12h20v8H50z\" /><circle cx=\"60\" cy=\"57\" r=\"27.5\" fill=\"#94541C\" /><circle cx=\"60\" cy=\"57\" r=\"22.5\" fill=\"#17405A\" /><clipPath id=\"e2\"><circle cx=\"60\" cy=\"57\" r=\"22.5\" fill=\"#000\" /></clipPath><path clip-path=\"url(#e2)\" fill=\"#0C2A3D\" fill-opacity=\"0.8\" d=\"M60 -10h90v150h-90z\"/><circle cx=\"83.1\" cy=\"66.5\" r=\"1.9\" fill=\"#FFE0AE\" /><circle cx=\"69.6\" cy=\"80.1\" r=\"1.9\" fill=\"#FFE0AE\" /><circle cx=\"50.5\" cy=\"80.1\" r=\"1.9\" fill=\"#FFE0AE\" /><circle cx=\"36.9\" cy=\"66.6\" r=\"1.9\" fill=\"#FFE0AE\" /><circle cx=\"36.9\" cy=\"47.5\" r=\"1.9\" fill=\"#FFE0AE\" /><circle cx=\"50.4\" cy=\"33.9\" r=\"1.9\" fill=\"#FFE0AE\" /><circle cx=\"69.5\" cy=\"33.9\" r=\"1.9\" fill=\"#FFE0AE\" /><circle cx=\"83.1\" cy=\"47.4\" r=\"1.9\" fill=\"#FFE0AE\" /><g class=\"cr\"><path fill=\"#F8F8F2\" d=\"M60 38.5C71 38.5 77 45.5 77 54.5 77 60.5 74.4 64 71 66V73.5H49V66C45.6 64 43 60.5 43 54.5 43 45.5 49 38.5 60 38.5Z\" /><clipPath id=\"e3\"><path d=\"M60 38.5C71 38.5 77 45.5 77 54.5 77 60.5 74.4 64 71 66V73.5H49V66C45.6 64 43 60.5 43 54.5 43 45.5 49 38.5 60 38.5Z\"/></clipPath><path clip-path=\"url(#e3)\" fill=\"#C6C8DC\" d=\"M60 30h30v50H60z\"/><circle cx=\"52\" cy=\"56\" r=\"5.6\" fill=\"#191A21\" /><circle cx=\"68\" cy=\"56\" r=\"5.6\" fill=\"#191A21\" /><g class=\"ol\"><circle cx=\"52.6\" cy=\"56.6\" r=\"1.9\" fill=\"#FF5555\" /><circle cx=\"68.6\" cy=\"56.6\" r=\"1.9\" fill=\"#FF5555\" /></g><path fill=\"#191A21\" d=\"M60 60 62.8 65H57.2Z\" /><path fill=\"none\" stroke=\"#191A21\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M54.6 69v4.5M60 69v4.5M65.4 69v4.5\" /></g><path fill=\"none\" stroke=\"#F8F8F2\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M43 48C46 42 50 39 54 37.4\" stroke-opacity=\".55\"/></g></svg>", "frota": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><clipPath id=\"nc\"><circle cx=\"60\" cy=\"60\" r=\"58\"/></clipPath><g clip-path=\"url(#nc)\"><path fill=\"#8064B8\" d=\"M0 0h120v120H0z\"/><circle cx=\"80\" cy=\"40\" r=\"27\" fill=\"#F1FA8C\" /><clipPath id=\"n1\"><circle cx=\"80\" cy=\"40\" r=\"27\" fill=\"#000\" /></clipPath><path clip-path=\"url(#n1)\" fill=\"#C99A3B\" fill-opacity=\"0.28\" d=\"M84 -10h90v150h-90z\"/><circle cx=\"72\" cy=\"30\" r=\"4.2\" fill=\"#D3DB6A\" /><circle cx=\"88\" cy=\"48\" r=\"5.5\" fill=\"#C7CC62\" /><circle cx=\"90\" cy=\"28\" r=\"3\" fill=\"#C7CC62\" /><circle cx=\"70\" cy=\"48\" r=\"2.6\" fill=\"#D3DB6A\" /><circle cx=\"16\" cy=\"36\" r=\"1.3\" fill=\"#F8F8F2\" fill-opacity=\".8\"/><circle cx=\"30\" cy=\"20\" r=\"1\" fill=\"#F8F8F2\" fill-opacity=\".8\"/><circle cx=\"42\" cy=\"12\" r=\"1.4\" fill=\"#F8F8F2\" fill-opacity=\".8\"/><circle cx=\"12\" cy=\"58\" r=\"1\" fill=\"#F8F8F2\" fill-opacity=\".8\"/><circle cx=\"28\" cy=\"48\" r=\"0.9\" fill=\"#F8F8F2\" fill-opacity=\".8\"/><circle cx=\"108\" cy=\"70\" r=\"1.1\" fill=\"#F8F8F2\" fill-opacity=\".8\"/><g class=\"o1\"><path fill=\"#3B2C6B\" d=\"M0 90C8 85 16 85 24 90S40 95 48 90 64 85 72 90 88 95 96 90 112 85 120 90V120H0Z\" /><path fill=\"#2A1F50\" d=\"M0 101C8 96 16 96 24 101S40 106 48 101 64 96 72 101 88 106 96 101 112 96 120 101V120H0Z\" /></g></g><g class=\"nw\"><g class=\"nv\"><path fill=\"#5B4636\" d=\"M40 22h4v52h-4zM66 14h4.6v60H66zM88 32h3.6v42H88z\" /><path fill=\"#42322A\" d=\"M70.6 14h0v60h-2.3V14zM44 22v52h-2V22zM91.6 32v42h-1.8V32z\" /><g class=\"vl\"><path fill=\"#F8F8F2\" d=\"M26 30C36 27 48 27 58 30 60 40 60 50 56 60L51 54 47 62 42 55 37 61 33 54 27 59C23 49 23 39 26 30Z\" /><path fill=\"#C6C8DC\" d=\"M42 27.8C48 27.8 53 28.6 58 30 60 40 60 50 56 60L51 54 47 62 42 55Z\" /><path fill=\"#F8F8F2\" d=\"M53 21C62 18 76 18 85 21 88 34 88 48 84 62L78 55 73 64 68 56 62 63 58 55 53 60C49 47 49 34 53 21Z\" /><path fill=\"#C6C8DC\" d=\"M69 18.8C75 18.8 80 19.4 85 21 88 34 88 48 84 62L78 55 73 64 69 57.5Z\" /><path fill=\"#F8F8F2\" d=\"M82 38C88 36 96 36 101 38 103 47 103 54 100 62L95 57 91 63 87 57 82 61C79 53 79 46 82 38Z\" /><path fill=\"#C6C8DC\" d=\"M91 36.6C95 36.6 98 37 101 38 103 47 103 54 100 62L95 57 91 63Z\" /><path fill=\"#8064B8\" d=\"M33 38c3-1.5 5 .5 4 4s-5 2-4-4ZM62 30c4-1 6 2 4 6s-7 0-4-6ZM76 44c3-1 5 1 4 4s-6 0-4-4ZM92 45c2-1 4 0 3 3s-4 0-3-3Z\" /></g><g class=\"ba\"><path fill=\"#FF79C6\" d=\"M66 13V4L82 7.5 77 10.5 82 14Z\" /><path fill=\"#D9569F\" d=\"M74 5.8 82 7.5 77 10.5 82 14 74 13.5Z\" /></g><path fill=\"#50C7B0\" d=\"M18 70 30 73H92L108 62C108 78 101 92 92 98H38C27 92 20 82 18 70Z\" /><clipPath id=\"n2\"><path d=\"M18 70 30 73H92L108 62C108 78 101 92 92 98H38C27 92 20 82 18 70Z\"/></clipPath><path clip-path=\"url(#n2)\" fill=\"#2F9C8B\" d=\"M63 50h60v60H63z\"/><g clip-path=\"url(#n2)\"><path fill=\"none\" stroke=\"#1F6F68\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M14 80H112M14 88H112\" /><path fill=\"none\" stroke=\"#1F6F68\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M44 73v7M58 80v8M76 73v7M88 80v8M34 80v8\" /></g><circle cx=\"40\" cy=\"83.8\" r=\"4.4\" fill=\"#191A21\" /><circle cx=\"40\" cy=\"83.8\" r=\"2.9\" fill=\"#F1FA8C\" /><circle cx=\"54\" cy=\"83.8\" r=\"4.4\" fill=\"#191A21\" /><circle cx=\"54\" cy=\"83.8\" r=\"2.9\" fill=\"#F1FA8C\" /><circle cx=\"68\" cy=\"83.8\" r=\"4.4\" fill=\"#191A21\" /><circle cx=\"68\" cy=\"83.8\" r=\"2.9\" fill=\"#F1FA8C\" /><circle cx=\"82\" cy=\"83.8\" r=\"4.4\" fill=\"#191A21\" /><circle cx=\"82\" cy=\"83.8\" r=\"2.9\" fill=\"#F1FA8C\" /><path fill=\"none\" stroke=\"#D3DB6A\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M16 69.5 30 73H92L109 61.5\" /><path fill=\"none\" stroke=\"#5B4636\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M18 70 5 61\" /></g></g><g clip-path=\"url(#nc)\"><g class=\"o2\"><path fill=\"#4A3885\" d=\"M6 97C14 92 20 92 27 97S42 102 49 97 64 92 71 97 86 102 93 97 106 92 114 97C104 112 84 118 60 118S16 112 6 97Z\" /></g></g></svg>", "eco": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><clipPath id=\"Gc\"><circle cx=\"60\" cy=\"60\" r=\"58\"/></clipPath><g clip-path=\"url(#Gc)\"><path fill=\"#0E3840\" d=\"M0 0h120v120H0z\"/><circle cx=\"60\" cy=\"60\" r=\"49\" fill=\"#14474F\" /><circle cx=\"60\" cy=\"60\" r=\"36\" fill=\"#1C5B64\" /><path fill=\"#072A30\" d=\"M0 98C16 92 30 102 48 97S96 92 120 100V120H0Z\" /><circle cx=\"100\" cy=\"28\" r=\"3\" fill=\"#5FA6AE\" /><circle cx=\"92\" cy=\"18\" r=\"1.9\" fill=\"#5FA6AE\" /><circle cx=\"106\" cy=\"40\" r=\"1.6\" fill=\"#5FA6AE\" /></g><g class=\"px\"><g class=\"cd\"><path fill=\"#7D5CC0\" d=\"M90 60 110 44C106 56 106 70 110 84L90 72Z\" /><path fill=\"#5E419A\" d=\"M90 65H107C107 72 108 78 110 84L90 72Z\" /></g><path fill=\"#7D5CC0\" d=\"M50 34C54 20 68 18 78 24 72 28 72 34 74 40Z\" /><path fill=\"#6B4FA8\" d=\"M14 64C14 42 34 30 56 32 80 34 92 48 94 60 92 80 74 94 52 94 30 94 14 84 14 64Z\" /><clipPath id=\"j1\"><path d=\"M14 64C14 42 34 30 56 32 80 34 92 48 94 60 92 80 74 94 52 94 30 94 14 84 14 64Z\"/></clipPath><g clip-path=\"url(#j1)\"><path fill=\"#4C3480\" d=\"M10 72C40 84 74 80 100 66V100H10Z\" /><circle cx=\"76\" cy=\"48\" r=\"3.4\" fill=\"#8465C6\" /><circle cx=\"84\" cy=\"57\" r=\"2.2\" fill=\"#8465C6\" /><circle cx=\"68\" cy=\"42\" r=\"2.2\" fill=\"#8465C6\" /></g><g class=\"bc\"><path fill=\"#191A21\" d=\"M12 66C24 58 50 58 64 66 66 82 52 91 38 90 22 88 12 80 12 66Z\" /><path fill=\"#F8F8F2\" d=\"M13 65 17 77 22.4 62.6 28 77.4 33.6 61 39.4 77 45 61.2 50.6 76 56 63 60 72 63.4 65.6C50 57.6 24 57.6 13 65Z\" /><path fill=\"#C6C8DC\" d=\"M17.6 81 21.4 73.4 26 86ZM29 88 33 77.6 37.6 89.6ZM41 89.4 45.4 78.4 49.4 87.8ZM52.4 86 55.6 76.6 59.4 81Z\" /></g><circle cx=\"46\" cy=\"47\" r=\"10\" fill=\"#F1FA8C\" /><circle cx=\"48\" cy=\"48.4\" r=\"4.8\" fill=\"#191A21\" /><circle cx=\"46.4\" cy=\"46.4\" r=\"1.8\" fill=\"#F8F8F2\" /><path fill=\"#4C3480\" d=\"M35.6 45C38 35.6 53 34.6 56.6 44 50 41 42 41.4 35.6 45Z\" /><path fill=\"#8465C6\" d=\"M66 74C74 72 82 78 80 88 72 90 66 84 64 80Z\" /><g class=\"on\"><circle cx=\"21\" cy=\"28\" r=\"14\" fill=\"none\" stroke=\"#50FA7B\" stroke-width=\"2.5\" opacity=\"0\"/><circle cx=\"21\" cy=\"28\" r=\"14\" fill=\"none\" stroke=\"#50FA7B\" stroke-width=\"2.5\" opacity=\"0\"/></g><path fill=\"none\" stroke=\"#7D5CC0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M56 33C52 12 30 8 22 22\" /><circle cx=\"21\" cy=\"28\" r=\"15\" fill=\"#50FA7B\" fill-opacity=\".22\" class=\"lz\"/><circle cx=\"21\" cy=\"28\" r=\"9.5\" fill=\"#50FA7B\" fill-opacity=\".45\"/><circle cx=\"21\" cy=\"28\" r=\"6.6\" fill=\"#D6FFE0\" /></g></svg>"};
-const DESC = {
-  minas: 'Campo minado sem chute: tudo se resolve com lógica.',
-  frota: 'Ache os navios pelos números de cada linha e coluna.',
-  eco: 'Ache os submarinos pela distância dos ecos.'
-};
-const JG = JOGOS.map((g) => Object.assign({ desc: DESC[g.id] }, g));
+const JG = JOGOS;
 
 /* ---------- Situação de hoje, lida do que cada jogo guarda neste navegador ---------- */
 const seg = (ms) => JF.fmt(Math.floor((ms || 0) / 1000));
@@ -129,7 +84,7 @@ function situacao(G, lv) {
     const v = G.id === 'minas' ? (h.w ? seg(h.ms) : (h.p || 0) + '%') : G.id === 'frota' ? JF.fmt(h.t || 0) : h.n + (h.n === 1 ? ' pulso' : ' pulsos');
     txt = (st === 'won' ? '✓ ' : '✗ ') + v; parte = (st === 'lost' ? '💥 ' : G.pre.startsWith('eco') ? '🔊 ' : '✅ ') + (G.pre.startsWith('eco') ? h.n : v);
   } else if (hoje && (G.id === 'minas' ? d.status === 'play' : G.id === 'frota' ? !d.done && d.time > 0 : !d.done && d.pings && d.pings.length)) { st = 'play'; txt = 'Continuar'; }
-  return { lv, st, txt, parte, seq: JF.sequencia(s) };
+  return { lv, st, txt, parte };
 }
 const rot = (G, a) => ' href="' + G.page + '#diario-' + a.lv + '" aria-label="' + G.nome + ', Diário ' + NOME[a.lv] + ': ' + a.txt + '"';
 let hoje = [];
@@ -137,7 +92,7 @@ function desenhar() {
   if ($('.vai')) return;
   hoje = JG.map((G) => ORD.map((lv) => situacao(G, lv)));
   const todos = hoje.flat(), feitos = todos.filter((a) => a.st === 'won' || a.st === 'lost').length, nx = todos.find((a) => a.st === 'play') || todos.find((a) => a.st === 'new');
-  $('#js').innerHTML = JG.map((G, i) => { const seq = Math.max(...hoje[i].map((a) => a.seq)), vez = hoje[i].find((a) => a.st === 'play') || hoje[i].find((a) => a.st === 'new'), abre = G.page + '#diario-' + (vez ? vez.lv : ORD[0]); return '<article class="gj"><div class="pers" aria-hidden="true">' + ARTE[G.id] + '</div><h2><a class="tudo" href="' + abre + '" aria-label="' + G.nome + ', ' + (vez ? 'Diário ' + NOME[vez.lv] + ': ' + vez.txt : 'tudo jogado hoje, ver os resultados') + '">' + G.nome + '</a></h2><p>' + (seq > 1 ? '<span class="sq">' + seq + ' dias seguidos</span>' : G.desc) + '</p><div class="lvl">' + hoje[i].map((a) => '<a class="lb' + (a === nx ? ' prox' : '') + '"' + rot(G, a) + '><b><span class="lon">' + NOME[a.lv] + '</span><span class="cur">' + CURTO[a.lv] + '</span></b><span class="s-' + a.st + '">' + a.txt.replace(/ pulsos?$/, '<span class="lon">$&</span>') + '</span></a>').join('') + '</div></article>'; }).join('');
+  $('#js').innerHTML = JG.map((G, i) => { const vez = hoje[i].find((a) => a.st === 'play') || hoje[i].find((a) => a.st === 'new'), abre = G.page + '#diario-' + (vez ? vez.lv : ORD[0]); return '<article class="gj"><div class="pers" aria-hidden="true">' + ARTE[G.id] + '</div><h2><a class="tudo" href="' + abre + '" aria-label="' + G.nome + ', ' + (vez ? 'Diário ' + NOME[vez.lv] + ': ' + vez.txt : 'tudo jogado hoje, ver os resultados') + '">' + G.nome + '</a></h2><div class="lvl">' + hoje[i].map((a) => '<a class="lb' + (a === nx ? ' prox' : '') + '"' + rot(G, a) + '><b><span class="lon">' + NOME[a.lv] + '</span><span class="cur">' + CURTO[a.lv] + '</span></b><span class="s-' + a.st + '">' + a.txt.replace(/ pulsos?$/, '<span class="lon">$&</span>') + '</span></a>').join('') + '</div></article>'; }).join('');
   $('#dn').textContent = 'Diário #' + JF.dayNum(); $('#pg').textContent = feitos === 12 ? 'Tudo jogado hoje' : feitos + ' de 12 desafios jogados';
   $('#copy').hidden = !todos.some((a) => a.parte);
 }
@@ -166,6 +121,6 @@ addEventListener('pageshow', (e) => { if (e.persisted) desenhar(); }); addEventL
 document.addEventListener('visibilitychange', () => { if (!document.hidden) desenhar(); });
 }
 </script>
-<script type="module" src="conta.js?v=20261223f"></script>
+<script type="module" src="conta.js?v=20261223g"></script>
 </body>
 </html>

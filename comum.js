@@ -56,7 +56,7 @@ const IC = {
   dia: ic('<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/>'),
   rec: ic('<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7"/>'),
   como: ic('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.5-1.2 1-1.2 1.9M12 17h.01"/>'),
-  rail: ic('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path class="chev" d="M16 9.5l-2.5 2.5 2.5 2.5"/>'),
+  voltar: ic('<path d="M15 5l-7 7 7 7"/>'), relogio: ic('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
   pontos: ic('<g fill="currentColor" stroke="none"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></g>'),
   fechar: ic('<path d="M6 6l12 12M18 6L6 18"/>'), certo: ic('<path d="M5 12.5l4.5 4.5L19 7"/>'),
   menor: ic('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20M8 10.5h5"/>'), maior: ic('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20M8 10.5h5M10.5 8v5"/>'),
@@ -69,7 +69,6 @@ const SUB = '<svg viewBox="0 0 40 40" aria-hidden="true"><use href="#jf-sub"/></
 const MINA = '<span class="mw" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#jf-mina"/></svg></span>', FLAG = '<span class="fg"><svg viewBox="0 0 40 40"><use href="#jf-flag"/></svg></span>';
 // Desenhos usados muitas vezes no tabuleiro: ficam uma vez na página e cada bloco só aponta para eles.
 const SIMBOLOS = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="jf-mina" viewBox="13 11 94 94"><g transform="rotate(0 60 58)"><path fill="#8C7BB8" d="M55.5 20h9v13h-9z"/><rect x="52" y="14.5" width="16" height="8" rx="3" fill="#FF79C6"/></g><g transform="rotate(45 60 58)"><path fill="#6F6099" d="M55.5 20h9v13h-9z"/><rect x="52" y="14.5" width="16" height="8" rx="3" fill="#D9569F"/></g><g transform="rotate(90 60 58)"><path fill="#6F6099" d="M55.5 20h9v13h-9z"/><rect x="52" y="14.5" width="16" height="8" rx="3" fill="#D9569F"/></g><g transform="rotate(135 60 58)"><path fill="#6F6099" d="M55.5 20h9v13h-9z"/><rect x="52" y="14.5" width="16" height="8" rx="3" fill="#D9569F"/></g><g transform="rotate(180 60 58)"><path fill="#6F6099" d="M55.5 20h9v13h-9z"/><rect x="52" y="14.5" width="16" height="8" rx="3" fill="#D9569F"/></g><g transform="rotate(225 60 58)"><path fill="#6F6099" d="M55.5 20h9v13h-9z"/><rect x="52" y="14.5" width="16" height="8" rx="3" fill="#FF79C6"/></g><g transform="rotate(270 60 58)"><path fill="#8C7BB8" d="M55.5 20h9v13h-9z"/><rect x="52" y="14.5" width="16" height="8" rx="3" fill="#FF79C6"/></g><g transform="rotate(315 60 58)"><path fill="#8C7BB8" d="M55.5 20h9v13h-9z"/><rect x="52" y="14.5" width="16" height="8" rx="3" fill="#FF79C6"/></g><circle cx="60" cy="58" r="29" fill="#565A73" /><clipPath id="m1"><circle cx="60" cy="58" r="29" fill="#000" /></clipPath><path clip-path="url(#m1)" fill="#191A21" fill-opacity="0.32" d="M60 -10h90v150h-90z"/><path fill="none" stroke="#8C90AE" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M40 45a24 24 0 0 1 12-10" /><circle cx="60" cy="33.5" r="1.9" fill="#2D3044" /><circle cx="83" cy="50" r="1.9" fill="#2D3044" /><circle cx="37" cy="66" r="1.9" fill="#2D3044" /><circle cx="82" cy="68" r="1.9" fill="#2D3044" /><path fill="#F1FA8C" d="M38 49 57 57.5C57 64 52.5 67 47.5 66 41 65 37 57.5 38 49Z" /><path fill="#D3DB6A" d="M82 49 63 57.5C63 64 67.5 67 72.5 66 79 65 83 57.5 82 49Z" /><circle cx="50" cy="59.5" r="3.3" fill="#D13B46" /><circle cx="70" cy="59.5" r="3.3" fill="#D13B46" /><circle cx="50.6" cy="59" r="1.3" fill="#191A21" /><circle cx="69.4" cy="59" r="1.3" fill="#191A21" /><path fill="none" stroke="#191A21" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" d="M36 47 57.5 56.5M84 47 62.5 56.5" /><path fill="#191A21" d="M42 71.5C53 76.5 67 76.5 78 71.5 76.5 81.5 69 85.5 60 85.5S43.5 81.5 42 71.5Z" /><path fill="#F8F8F2" d="M44.5 72.6 47 79 51 74.4 54.5 80.5 58 75.3 62 75.3 65.5 80.5 69 74.4 73 79 75.5 72.6C66 76 54 76 44.5 72.6Z" /><path fill="#C6C8DC" d="M50 83.6 53 79.8 56.5 85.3ZM63.5 85.3 67 79.8 70 83.6Z" /></symbol><symbol id="jf-sub" viewBox="6 8 98 92"><path fill="#BD93F9" d="M13 52 25 61 25 69 13 78C9 70 9 60 13 52Z" /><path fill="#9A6FDB" d="M13 65H25V69L13 78C10.5 74 10 69 10.2 65Z" /><path fill="#6F4FAE" d="M21 61h8v8h-8z" /><path fill="#FFB86C" d="M50 30h26l4 18H46Z" /><path fill="#E8934A" d="M63 30h13l4 18H63Z" /><path fill="none" stroke="#6F4FAE" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M58 30V17H70" /><path fill="#BD93F9" d="M68 12.5h8v9h-8z" /><path fill="#8BE9FD" d="M74 12.5h3.4v9H74z" /><path fill="#8A4E17" d="M53 35.5h20v5H53z" /><g fill="#FFB86C"><rect x="24" y="44" width="76" height="44" rx="22"/></g><clipPath id="s1"><rect x="24" y="44" width="76" height="44" rx="22"/></clipPath><path clip-path="url(#s1)" fill="#E8934A" d="M20 70H104V92H20z"/><path fill="none" stroke="#FFDCB4" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M34 50.4H60" /><circle cx="34" cy="54" r="1.7" fill="#A8611F" /><circle cx="34" cy="78" r="1.7" fill="#A8611F" /><circle cx="44" cy="50" r="1.7" fill="#A8611F" /><circle cx="44" cy="83" r="1.7" fill="#A8611F" /><circle cx="94" cy="58" r="1.7" fill="#A8611F" /><circle cx="94" cy="75" r="1.7" fill="#A8611F" /><path fill="#191A21" d="M29 66.5C33 72.5 41 72.5 45.5 66.5 45 76 41 79 37.4 79S29.4 76 29 66.5Z" /><path fill="#F8F8F2" d="M31 68.6 32.7 73 35.2 70.5ZM43.6 68.6 41.9 73 39.4 70.5Z" /><circle cx="69" cy="66" r="18.5" fill="#8A4E17" /><circle cx="69" cy="66" r="15.5" fill="#F8F8F2" /><clipPath id="s2"><circle cx="69" cy="66" r="15.5" fill="#000" /></clipPath><path clip-path="url(#s2)" fill="#6B6E99" fill-opacity="0.3" d="M73 -10h90v150h-90z"/><path fill="none" stroke="#FF5555" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M56 58l5 3M55 70l5.5-1.6M62 79l2.4-4.4M79 55.5l-3 3.4" /><circle cx="71" cy="67" r="9" fill="#BD93F9" /><path fill="#9A6FDB" d="M71 58a9 9 0 0 1 0 18Z" /><circle cx="71.6" cy="67.4" r="4.8" fill="#191A21" /><circle cx="68.8" cy="63.6" r="2.4" fill="#F8F8F2" /><path fill="#E8934A" d="M52.6 61A17 17 0 0 1 85.4 61C80 56.4 60 55 52.6 61Z" /><path fill="none" stroke="#8A4E17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M51.6 61.6C60 55 79 56 86.4 61.6" /><path fill="#E8934A" d="M44 86 40 98H56L58 88Z" /></symbol><symbol id="jf-flag" viewBox="0 0 40 40"><path fill="#C1C3D8" d="M10 3h4v32h-4z"/><path fill="#F8F8F2" d="M10 3h2v32h-2z"/><path fill="#FF5555" d="M14 4 35 7 29 13.5 35 20 14 22Z"/><path fill="#D13B46" d="M14 13.4H29.1L35 20 14 22Z"/><path fill="#44475A" d="M4 35c1-4 15-4 16 0v2H4z"/></symbol></svg>';
-const SONAR = '<span class="tela"></span><span class="sweep"></span><span class="blip"></span><span class="vidro"></span>' + IC.certo.replace('"ic"', '"ic ok"') + IC.fechar.replace('"ic"', '"ic no"');
 
 /* ---------- Aviso ---------- */
 let avT = 0;
@@ -129,19 +128,16 @@ let J = null, L = null, aberto = false, dlv = 'medio', vista = 'jogo', zoom = 1,
 
 function casca(o) {
   const g = JOGOS.find((x) => x.id === o.id); L = loja(g.pre);
-  const item = (v, i, t) => '<button class="rl" type="button" data-v="' + v + '">' + i + '<span' + (v === 'dia' ? ' id="nav-dia"' : '') + '>' + t + '</span></button>';
+  const item = (v, i, t) => '<button class="rl" type="button" data-v="' + v + '">' + i + '<span>' + t + '</span></button>';
   document.body.insertAdjacentHTML('beforeend', SIMBOLOS +
-    '<div class="app"><nav class="nav" id="nav" aria-label="Navegação principal"><a class="brand" href="index.html" aria-label="' + g.nome + '. Voltar ao Início"><img src="icone.svg" alt="" width="32" height="32"><span>' + g.nome + '</span></a>' +
-    '<a class="rl so-desk" href="index.html">' + IC.casa + '<span>Início</span></a>' +
-    item('dia', IC.dia, 'Diário') + item('rec', IC.rec, 'Recordes') + item('como', IC.como, 'Como jogar') +
-    '<button class="rl so-mob" id="jf-nav" type="button" data-conta>' + IC.google + '<span>Entrar com Google</span></button>' +
-    '<button class="rl ntg so-desk" id="nav-tg" type="button">' + IC.rail + '<span>Recolher menu</span></button></nav>' +
-    '<div class="col"><header class="cab"><div class="zm so-desk" role="group" aria-label="Zoom do tabuleiro"><button class="ib" id="z-out" type="button" aria-label="Diminuir o tabuleiro" title="Diminuir">' + IC.menor + '</button><button class="zv" id="z-v" type="button" title="Voltar ao tamanho automático">100%</button><button class="ib" id="z-in" type="button" aria-label="Aumentar o tabuleiro" title="Aumentar">' + IC.maior + '</button></div>' +
-    '<a class="ib so-mob" href="index.html" aria-label="Início">' + IC.casa + '</a><div class="seg dseg" id="dseg" role="group" aria-label="Nível"></div>' +
-    '<div class="cd so-desk"><button class="btn ghost" id="jf-ib" type="button" data-conta>' + IC.google + '<span>Entrar</span></button></div><button class="ib so-mob" id="mb-m" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">' + IC.pontos + '</button></header>' +
-    '<main class="main" id="main"><div class="play" id="v-jogo"><div class="top"><div><span class="cap" id="cap-a">' + o.leds[0] + '</span><div class="led" id="led-a" role="img"></div></div><button class="face idle" id="face" type="button">' + SONAR + '</button><div><span class="cap">' + o.leds[1] + '</span><div class="led" id="led-b" role="img"></div></div>' + (o.topo || '') + '</div>' +
-    '<div class="palco" id="palco"><div class="bw" id="bw"><div class="bd" id="bd" role="group" aria-label="Tabuleiro"></div></div>' + (o.lado || '') + '</div>' + (o.pe || '') + '</div>' +
-    '<div class="page" id="v-rec" hidden></div><div class="page" id="v-como" hidden></div></main><div class="mtb" id="mtb" role="toolbar" aria-label="Ferramentas"></div></div></div>' +
+    '<div class="app"><header class="cab"><a class="ib" id="b-ini" href="index.html" aria-label="Início" title="Início"></a><div class="dseg" id="dseg" role="group" aria-label="Nível"></div>' +
+    '<button class="ib" id="mb-m" type="button" aria-label="Menu" title="Menu" aria-expanded="false" aria-controls="nav">' + IC.pontos + '</button></header>' +
+    '<nav class="nav" id="nav" aria-label="Menu">' + item('como', IC.como, 'Como jogar') + item('rec', IC.rec, 'Recordes') +
+    '<div class="zm" role="group" aria-label="Tamanho dos blocos"><button class="ib" id="z-out" type="button" aria-label="Diminuir os blocos" title="Diminuir">' + IC.menor + '</button><button class="zv" id="z-v" type="button" title="Voltar ao tamanho automático">100%</button><button class="ib" id="z-in" type="button" aria-label="Aumentar os blocos" title="Aumentar">' + IC.maior + '</button></div>' +
+    '<button class="rl" id="jf-nav" type="button" data-conta>' + IC.google + '<span>Entrar com Google</span></button></nav>' +
+    '<main class="main" id="main"><div class="play" id="v-jogo"><div class="top"><div class="mst" title="' + o.leds[0] + '">' + o.icones[0] + '<b class="led" id="led-a" role="img"></b></div><button class="face idle" id="face" type="button">' + o.arte + '</button><div class="mst" title="' + o.leds[1] + '"><b class="led" id="led-b" role="img"></b>' + o.icones[1] + '</div></div>' +
+    '<div class="palco" id="palco"><div class="bw" id="bw"><div class="bd" id="bd" role="group" aria-label="Tabuleiro"></div></div></div>' + (o.pe || '') + '<div class="mtb" id="mtb" role="toolbar" aria-label="Ferramentas"></div></div>' +
+    '<div class="page" id="v-rec" hidden></div><div class="page" id="v-como" hidden></div></main></div>' +
     '<div class="scrim" id="scrim" hidden></div><div class="dgw" id="dgw" hidden><div class="dg" id="dg" role="dialog" aria-modal="true" aria-labelledby="dg-t" tabindex="-1"><div class="dgh"><div><h2 id="dg-t"></h2><p id="dg-s"></p></div><button class="ib" id="dg-x" type="button" aria-label="Fechar">' + IC.fechar + '</button></div><div id="dg-b"></div><div class="dgf" id="dg-f"></div></div></div>' +
     '<p class="toast" id="toast" role="status" hidden></p>');
   return L;
@@ -152,8 +148,8 @@ function led(q, txt, lab) { const e = $('#led-' + q); if (e.textContent !== Stri
 // estado: 'idle' parado, '' girando, 'busy' preparando, 'won', 'lost'
 function sonar(estado) {
   const f = $('#face'), c = 'face' + (estado ? ' ' + estado : ''), fim = estado === 'won' || estado === 'lost';
-  if (f.className !== c) f.className = c;
-  const t = fim ? 'Ver o resultado' : 'Sonar';
+  if (f.className !== c) f.className = c + (estado === 'busy' || f.matches(':hover') ? ' viva' : '');
+  const t = fim ? 'Ver o resultado' : J.nome + ', ' + NOME[dlv];
   if (f.title !== t) { f.title = t; f.setAttribute('aria-label', (estado === 'won' ? 'Vitória. ' : estado === 'lost' ? 'Derrota. ' : '') + t); }
 }
 
@@ -162,12 +158,11 @@ function niveis() {
   const el = $('#dseg'), key = dayKey();
   const h = ORD.map((k) => {
     const st = J.situacao(k, key), d = { won: ', resolvido hoje', lost: ', perdido hoje', play: ', em andamento' }[st] || '';
-    return '<button class="sg" type="button" data-k="' + k + '" aria-pressed="' + (k === dlv) + '" aria-label="' + NOME[k] + d + '">' + (mob() && innerWidth < 480 ? CURTO[k] : NOME[k]) +
+    return '<button class="sg" type="button" data-k="' + k + '" aria-pressed="' + (k === dlv) + '" aria-label="' + NOME[k] + d + '">' + (innerWidth < 600 ? CURTO[k] : NOME[k]) +
       (st === 'won' ? '<span class="ck" aria-hidden="true">✓</span>' : st === 'lost' ? '<span class="xk" aria-hidden="true">✗</span>' : st === 'play' && k !== dlv ? '<span class="pk" aria-hidden="true"></span>' : '') + '</button>';
   }).join('');
   if (el._h !== h) { el._h = h; el.innerHTML = h; }
   el.setAttribute('aria-label', 'Nível');
-  $('#nav-dia').textContent = 'Diário #' + dayNum();
 }
 function depois() { rota(true); niveis(); ferramentas(); }
 function abrirDia(lv) { J.sair(); aberto = true; dlv = lv; L.set('dia-nivel', lv); J.abrirDia(lv, dayKey()); depois(); tocar(); }
@@ -180,6 +175,7 @@ function ir(v) {
   $$('.rl[data-v]').forEach((b) => { if (b.dataset.v === c) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   if (v === 'rec') recordes();
   if (v !== 'jogo') $('#main').scrollTop = 0;
+  const ini = $('#b-ini'), jg = v === 'jogo'; ini.innerHTML = jg ? IC.casa : IC.voltar; ini.title = jg ? 'Início' : 'Voltar ao jogo'; ini.setAttribute('aria-label', ini.title); $('#dseg').classList.toggle('some', !jg);
   if (antes !== v) aviso('');
   ferramentas(); tocar(); medir();
 }
@@ -210,26 +206,26 @@ function fimDoDia(ms) { niveis(); const k = dlv; setTimeout(() => { if (dlv === 
 /* ---------- Recordes ---------- */
 function recordes() {
   const r = J.recordes(), lista = (a) => '<ul class="rec">' + a.map((x) => '<li><div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>' + (x[2] === null ? '<span>' + (x[3] || '—') + '</span>' : '<b class="t">' + x[2] + '</b>') + '</li>').join('') + '</ul>';
-  $('#v-rec').innerHTML = '<div class="tit"><img src="arte/' + J.id + '.svg?v=20261223f" alt=""><div><h1>Recordes</h1><p class="sb">' + r.nota + ' Tudo fica guardado neste navegador e, se você entrar com o Google, também na sua conta.</p></div></div>' + lista(r.dia);
+  $('#v-rec').innerHTML = '<div class="tit"><img src="arte/' + J.id + '.svg?v=20261223g" alt=""><div><h1>Recordes</h1><p class="sb">' + r.nota + ' Tudo fica guardado neste navegador e, se você entrar com o Google, também na sua conta.</p></div></div>' + lista(r.dia);
 }
 function passos(a, fim) {
-  $('#v-como').innerHTML = '<div class="tit"><img src="arte/' + J.id + '.svg?v=20261223f" alt=""><div><h1>Como jogar</h1><p class="sb">' + a.length + ' passos, na ordem em que você usa.</p></div></div>' + a.map((s, i) => '<section class="gs"><div class="gi" aria-hidden="true">' + s[0] + '</div><div class="gt"><h2><span class="gn" aria-hidden="true">' + (i + 1) + '</span>' + s[1] + '</h2>' + [].concat(s[2]).map((p) => '<p>' + p + '</p>').join('') + '</div></section>').join('') + (fim ? '<p>' + fim + '</p>' : '');
+  $('#v-como').innerHTML = '<div class="tit"><img src="arte/' + J.id + '.svg?v=20261223g" alt=""><div><h1>Como jogar</h1><p class="sb">' + a.length + ' passos, na ordem em que você usa.</p></div></div>' + a.map((s, i) => '<section class="gs"><div class="gi" aria-hidden="true">' + s[0] + '</div><div class="gt"><h2><span class="gn" aria-hidden="true">' + (i + 1) + '</span>' + s[1] + '</h2>' + [].concat(s[2]).map((p) => '<p>' + p + '</p>').join('') + '</div></section>').join('') + (fim ? '<p>' + fim + '</p>' : '');
 }
 
 /* ---------- Tamanho do tabuleiro ----------
    O palco ocupa todo o espaço livre; o bloco é o maior que cabe, entre um mínimo confortável e 64 px, vezes a lupa.
-   J.grade() diz as colunas e linhas em blocos (a Frota soma .8 dos números) e a largura de um painel ao lado. */
+   J.grade() diz as colunas e linhas em blocos (a Frota soma .8 dos números). */
 let mT = 0;
 function medir() { cancelAnimationFrame(mT); mT = requestAnimationFrame(medirJa); }
 function medirJa() {
   if (!J || vista !== 'jogo') return;
   const g = J.grade(); if (!g) return;
-  const m = mob(), p = $('#palco'), pad = m ? 8 : 16, W = p.clientWidth - pad - (g.lado || 0), H = p.clientHeight - pad;
+  const m = mob(), p = $('#palco'), pad = m ? 8 : 16, W = p.clientWidth - pad, H = p.clientHeight - pad;
   if (W < 40) return;
   // Se couber inteiro com blocos razoáveis, cabe sem rolar; senão, blocos de tamanho confortável e o tabuleiro rola.
-  const livre = m ? 26 : 22, min = m ? 30 : 26, cabe = (gp) => Math.min((W - gp * Math.ceil(g.cols - 1)) / g.cols, m && !deitado() ? 99 : (H - gp * Math.ceil(g.lins - 1)) / g.lins);
+  const livre = deitado() ? 22 : m ? 26 : 22, min = m ? 30 : 26, cabe = (gp) => Math.min((W - gp * Math.ceil(g.cols - 1)) / g.cols, m && !deitado() ? 99 : (H - gp * Math.ceil(g.lins - 1)) / g.lins);
   let gp = 4, cs = cabe(4); if (cs < 34) { gp = 3; cs = cabe(3); }
-  if (m) { const t = Math.min(cs, (H - 4 * Math.ceil(g.lins - 1)) / g.lins); if (t >= 36) cs = t; } // no celular, encolhe um pouco se assim couber inteiro
+  if (m) { const t = Math.min(cs, (H - 4 * Math.ceil(g.lins - 1)) / g.lins); if (t >= 36 || t >= cs * .88) cs = t; } // no celular, encolhe um pouco se assim couber inteiro
   cs = Math.max(10, Math.floor((cs >= livre ? Math.min(64, cs) : min) * zoom));
   if (cs < 18) gp = 2; else if (zoom > 1 && cs >= 34) gp = 4;
   const b = $('#bd').style; b.setProperty('--cs', cs + 'px'); b.setProperty('--gp', gp + 'px');
@@ -267,24 +263,18 @@ function toqueLongo(bd) {
 
 /* ---------- Barra de ferramentas do celular ---------- */
 function montarFerramentas() {
-  const el = $('#mtb'), z = ['|', ['zout', 'Menor', IC.menor], ['zin', 'Maior', IC.maior]];
-  el.innerHTML = (J.barra || []).concat(z).map((x) => x === '|' ? '<i aria-hidden="true"></i>' : x[2] === null ? '<output data-id="' + x[0] + '"><b></b>' + x[1] + '</output>' : '<button type="button" data-id="' + x[0] + '"' + (x[3] ? ' data-t="1"' : '') + '>' + x[2] + '<span>' + x[1] + '</span></button>').join('');
-  el.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const id = b.dataset.id; if (id === 'zin') setZoom(zoom + .1); else if (id === 'zout') setZoom(zoom - .1); else J.ferramenta(id, !!b.dataset.t); ferramentas(); };
+  const el = $('#mtb');
+  el.innerHTML = (J.barra || []).map((x) => x === '|' ? '<i aria-hidden="true"></i>' : x[2] === null ? '<output data-id="' + x[0] + '"><b></b>' + x[1] + '</output>' : '<button type="button" data-id="' + x[0] + '"' + (x[3] ? ' data-t="1"' : '') + '>' + x[2] + '<span>' + x[1] + '</span></button>').join('');
+  el.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const id = b.dataset.id; J.ferramenta(id, !!b.dataset.t); ferramentas(); };
 }
 function ferramentas() {
   const el = $('#mtb'); el.hidden = vista !== 'jogo'; if (el.hidden || !J) return;
-  $$('button', el).forEach((b) => { const id = b.dataset.id; if (b.dataset.t) b.setAttribute('aria-pressed', String(id === J.mao)); b.disabled = id === 'zin' ? zoom >= 3 : id === 'zout' ? zoom <= .5 : !!(J.desligada && J.desligada(id)); });
+  $$('button', el).forEach((b) => { const id = b.dataset.id; if (b.dataset.t) b.setAttribute('aria-pressed', String(id === J.mao)); b.disabled = !!(J.desligada && J.desligada(id)); });
   $$('output', el).forEach((o) => { $('b', o).textContent = J.valor(o.dataset.id); });
 }
 
 /* ---------- Menu ---------- */
 function menu(abre) { const n = $('#nav'), b = $('#mb-m'); if (n.classList.contains('open') === abre) return; n.classList.toggle('open', abre); b.setAttribute('aria-expanded', String(abre)); }
-function recolher(x, grava) {
-  $('.app').classList.toggle('nm', x); const t = $('#nav-tg'); t.setAttribute('aria-expanded', String(!x)); $('span', t).textContent = x ? 'Expandir menu' : 'Recolher menu';
-  $$('.nav .rl').forEach((b) => { if (x) b.title = b.textContent.trim(); else b.removeAttribute('title'); });
-  if (grava) L.set('menu', x);
-}
-
 /* ---------- Onda de vitória: os blocos sobem do centro para fora ---------- */
 function onda(cells, cols) {
   if (calmo()) return; const lins = Math.ceil(cells.length / cols), k = Math.min(55, 900 / Math.hypot(lins / 2, cols / 2));
@@ -306,15 +296,15 @@ function ligar(jogo) {
   $('#dseg').onclick = (e) => { const b = e.target.closest('[data-k]'); if (b) { if (vista !== 'jogo') ir('dia'); if (b.dataset.k !== dlv) abrirDia(b.dataset.k); } };
   $('#z-out').onclick = () => setZoom(zoom - .1); $('#z-in').onclick = () => setZoom(zoom + .1); $('#z-v').onclick = () => setZoom(1);
   $('#dg-x').onclick = fecharJanela; $('#scrim').onclick = fecharJanela;
-  $('#nav-tg').onclick = () => recolher(!$('.app').classList.contains('nm'), true);
+  $('#b-ini').onclick = (e) => { if (vista !== 'jogo') { e.preventDefault(); ir('dia'); } };
   $('#mb-m').onclick = (e) => { e.stopPropagation(); menu(!$('#nav').classList.contains('open')); };
   document.addEventListener('click', (e) => { if (!e.target.closest('#nav')) menu(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (janelaAberta()) { e.preventDefault(); fecharJanela(); } else menu(false); } });
+  const rosto = $('#face'); if (matchMedia('(hover:hover)').matches) { rosto.onpointerenter = () => rosto.classList.add('viva'); rosto.onpointerleave = () => rosto.classList.remove('viva'); }
   $('#face').onclick = () => {
     if (J.ocupado && J.ocupado()) return;
     if (J.acabou()) resultado(); else aviso('Um ' + J.obj + ' novo por dia em cada nível.');
   };
-  const nm = L.get('menu'); recolher(typeof nm === 'boolean' ? nm : innerWidth < 1500, false);
   passos(J.passos, J.passosFim);
   const r = rota(), dl = L.get('dia-nivel'); dlv = r || (NOME[dl] ? dl : 'medio');
   setZoom(typeof z === 'number' && z >= .5 && z <= 3 ? z : 1);
@@ -326,7 +316,7 @@ function ligar(jogo) {
   document.addEventListener('visibilitychange', () => { tocar(); J.salvar(); if (!document.hidden) virada(); });
   addEventListener('pagehide', () => J.salvar());
   setInterval(virada, 20000);
-  if (!L.get('visto')) { L.set('visto', 1); if (!J.andando()) { aviso(J.dica[mob() ? 1 : 0], 9000); $('#toast').dataset.dica = 1; } }
+  if (!L.get('visto')) { L.set('visto', 1); if (!J.andando()) { aviso(J.dica[mob() ? 1 : 0], 6000); $('#toast').dataset.dica = 1; } }
   // A dica sai da frente na primeira jogada.
   $('#bd').addEventListener('pointerdown', () => { if ($('#toast').dataset.dica) aviso(''); });
 }
@@ -337,6 +327,6 @@ function virada() {
   if (J.diaDe() !== k && !J.andando() && !janelaAberta()) abrirDia(dlv);
 }
 
-return { SITE, ORD, NOME, CURTO, JOGOS, IC, ONDA, SUB, MINA, FLAG, SIMBOLOS, SONAR, $, $$, mob, deitado, calmo, dd2, dayKey, dayNum, dayLabel, dayLong, prevKey, falta, fmt, sorteio, loja, sequencia, aviso, janela, fecharJanela, janelaAberta, compartilhar, casca, ligar, led, sonar, niveis, resultado, fimDoDia, ferramentas, medir, onda, seta, toque: () => dedo !== 'mouse',
+return { SITE, ORD, NOME, CURTO, JOGOS, IC, ONDA, SUB, MINA, FLAG, SIMBOLOS, $, $$, mob, deitado, calmo, dd2, dayKey, dayNum, dayLabel, dayLong, prevKey, falta, fmt, sorteio, loja, sequencia, aviso, janela, fecharJanela, janelaAberta, compartilhar, casca, ligar, led, sonar, niveis, resultado, fimDoDia, ferramentas, medir, onda, seta, toque: () => dedo !== 'mouse',
   get dlv() { return dlv; }, get vista() { return vista; } };
 })();

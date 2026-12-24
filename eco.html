@@ -9,7 +9,7 @@
 <meta property="og:title" content="Eco · Jogos Fácil"><meta property="og:description" content="Caça a submarinos por pulsos de sonar: cada pulso mostra a distância até o submarino mais próximo. Um mar novo por dia, em quatro níveis."><meta property="og:type" content="website"><meta property="og:image" content="https://brunodecastrosilva.github.io/jogos-facil/icone-512.png">
 <meta name="theme-color" content="#0E0D11">
 <link rel="preload" href="fontes/dm.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="comum.css?v=20261223f">
+<link rel="stylesheet" href="comum.css?v=20261223g">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="icon" href="icone-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -20,12 +20,12 @@
 .rg{background:#3D3C33}.k.rg{background:#F1FA8C;box-shadow:inset 0 calc(var(--sb)*-1) 0 #BFC75F}
 .an{display:grid;grid-template-columns:repeat(5,24px);gap:2px}.an span{height:24px;border-radius:4px;font:700 13px/24px var(--num);text-align:center}
 </style>
-<script src="comum.js?v=20261223f"></script>
+<script src="comum.js?v=20261223g"></script>
 </head>
 <body>
 <script>
 'use strict';
-const { $ } = JF, L = JF.casca({ id: 'eco', leds: ['Submarinos', 'Pulsos'] });
+const { $ } = JF, L = JF.casca({ id: 'eco', leds: ['Submarinos a achar', 'Pulsos usados'], icones: ['<svg viewBox="0 0 40 40" aria-hidden="true"><use href="#jf-sub"/></svg>', '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg>'], arte: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><clipPath id="Gc"><circle cx="60" cy="60" r="58"/></clipPath><g clip-path="url(#Gc)"><path fill="#0E3840" d="M0 0h120v120H0z"/><circle cx="60" cy="60" r="49" fill="#14474F" /><circle cx="60" cy="60" r="36" fill="#1C5B64" /><path fill="#072A30" d="M0 98C16 92 30 102 48 97S96 92 120 100V120H0Z" /><circle cx="100" cy="28" r="3" fill="#5FA6AE" /><circle cx="92" cy="18" r="1.9" fill="#5FA6AE" /><circle cx="106" cy="40" r="1.6" fill="#5FA6AE" /></g><g class="px"><g class="cd"><path fill="#7D5CC0" d="M90 60 110 44C106 56 106 70 110 84L90 72Z" /><path fill="#5E419A" d="M90 65H107C107 72 108 78 110 84L90 72Z" /></g><path fill="#7D5CC0" d="M50 34C54 20 68 18 78 24 72 28 72 34 74 40Z" /><path fill="#6B4FA8" d="M14 64C14 42 34 30 56 32 80 34 92 48 94 60 92 80 74 94 52 94 30 94 14 84 14 64Z" /><clipPath id="j1"><path d="M14 64C14 42 34 30 56 32 80 34 92 48 94 60 92 80 74 94 52 94 30 94 14 84 14 64Z"/></clipPath><g clip-path="url(#j1)"><path fill="#4C3480" d="M10 72C40 84 74 80 100 66V100H10Z" /><circle cx="76" cy="48" r="3.4" fill="#8465C6" /><circle cx="84" cy="57" r="2.2" fill="#8465C6" /><circle cx="68" cy="42" r="2.2" fill="#8465C6" /></g><g class="bc"><path fill="#191A21" d="M12 66C24 58 50 58 64 66 66 82 52 91 38 90 22 88 12 80 12 66Z" /><path fill="#F8F8F2" d="M13 65 17 77 22.4 62.6 28 77.4 33.6 61 39.4 77 45 61.2 50.6 76 56 63 60 72 63.4 65.6C50 57.6 24 57.6 13 65Z" /><path fill="#C6C8DC" d="M17.6 81 21.4 73.4 26 86ZM29 88 33 77.6 37.6 89.6ZM41 89.4 45.4 78.4 49.4 87.8ZM52.4 86 55.6 76.6 59.4 81Z" /></g><circle cx="46" cy="47" r="10" fill="#F1FA8C" /><circle cx="48" cy="48.4" r="4.8" fill="#191A21" /><circle cx="46.4" cy="46.4" r="1.8" fill="#F8F8F2" /><path fill="#4C3480" d="M35.6 45C38 35.6 53 34.6 56.6 44 50 41 42 41.4 35.6 45Z" /><path fill="#8465C6" d="M66 74C74 72 82 78 80 88 72 90 66 84 64 80Z" /><g class="on"><circle cx="21" cy="28" r="14" fill="none" stroke="#50FA7B" stroke-width="2.5" opacity="0"/><circle cx="21" cy="28" r="14" fill="none" stroke="#50FA7B" stroke-width="2.5" opacity="0"/></g><path fill="none" stroke="#7D5CC0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M56 33C52 12 30 8 22 22" /><circle cx="21" cy="28" r="15" fill="#50FA7B" fill-opacity=".22" class="lz"/><circle cx="21" cy="28" r="9.5" fill="#50FA7B" fill-opacity=".45"/><circle cx="21" cy="28" r="6.6" fill="#D6FFE0" /></g></svg>' });
 const TENTATIVAS = 2000, AFASTA = 3; // sempre há pelo menos 2 blocos de mar entre dois submarinos
 
 const LV = {
@@ -67,7 +67,7 @@ function vencer() {
   const p = G.pings.length;
   const s = st(G.lv), k = G.daily;
   if (!s.hist[k]) { s.hist[k] = { n: p }; s.played++; s.sum += p; s.streak = s.lastWin === JF.prevKey(k) ? s.streak + 1 : 1; s.lastWin = k; s.max = Math.max(s.max || 0, s.streak); if (s.best == null || p < s.best) s.best = p; L.set('diario-' + G.lv, s); }
-  JF.aviso('Todos achados com ' + plural(p, 'pulso', 'pulsos') + '!'); JF.fimDoDia(1500);
+  JF.fimDoDia(1500);
 }
 
 /* ---------- desenho ---------- */
@@ -138,7 +138,7 @@ const jogo = {
   }
 };
 
-Object.assign(jogo, { id: 'eco', dica: ['Clique', 'Toque'].map((v) => v + ' num bloco para mandar um pulso: o número é a distância até o submarino mais próximo. Veja mais em “Como jogar”.'),
+Object.assign(jogo, { id: 'eco', dica: ['Clique', 'Toque'].map((v) => v + ' num bloco: o número é a distância até o submarino'),
   barra: [['ping', 'Pulso', PULSO, 1], ['mark', 'Suspeita', SUSPEITA, 1]], ferramenta(id) { jogo.mao = id; } });
 // Cada pulso: [bloco, distância, 1 se acertou].
 const pulso = (i) => G.pings.find((p) => p[0] === i), achado = (i) => { const p = pulso(i); return !!p; };
@@ -185,6 +185,6 @@ function desenhar() {
 }
 JF.ligar(jogo);
 </script>
-<script type="module" src="conta.js?v=20261223f"></script>
+<script type="module" src="conta.js?v=20261223g"></script>
 </body>
 </html>

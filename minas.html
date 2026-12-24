@@ -9,7 +9,7 @@
 <meta property="og:title" content="Minas Fácil · Jogos Fácil"><meta property="og:description" content="Campo minado sem chute: abra os blocos, marque bandeiras e delimite áreas com bombas. Um campo novo por dia, em quatro níveis."><meta property="og:type" content="website"><meta property="og:image" content="https://brunodecastrosilva.github.io/jogos-facil/icone-512.png">
 <meta name="theme-color" content="#0E0D11">
 <link rel="preload" href="fontes/dm.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="comum.css?v=20261223f">
+<link rel="stylesheet" href="comum.css?v=20261223g">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="icon" href="icone-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -54,14 +54,14 @@
 @keyframes core{0%{transform:translate(-50%,-50%) scale(.08);opacity:1}35%{opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
 @keyframes rg{0%{transform:translate(-50%,-50%) scale(0);opacity:1}65%{opacity:.85}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}@keyframes fz{0%{opacity:.32}100%{opacity:0}}
 .gi .w{--cs:40px;flex:none}.gi .g3{--cs:34px;display:grid;grid-template-columns:repeat(3,auto)}.gi .g4{--cs:36px;display:grid;grid-template-columns:repeat(4,auto)}.gi .g3 .w,.gi .g4 .w{--cs:inherit}
-.gi .face{width:68px;height:68px}
+
 </style>
-<script src="comum.js?v=20261223f"></script>
+<script src="comum.js?v=20261223g"></script>
 </head>
 <body>
 <script>
 'use strict';
-const { $ } = JF, L = JF.casca({ id: 'minas', leds: ['Bombas', 'Tempo'] });
+const { $ } = JF, L = JF.casca({ id: 'minas', leds: ['Bombas sem bandeira', 'Tempo'], icones: ['<svg viewBox="0 0 40 40" aria-hidden="true"><use href="#jf-mina"/></svg>', JF.IC.relogio], arte: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><clipPath id="Bc"><circle cx="60" cy="60" r="58"/></clipPath><g clip-path="url(#Bc)"><path fill="#1F8F75" d="M0 0h120v120H0z"/><circle cx="60" cy="60" r="49" fill="#2FA98C" /><circle cx="60" cy="60" r="36" fill="#45C4A4" /><path fill="#146B58" d="M0 92C20 84 34 96 52 90S100 86 120 94V120H0Z" /><g class="bo"><circle cx="16" cy="28" r="3.8" fill="#BFF5E6" /><circle cx="25" cy="17" r="2.2" fill="#BFF5E6" /><circle cx="12" cy="42" r="1.8" fill="#BFF5E6" /></g></g><g class="cap"><g clip-path="url(#Bc)"><path fill="#B9722F" d="M24 92C30 84 90 84 96 92L108 122H12Z" /><path fill="#94541C" d="M60 86C76 86 92 87 96 92L108 122H60Z" /><circle cx="32" cy="99" r="2.6" fill="#FFE0AE" /><circle cx="46" cy="99" r="2.6" fill="#FFE0AE" /><circle cx="74" cy="99" r="2.6" fill="#FFE0AE" /><circle cx="88" cy="99" r="2.6" fill="#FFE0AE" /></g><path fill="#94541C" d="M12 48h14v22H12z" /><path fill="#7A4313" d="M94 48h14v22H94z" /><path fill="#FFC57A" d="M8 52h6v14H8zM106 52h6v14h-6z" /><path fill="#FFB86C" d="M60 18C84 18 98 34 98 56 98 74 90 84 82 90H38C30 84 22 74 22 56 22 34 36 18 60 18Z" /><clipPath id="e1"><path d="M60 18C84 18 98 34 98 56 98 74 90 84 82 90H38C30 84 22 74 22 56 22 34 36 18 60 18Z"/></clipPath><path clip-path="url(#e1)" fill="#E8934A" d="M60 10h50v90H60z"/><path fill="none" stroke="#FFDDB0" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" d="M33 42C37 33 44 27 52 25" /><path fill="#94541C" d="M50 12h20v8H50z" /><circle cx="60" cy="57" r="27.5" fill="#94541C" /><circle cx="60" cy="57" r="22.5" fill="#17405A" /><clipPath id="e2"><circle cx="60" cy="57" r="22.5" fill="#000" /></clipPath><path clip-path="url(#e2)" fill="#0C2A3D" fill-opacity="0.8" d="M60 -10h90v150h-90z"/><circle cx="83.1" cy="66.5" r="1.9" fill="#FFE0AE" /><circle cx="69.6" cy="80.1" r="1.9" fill="#FFE0AE" /><circle cx="50.5" cy="80.1" r="1.9" fill="#FFE0AE" /><circle cx="36.9" cy="66.6" r="1.9" fill="#FFE0AE" /><circle cx="36.9" cy="47.5" r="1.9" fill="#FFE0AE" /><circle cx="50.4" cy="33.9" r="1.9" fill="#FFE0AE" /><circle cx="69.5" cy="33.9" r="1.9" fill="#FFE0AE" /><circle cx="83.1" cy="47.4" r="1.9" fill="#FFE0AE" /><g class="cr"><path fill="#F8F8F2" d="M60 38.5C71 38.5 77 45.5 77 54.5 77 60.5 74.4 64 71 66V73.5H49V66C45.6 64 43 60.5 43 54.5 43 45.5 49 38.5 60 38.5Z" /><clipPath id="e3"><path d="M60 38.5C71 38.5 77 45.5 77 54.5 77 60.5 74.4 64 71 66V73.5H49V66C45.6 64 43 60.5 43 54.5 43 45.5 49 38.5 60 38.5Z"/></clipPath><path clip-path="url(#e3)" fill="#C6C8DC" d="M60 30h30v50H60z"/><circle cx="52" cy="56" r="5.6" fill="#191A21" /><circle cx="68" cy="56" r="5.6" fill="#191A21" /><g class="ol"><circle cx="52.6" cy="56.6" r="1.9" fill="#FF5555" /><circle cx="68.6" cy="56.6" r="1.9" fill="#FF5555" /></g><path fill="#191A21" d="M60 60 62.8 65H57.2Z" /><path fill="none" stroke="#191A21" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M54.6 69v4.5M60 69v4.5M65.4 69v4.5" /></g><path fill="none" stroke="#F8F8F2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M43 48C46 42 50 39 54 37.4" stroke-opacity=".55"/></g></svg>' });
 const DIA_LV = { facil: [9, 9, 10], medio: [16, 16, 40], dificil: [16, 30, 99], expert: [20, 40, 200] };
 const { MINA, FLAG } = JF;
 const bd = $('#bd'), bombas = (n) => n + (n === 1 ? ' bomba' : ' bombas'), blocos = (n) => n + (n === 1 ? ' bloco' : ' blocos');
@@ -382,12 +382,12 @@ class Campo {
   reveal(list, origin) {
     const g = this.g; let max = 0;
     const hit = list.filter((i) => !g.open[i] && g.mark[i] !== 1 && g.mine[i]);
-    if (hit.length) { const t = this.lose(hit[0]); this.recEnd(false); const w = Math.max(t + 700, g.endAt); this.settle(w + 300); clearTimeout(this.et); this.et = setTimeout(() => { if (this.g === g) { this.msg = 'A bomba explodiu.'; this.showMines(); JF.fimDoDia(1200); } }, w); return; }
+    if (hit.length) { const t = this.lose(hit[0]); this.recEnd(false); const w = Math.max(t + 700, g.endAt); this.settle(w + 300); clearTimeout(this.et); this.et = setTimeout(() => { if (this.g === g) { this.msg = ''; this.showMines(); JF.fimDoDia(1200); } }, w); return; }
     list.forEach((i) => { max = Math.max(max, this.flood(i, origin)); });
     if (g.nOpen === g.n - g.m) {
       g.status = 'won'; clearInterval(this.tm); this.recEnd(true);
       for (let j = 0; j < g.n; j++) if (g.mine[j]) g.mark[j] = 1;
-      g.wave = true; this.sel = []; this.edit = 0; max += (g.r + g.c) * 30; clearTimeout(this.et); this.et = setTimeout(() => { if (this.g === g) { this.msg = 'Campo limpo em ' + Math.floor(g.time / 60) + ':' + String(g.time % 60).padStart(2, '0') + '.'; this.forceUpdate(); JF.fimDoDia(1000); } }, max + 500);
+      g.wave = true; this.sel = []; this.edit = 0; max += (g.r + g.c) * 30; clearTimeout(this.et); this.et = setTimeout(() => { if (this.g === g) { this.msg = ''; this.forceUpdate(); JF.fimDoDia(1000); } }, max + 500);
     }
     this.settle(max + 900);
   }
@@ -497,7 +497,7 @@ class Campo {
       }
     }
     this.realcar(this.sobre); this.explosao();
-    const falta = g.m - g.mark.filter((x) => x === 1).length; JF.led('a', falta < 0 ? '-' + JF.dd2(Math.min(99, -falta)) : String(falta).padStart(3, '0'), 'Bombas sem bandeira: ' + falta);
+    const falta = g.m - g.mark.filter((x) => x === 1).length; JF.led('a', String(falta), 'Bombas sem bandeira: ' + falta);
     JF.sonar(won ? 'won' : lost ? 'lost' : g.status === 'play' ? '' : 'idle'); this.relogio();
     if (this.msg) { JF.aviso(this.msg); this.msg = ''; }
     if (g.status !== this.stAntes) { this.stAntes = g.status; JF.niveis(); }
@@ -538,7 +538,7 @@ bd.addEventListener('keydown', (e) => {
 const aberto = () => { T.montar(); T.stAntes = T.g.status; T.desenhar(); JF.medir(); T.retomar(); };
 const jogo = {
   id: 'minas', obj: 'campo', mao: 'open',
-  dica: ['Clique num bloco para abrir e use o botão direito para pôr bandeira. Veja mais em “Como jogar”.', 'Toque num bloco para abrir e segure o dedo para pôr bandeira. Veja mais em “Como jogar”.'],
+  dica: ['Clique abre, botão direito põe bandeira', 'Toque abre, segurar põe bandeira'],
   sobre: (k) => { const d = DIA_LV[k]; return d[0] + ' × ' + d[1] + ' com ' + bombas(d[2]) + '.'; },
   acabou: () => T.over(), andando: () => T.g.status === 'play' && (T.g.nOpen > 0 || T.g.t0 > 0), diaDe: () => T.g && T.g.daily,
   sair() { if (T.g) T.trocar(); }, salvar: () => T.salvar(), pausar: () => T.pausar(), retomar: () => T.retomar(),
@@ -561,23 +561,23 @@ const jogo = {
 };
 {
   const w = (c, d, x, p) => '<div class="w' + (p || '') + '"><span class="c ' + c + '">' + (d || '') + '</span>' + (x || '') + '</div>', ar = (c) => '<span class="ar ' + c + '"></span>', bg = (n) => '<span class="bdg p0">' + n + '</span>', k = w('k'), fl = '<span class="fl">' + FLAG + '</span>';
-  const area = (n) => '<div class="g3">' + w('k au1', '', ar('t l tl') + bg(n)) + w('k au1', '', ar('t r tr')) + k + w('k au1', '', ar('b l bl')) + w('k au1', '', ar('b r br')) + k + '</div>', mini = (c) => '<span class="face ' + c + '">' + JF.SONAR + '</span>';
+  const area = (n) => '<div class="g3">' + w('k au1', '', ar('t l tl') + bg(n)) + w('k au1', '', ar('t r tr')) + k + w('k au1', '', ar('b l bl')) + w('k au1', '', ar('b r br')) + k + '</div>', mini = (c) => '<img src="arte/' + (c === 'won' ? 'feliz' : 'caveira') + '.svg" alt="" width="68" height="68">';
   jogo.passos = [
     [k + w('o n1', 1) + w('o m', MINA), 'Objetivo', ['Abra todos os blocos que não escondem bomba. Abrir uma bomba encerra a partida.', 'Nos quatro níveis, todo campo se resolve sem chute.']],
     [k + w('k pr') + w('o'), 'Abrir um bloco', ['Clique (ou toque) num bloco fechado. O primeiro clique sempre cai num bloco vazio e abre uma região.', 'Todo bloco vazio abre os vizinhos sozinho, em onda.', 'Pelo teclado: as setas andam pelo campo e <kbd>Enter</kbd> abre o bloco.']],
     ['<div class="g4">' + [1, 2, 3, 4, 5, 6, 7, 8].map((n) => w('o n' + n, n)).join('') + '</div>', 'Ler os números', 'O número diz quantas bombas há nos oito blocos em volta. Cada número tem a sua cor.'],
-    [w('k', fl) + w('k', '?') + k, 'Marcar bandeira e dúvida', ['Clique com o botão direito num bloco fechado. No celular, segure o dedo no bloco ou escolha Bandeira na barra de baixo.', 'O primeiro clique põe bandeira, o segundo põe dúvida, o terceiro limpa. Bloco com bandeira não abre.', 'Pelo teclado: leve o foco ao bloco e aperte <kbd>F</kbd>.']],
+    [w('k', fl) + w('k', '?') + k, 'Marcar bandeira e dúvida', ['Clique com o botão direito num bloco fechado. No celular, segure o dedo no bloco ou escolha Bandeira embaixo do campo.', 'O primeiro clique põe bandeira, o segundo põe dúvida, o terceiro limpa. Bloco com bandeira não abre.', 'Pelo teclado: leve o foco ao bloco e aperte <kbd>F</kbd>.']],
     ['<div class="g3">' + w('k hlS').repeat(4) + w('o n2', 2) + w('k hlS').repeat(4) + '</div>', 'Clicar num número', 'Clique num número aberto: os vizinhos pulsam. Se as bandeiras em volta já somam o número, os outros vizinhos abrem.'],
-    [area(1), 'Delimitar uma área', ['Segure o botão direito e arraste sobre os blocos fechados. Ao soltar, nasce uma área laranja com 1 bomba.', 'Sem arrastar: <kbd>Shift</kbd> + clique em cada bloco. No celular, escolha Área na barra de baixo e toque nos blocos.', 'A área é uma anotação sua: não abre nem trava blocos.']],
+    [area(1), 'Delimitar uma área', ['Segure o botão direito e arraste sobre os blocos fechados. Ao soltar, nasce uma área laranja com 1 bomba.', 'Sem arrastar: <kbd>Shift</kbd> + clique em cada bloco. No celular, escolha Área embaixo do campo e toque nos blocos.', 'A área é uma anotação sua: não abre nem trava blocos.']],
     [area(2), 'Dizer quantas bombas a área tem', ['Clique no número da área para somar uma bomba. Botão direito (ou segurar o dedo) subtrai uma. Subtrair de 1 remove a área.', 'Com tantas bombas quantos blocos, a área fica vermelha e o número ganha um “=”. Mais uma bomba a dissolve.']],
     ['<div class="g4">' + w('k au1', '', ar('t l tl') + bg(2)) + w('k au2', '', ar('t r tr') + ar('t b l tl bl') + bg(1)) + w('k au1', '', ar('t b')) + w('k au1', '', ar('t r b tr br')) + w('k au1', '', ar('b l bl')) + w('k au1', '', ar('r b br')) + k + k + '</div>', 'Ler as áreas', ['Onde duas áreas se cruzam, a cor fica mais forte. Passe o ponteiro num bloco para acender a área dele.', 'A área se dissolve quando as bombas dela já têm bandeira. Antes de sumir, ela pulsa duas vezes em vermelho.']],
-    [mini('won') + mini('lost'), 'Fim da partida', ['O sonar mostra o resultado: o morcego comemora a vitória, e a caveira avisa a derrota. Na derrota, depois da onda, aparecem as bombas e as bandeiras erradas.', 'Clique nele para ver o seu resultado de novo.', 'Se fechar a página no meio, o jogo continua de onde parou.']],
+    [mini('won') + mini('lost'), 'Fim da partida', ['O personagem no alto mostra o resultado: o morcego comemora a vitória, e a caveira avisa a derrota. Na derrota, depois da onda, aparecem as bombas e as bandeiras erradas.', 'Clique nele para ver o seu resultado de novo.', 'Se fechar a página no meio, o jogo continua de onde parou.']],
     ['<div class="seg" style="width:100%"><span class="sg" style="display:grid;place-items:center">Fácil</span><span class="sg" style="display:grid;place-items:center;background:var(--seg-on);color:var(--ink)">Médio</span></div>', 'Escolher o nível', ['Use a barra de níveis no alto. Cada nível tem o seu campo do dia.', JF.ORD.map((n) => JF.NOME[n] + ': ' + jogo.sobre(n)).join('<br>')]],
     ['<span class="led">#1</span>', 'Jogar o Diário', ['Todo dia tem um campo novo em cada um dos quatro níveis, igual para todo mundo. É uma tentativa por dia.', 'Ele já começa com uma região aberta. O tempo só corre a partir da sua primeira jogada e para quando você sai da tela.', 'Vencer em dias seguidos aumenta a sequência. O campo muda à meia-noite.']]
   ];
 }
 JF.ligar(jogo);
 </script>
-<script type="module" src="conta.js?v=20261223f"></script>
+<script type="module" src="conta.js?v=20261223g"></script>
 </body>
 </html>
