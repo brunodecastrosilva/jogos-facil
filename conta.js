@@ -1,7 +1,7 @@
 /* Jogos Fácil — conta Google e sincronização dos resultados entre aparelhos.
    Usa Firebase Authentication (Google) e Firestore: um documento por pessoa em users/{uid}.
    Sincroniza só os resultados: Diário de cada nível (histórico, sequência, melhor marca),
-   recordes do Modo livre e o Diário de hoje em andamento. Zoom, menu e nível escolhido
+   e o Diário de hoje em andamento. Zoom, menu e nível escolhido
    continuam de cada aparelho. */
 
 const CFG = {
@@ -14,7 +14,7 @@ const CFG = {
 };
 const SDK = 'https://www.gstatic.com/firebasejs/11.0.2/';
 const LV = '(facil|medio|dificil|expert)';
-// O Eco 2 saiu do site; o prefixo eco2 continua aqui só para não apagar da conta o que já foi jogado.
+// O Eco 2 e o Modo livre saíram do site; eco2 e recordes continuam aqui só para não apagar da conta o que já foi jogado.
 const SYNC = new RegExp('^(minas-facil|frota-facil|eco|eco2):(diario-' + LV + '|recordes|dia-' + LV + ')$');
 const MT_KEY = 'jogos-facil:sync-mt';
 

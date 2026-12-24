@@ -9,7 +9,7 @@
 <meta property="og:title" content="Eco · Jogos Fácil"><meta property="og:description" content="Caça a submarinos por pulsos de sonar: cada pulso mostra a distância até o submarino mais próximo. Um mar novo por dia, em quatro níveis."><meta property="og:type" content="website"><meta property="og:image" content="https://brunodecastrosilva.github.io/jogos-facil/icone-512.png">
 <meta name="theme-color" content="#0E0D11">
 <link rel="preload" href="fontes/dm.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="comum.css?v=20261223e">
+<link rel="stylesheet" href="comum.css?v=20261223f">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="icon" href="icone-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -20,7 +20,7 @@
 .rg{background:#3D3C33}.k.rg{background:#F1FA8C;box-shadow:inset 0 calc(var(--sb)*-1) 0 #BFC75F}
 .an{display:grid;grid-template-columns:repeat(5,24px);gap:2px}.an span{height:24px;border-radius:4px;font:700 13px/24px var(--num);text-align:center}
 </style>
-<script src="comum.js?v=20261223e"></script>
+<script src="comum.js?v=20261223f"></script>
 </head>
 <body>
 <script>
@@ -53,7 +53,7 @@ const ok = (v, lv) => v && LV[v.lv] && (!lv || v.lv === lv) && v.n === LV[v.lv].
 function salvar() {
   if (!G) return;
   const o = { lv: G.lv, n: G.n, h: G.h, subs: G.subs, pings: G.pings, marks: G.marks, done: G.done };
-  if (G.daily) L.set('dia-' + G.lv, Object.assign(o, { key: G.daily })); else L.set('jogo', G.done ? null : o);
+  L.set('dia-' + G.lv, Object.assign(o, { key: G.daily }));
 }
 function entrar(g) { G = g; cur = 0; hov = -1; montar(); desenhar(); JF.medir(); }
 const st = (lv) => { const v = L.get('diario-' + lv); return v && v.hist ? v : { played: 0, sum: 0, best: null, streak: 0, max: 0, lastWin: '', hist: {} }; };
@@ -65,14 +65,9 @@ function mark(i) {
 function vencer() {
   G.done = true; desenhar(); JF.onda(cells, G.n); salvar();
   const p = G.pings.length;
-  if (G.daily) {
-    const s = st(G.lv), k = G.daily;
-    if (!s.hist[k]) { s.hist[k] = { n: p }; s.played++; s.sum += p; s.streak = s.lastWin === JF.prevKey(k) ? s.streak + 1 : 1; s.lastWin = k; s.max = Math.max(s.max || 0, s.streak); if (s.best == null || p < s.best) s.best = p; L.set('diario-' + G.lv, s); }
-    JF.aviso('Todos achados com ' + plural(p, 'pulso', 'pulsos') + '!'); JF.fimDoDia(1500);
-  } else {
-    const r = L.get('recordes') || {}, novo = !r[G.lv] || p < r[G.lv]; if (novo) { r[G.lv] = p; L.set('recordes', r); }
-    JF.aviso('Todos achados com ' + plural(p, 'pulso', 'pulsos') + '.' + (novo ? ' Novo recorde!' : '') + ' ' + (JF.mob() ? 'Toque' : 'Clique') + ' no sonar para outro mar.', 6000);
-  }
+  const s = st(G.lv), k = G.daily;
+  if (!s.hist[k]) { s.hist[k] = { n: p }; s.played++; s.sum += p; s.streak = s.lastWin === JF.prevKey(k) ? s.streak + 1 : 1; s.lastWin = k; s.max = Math.max(s.max || 0, s.streak); if (s.best == null || p < s.best) s.best = p; L.set('diario-' + G.lv, s); }
+  JF.aviso('Todos achados com ' + plural(p, 'pulso', 'pulsos') + '!'); JF.fimDoDia(1500);
 }
 
 /* ---------- desenho ---------- */
@@ -124,15 +119,12 @@ const LOSANGO = '<i class="mk" aria-hidden="true"></i>';
 const PULSO = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg>';
 const SUSPEITA = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" transform="rotate(45 12 12)" fill="#FFB86C" stroke="none"/></svg>';
 const jogo = {
-  obj: 'mar', garantia: 'Quanto menos pulsos, melhor.', mao: 'ping',
+  obj: 'mar', mao: 'ping',
   sobre: (k) => LV[k].w + ' × ' + LV[k].h + ' com ' + LV[k].s + ' submarinos.',
-  nivelLivre: () => (G && !G.daily ? G.lv : L.get('nivel') || ''),
   acabou: () => !!G && G.done, andando: () => !!G && !G.done && G.pings.length > 0, diaDe: () => G && G.daily,
   sair: salvar, salvar, pausar() {}, retomar() {},
   situacao(lv, key) { const v = L.get('dia-' + lv); return v && v.key === key ? (v.done ? 'won' : v.pings && v.pings.length ? 'play' : '') : ''; },
   abrirDia(lv, key) { const v = L.get('dia-' + lv), g = ok(v, lv) && v.key === key ? v : make(lv, JF.sorteio(jogo.id + '|' + key + '|' + lv)); g.daily = key; entrar(g); },
-  abrirLivre() { const v = L.get('jogo'); if (ok(v)) entrar(v); else jogo.novoLivre(null); },
-  novoLivre(lv) { lv = lv || jogo.nivelLivre(); if (!LV[lv]) lv = 'medio'; L.set('nivel', lv); entrar(make(lv, Math.random)); salvar(); },
   grade: () => (G ? { cols: tp ? G.h : G.n, lins: tp ? G.n : G.h } : null),
   virou() { if (G) { montar(); desenhar(); } },
   resultado() {
@@ -141,10 +133,8 @@ const jogo = {
       quadros: [[s.played, 'Jogados'], [s.played ? (s.sum / s.played).toFixed(1).replace('.', ',') : '—', 'Média de pulsos'], [JF.sequencia(s), 'Sequência'], [s.best == null ? '—' : s.best, 'Melhor']] };
   },
   recordes() {
-    const r = L.get('recordes') || {};
     return { nota: 'Menos pulsos é melhor.',
-      dia: JF.ORD.map((k) => { const s = st(k); return [JF.NOME[k], s.played ? plural(s.played, 'jogo', 'jogos') + ', média ' + (s.sum / s.played).toFixed(1).replace('.', ',') + ', sequência ' + JF.sequencia(s) + ' (melhor ' + (s.max || 0) + ')' : 'Ainda não jogado', s.best == null ? null : s.best]; }),
-      livre: JF.ORD.map((k) => [JF.NOME[k], LV[k].w + ' × ' + LV[k].h + ', ' + LV[k].s + ' submarinos', r[k] || null, 'Ainda sem recorde']) };
+      dia: JF.ORD.map((k) => { const s = st(k); return [JF.NOME[k], s.played ? plural(s.played, 'jogo', 'jogos') + ', média ' + (s.sum / s.played).toFixed(1).replace('.', ',') + ', sequência ' + JF.sequencia(s) + ' (melhor ' + (s.max || 0) + ')' : 'Ainda não jogado', s.best == null ? null : s.best]; }) };
   }
 };
 
@@ -195,6 +185,6 @@ function desenhar() {
 }
 JF.ligar(jogo);
 </script>
-<script type="module" src="conta.js?v=20261223e"></script>
+<script type="module" src="conta.js?v=20261223f"></script>
 </body>
 </html>

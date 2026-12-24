@@ -9,7 +9,7 @@
 <meta property="og:title" content="Frota Fácil · Jogos Fácil"><meta property="og:description" content="Batalha naval solitária: deduza onde está a frota pelos números de cada linha e coluna. Um tabuleiro novo por dia, em quatro níveis, sempre sem chute."><meta property="og:type" content="website"><meta property="og:image" content="https://brunodecastrosilva.github.io/jogos-facil/icone-512.png">
 <meta name="theme-color" content="#0E0D11">
 <link rel="preload" href="fontes/dm.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="comum.css?v=20261223e">
+<link rel="stylesheet" href="comum.css?v=20261223f">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="icon" href="icone-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -53,7 +53,7 @@
 .deit .pe{position:absolute;left:0;bottom:4px;width:84px;flex-direction:column}.deit .pe .btn{width:84px;font-size:12px;padding:4px}.deit .pe p{font-size:11px;text-align:center}
 .gi .cl{width:32px;height:40px;font-size:20px;flex:none}.gi .pill{--l:1;width:22px;height:13px}.gi .tg i{height:6px}
 </style>
-<script src="comum.js?v=20261223e"></script>
+<script src="comum.js?v=20261223f"></script>
 </head>
 <body>
 <script>
@@ -266,8 +266,8 @@ function engine(){
 /*ENGINE-END*/
 const TAM = { facil: ['8 × 8, 9 navios', 'Resolve só contando linhas e colunas.'], medio: ['10 × 10, 10 navios', 'A mesma lógica, com campo maior e menos pistas.'], dificil: ['10 × 10, 10 navios', 'Pede testar hipóteses: e se este bloco for navio?'], expert: ['10 × 10, 10 navios', 'Quase sem pistas. Exige pensar na frota inteira.'] };
 const U = 0, W = 1, S = 2, E = engine(), bd = $('#bd');
-let G = null, cells = [], sig = [], rowEl = [], colEl = [], hist = [], drag = null, ocupado = false, hyp = false, conflito = false, arm = 0, genId = 0, worker = null, nivel = L.get('nivel'), t0 = 0, relogio = 0;
-if (!TAM[nivel]) nivel = 'medio';
+let G = null, cells = [], sig = [], rowEl = [], colEl = [], hist = [], drag = null, ocupado = false, hyp = false, conflito = false, arm = 0, genId = 0, worker = null, t0 = 0, relogio = 0;
+
 
 /* ---------- tempo: conta a partir da primeira marcação, só com o jogo na tela ---------- */
 const agora = () => Math.min(5999, Math.floor((G.ms + (t0 ? Date.now() - t0 : 0)) / 1000));
@@ -292,7 +292,7 @@ function gerar(lv, semente, pronto) {
 function comecar(p, v, dia) {
   G = p; const n2 = p.n * p.n; v = v || {};
   G.m = v.m || p.given.slice(); G.h = v.h && v.h.length === n2 ? v.h : new Array(n2).fill(0); G.res = v.res || []; G.time = v.time || 0; G.ms = v.ms || G.time * 1000; G.done = !!v.done;
-  if (dia) { G.daily = dia; G.dlv = p.level; }
+  G.daily = dia; G.dlv = p.level;
   hyp = !G.done && G.h.some(Boolean); G.total = p.sol.filter((x) => x === S).length; arm = 0; hist = [];
   if (G.done) { G.m = G.m.map((x) => x || W); G.h.fill(0); }
   montar(); atualizar(false); $('#fl-s').textContent = TAM[G.level][0]; $('#pe').style.visibility = '';
@@ -302,7 +302,7 @@ function comecar(p, v, dia) {
 const pacote = () => ({ level: G.level, n: G.n, rows: G.rows, cols: G.cols, fleet: G.fleet, sol: G.sol, shape: G.shape, given: G.given });
 function salvar() {
   if (!G) return; const ms = G.ms + (t0 ? Date.now() - t0 : 0), o = { p: pacote(), m: G.m, h: G.h, res: G.res, time: Math.min(5999, Math.floor(ms / 1000)), ms };
-  if (G.daily) L.set('dia-' + G.dlv, Object.assign(o, { key: G.daily, done: G.done })); else L.set('jogo', G.done ? null : o);
+  L.set('dia-' + G.dlv, Object.assign(o, { key: G.daily, done: G.done }));
 }
 const okv = (v) => v && v.p && TAM[v.p.level] && v.m && v.m.length === v.p.n * v.p.n;
 const est = (lv) => { const v = L.get('diario-' + lv); return v && v.hist ? v : { played: 0, streak: 0, max: 0, lastWin: '', best: null, hist: {} }; };
@@ -459,27 +459,21 @@ addEventListener('keydown', (e) => {
 function vencer() {
   parar(); G.done = true; G.m = G.m.map((x) => x || W); hyp = false; atualizar(true); JF.onda(cells, G.n); JF.led('b', JF.fmt(G.time)); JF.sonar('won'); salvar(); JF.ferramentas();
   const t = 'Frota localizada em ' + JF.fmt(G.time) + '.';
-  if (G.daily) {
-    const s = est(G.dlv), k = G.daily;
-    if (!s.hist[k]) { s.hist[k] = { t: G.time }; s.played++; s.streak = s.lastWin === JF.prevKey(k) ? s.streak + 1 : 1; s.lastWin = k; s.max = Math.max(s.max || 0, s.streak); if (s.best == null || G.time < s.best) s.best = G.time; L.set('diario-' + G.dlv, s); }
-    JF.aviso(t); JF.fimDoDia(1500); return;
-  }
-  const r = L.get('recordes') || {}, novo = !r[G.level] || G.time < r[G.level]; if (novo) { r[G.level] = G.time; L.set('recordes', r); }
-  JF.aviso(t + (novo ? ' Novo recorde!' : '') + ' ' + (JF.mob() ? 'Toque' : 'Clique') + ' no sonar para outro tabuleiro.', 6000);
+  const s = est(G.dlv), k = G.daily;
+  if (!s.hist[k]) { s.hist[k] = { t: G.time }; s.played++; s.streak = s.lastWin === JF.prevKey(k) ? s.streak + 1 : 1; s.lastWin = k; s.max = Math.max(s.max || 0, s.streak); if (s.best == null || G.time < s.best) s.best = G.time; L.set('diario-' + G.dlv, s); }
+  JF.aviso(t); JF.fimDoDia(1500);
 }
 
 const jogo = {
-  id: 'frota', obj: 'tabuleiro', garantia: 'Todo tabuleiro tem uma só solução. Nunca é preciso chutar.', mao: 'ship',
+  id: 'frota', obj: 'tabuleiro', mao: 'ship',
   dica: ['Botão esquerdo marca navio, direito marca água.', 'Escolha Navio ou Água e toque nos blocos.'].map((v) => 'Os números dizem quantas partes de navio há em cada linha e coluna. ' + v),
-  sobre: (k) => TAM[k].join('. '), nivelLivre: () => nivel, acabou: () => !!G && G.done, andando: () => !!G && !G.done && (hist.length > 0 || G.time > 0), diaDe: () => (G ? G.daily : JF.dayKey()), ocupado: () => ocupado,
+  sobre: (k) => TAM[k].join('. '), acabou: () => !!G && G.done, andando: () => !!G && !G.done && (hist.length > 0 || G.time > 0), diaDe: () => (G ? G.daily : JF.dayKey()), ocupado: () => ocupado,
   sair() { salvar(); parar(); }, salvar, pausar: parar, retomar() { if (G && !G.done && (G.time || hist.length)) correr(); },
   situacao(lv, key) { const v = L.get('dia-' + lv); return v && v.key === key ? (v.done ? 'won' : v.time > 0 ? 'play' : '') : ''; },
   abrirDia(lv, key) {
     const v = L.get('dia-' + lv); if (okv(v) && v.key === key && v.p.level === lv) { genId++; ocupado = false; comecar(v.p, v, key); return; }
     gerar(lv, 'frota-facil|' + key + '|' + lv, (p) => { comecar(p, null, key); salvar(); });
   },
-  abrirLivre() { const v = L.get('jogo'); if (okv(v)) { genId++; ocupado = false; nivel = v.p.level; comecar(v.p, v); } else jogo.novoLivre(null); },
-  novoLivre(lv) { nivel = lv || nivel; L.set('nivel', nivel); gerar(nivel, null, (p) => { comecar(p, null); salvar(); JF.niveis(); }); },
   grade() { if (!G) return null; const lado = !JF.mob(); return { cols: G.n + .8 + (lado ? 2 : 0), lins: G.n + .8, lado: lado ? 144 : JF.deitado() ? 130 : 0 }; },
   barra: [['ship', 'Navio', '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8.5" width="18" height="7" rx="3.5" fill="#A9C0C7" stroke="none"/></svg>', 1], ['water', 'Água', JF.ONDA.replace(' wvs', '').replace('<svg', '<svg style="color:#4FA6BF"'), 1], ['erase', 'Apagar', '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20H9L4 15l9-9 7 7-6 6"/></svg>', 1], '|', ['undo', 'Desfazer', JF.IC.desfazer]],
   ferramenta(id, mao) { if (mao) jogo.mao = id; else desfazer(); }, desligada: (id) => id === 'undo' && (!G || G.done || !hist.length),
@@ -488,9 +482,7 @@ const jogo = {
     return { key: G.daily, frase: 'Frota localizada em ' + t + '.', seq: JF.sequencia(s), texto: '⚓ Frota localizada em ' + t, quadros: [[s.played, 'Jogados'], [s.max || 0, 'Melhor sequência'], [JF.sequencia(s), 'Sequência'], [s.best == null ? '—' : JF.fmt(s.best), 'Melhor']] };
   },
   recordes() {
-    const r = L.get('recordes') || {};
-    return { nota: 'Seu melhor tempo em cada nível.', dia: JF.ORD.map((k) => { const s = est(k); return [JF.NOME[k], s.played ? s.played + (s.played === 1 ? ' jogo' : ' jogos') + ', sequência ' + JF.sequencia(s) + ' (melhor ' + (s.max || 0) + ')' : 'Ainda não jogado', s.best == null ? null : JF.fmt(s.best)]; }),
-      livre: JF.ORD.map((k) => [JF.NOME[k], TAM[k][0], r[k] ? JF.fmt(r[k]) : null, 'Ainda sem recorde']) };
+    return { nota: 'Seu melhor tempo em cada nível.', dia: JF.ORD.map((k) => { const s = est(k); return [JF.NOME[k], s.played ? s.played + (s.played === 1 ? ' jogo' : ' jogos') + ', sequência ' + JF.sequencia(s) + ' (melhor ' + (s.max || 0) + ')' : 'Ainda não jogado', s.best == null ? null : JF.fmt(s.best)]; }) };
   }
 };
 {
@@ -506,13 +498,13 @@ const jogo = {
     ['<span class="pill" style="width:66px;opacity:.3"></span>' + JF.IC.certo.replace('<svg', '<svg style="color:var(--accent)"'), 'Confira a frota', 'O painel da Frota apaga e marca com ✓ cada navio completo, cercado por água nas pontas.'],
     ['<span class="c o hy">' + e + '</span><span class="c o hy">' + d + '</span><span class="c o hy">' + g + '</span>', 'Teste uma hipótese', 'Clique em Testar hipótese e marque em âmbar. Deu contradição? Descarte tudo de uma vez. Fechou? Confirme. A tecla <kbd>H</kbd> também liga.'],
     ['<span class="pill" style="background:var(--res)"></span><span class="cl" style="margin-left:14px">1<span class="tg"><i style="width:9px"></i></span></span>', 'Reserve um navio', 'Sabe que uma linha tem um submarino, mas não onde? Clique no navio na Frota e depois no número. Clique no navio de novo para liberar.'],
-    ['<span class="led" style="min-width:64px;font-size:22px">#1</span>', 'Jogue o Diário', ['Todo dia tem um tabuleiro novo em cada nível, igual para todo mundo. O tempo só corre a partir da sua primeira marcação e para quando você sai da tela.', 'Resolver em dias seguidos aumenta a sequência. Para jogar à vontade, use o Modo livre.']],
+    ['<span class="led" style="min-width:64px;font-size:22px">#1</span>', 'Jogue o Diário', ['Todo dia tem um tabuleiro novo em cada nível, igual para todo mundo. O tempo só corre a partir da sua primeira marcação e para quando você sai da tela.', 'Resolver em dias seguidos aumenta a sequência.']],
     ['<kbd>Ctrl</kbd><kbd>Z</kbd>', 'Atalhos do teclado', '<kbd>Ctrl</kbd>+<kbd>Z</kbd> desfaz. As setas movem o foco, <kbd>Espaço</kbd> marca navio e <kbd>A</kbd> marca água.']
   ];
   jogo.passosFim = 'Todo tabuleiro tem uma só solução e nunca pede chute.';
 }
 JF.ligar(jogo);
 </script>
-<script type="module" src="conta.js?v=20261223e"></script>
+<script type="module" src="conta.js?v=20261223f"></script>
 </body>
 </html>

@@ -9,7 +9,7 @@
 <meta property="og:title" content="Minas Fácil · Jogos Fácil"><meta property="og:description" content="Campo minado sem chute: abra os blocos, marque bandeiras e delimite áreas com bombas. Um campo novo por dia, em quatro níveis."><meta property="og:type" content="website"><meta property="og:image" content="https://brunodecastrosilva.github.io/jogos-facil/icone-512.png">
 <meta name="theme-color" content="#0E0D11">
 <link rel="preload" href="fontes/dm.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="comum.css?v=20261223e">
+<link rel="stylesheet" href="comum.css?v=20261223f">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="icon" href="icone-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -53,13 +53,10 @@
 @keyframes sk{15%{transform:translate(-5px,3px)}35%{transform:translate(4px,-3px)}55%{transform:translate(-3px,1px)}75%{transform:translate(2px,0)}}
 @keyframes core{0%{transform:translate(-50%,-50%) scale(.08);opacity:1}35%{opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
 @keyframes rg{0%{transform:translate(-50%,-50%) scale(0);opacity:1}65%{opacity:.85}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}@keyframes fz{0%{opacity:.32}100%{opacity:0}}
-/* Medidas do campo no Novo jogo */
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;border-top:1px solid var(--line)}.row b{display:block}.row small{color:var(--muted);font-size:13px}
-.qt{display:flex;align-items:center;gap:6px}.in{width:72px;height:44px;border-radius:12px;border:2px solid var(--line2);background:var(--deep);color:var(--ink);font:700 18px/1 var(--num);text-align:center}.in.bad{border-color:var(--bad);border-style:dashed}
 .gi .w{--cs:40px;flex:none}.gi .g3{--cs:34px;display:grid;grid-template-columns:repeat(3,auto)}.gi .g4{--cs:36px;display:grid;grid-template-columns:repeat(4,auto)}.gi .g3 .w,.gi .g4 .w{--cs:inherit}
 .gi .face{width:68px;height:68px}
 </style>
-<script src="comum.js?v=20261223e"></script>
+<script src="comum.js?v=20261223f"></script>
 </head>
 <body>
 <script>
@@ -71,15 +68,14 @@ const bd = $('#bd'), bombas = (n) => n + (n === 1 ? ' bomba' : ' bombas'), bloco
 
 /* Regras do campo: g guarda a partida (bombas, abertos, marcas, áreas). Os métodos mudam g e pedem um novo desenho. */
 class Campo {
-  constructor() { this.modo = 'dia'; this.dlv = 'medio'; this.tool = ''; this.gp = 4; this.nos = []; }
+  constructor() { this.dlv = 'medio'; this.tool = ''; this.gp = 4; this.nos = []; }
   forceUpdate() { if (this.fila) return; this.fila = true; Promise.resolve().then(() => { this.fila = false; this.desenhar(); this.guardar(); }); }
   // Guarda sozinho, no máximo uma vez por segundo durante a partida.
   guardar() { if (!this.g) return; if (this.over()) { this.salvar(); return; } if (!this.gT) this.gT = setTimeout(() => { this.gT = 0; this.salvar(); }, 900); }
   salvar() {
     const g = this.g; if (!g) return; clearTimeout(this.gT); this.gT = 0;
     const bits = (a) => a.map((x) => (x ? 1 : 0)).join(''), o = { mine: bits(g.mine), open: bits(g.open), mark: g.mark.join(''), areas: this.areasOut(g), nextA: g.nextA, time: g.time, ms: g.status === 'play' ? (g.pauseAt || Date.now()) - (g.t0 || Date.now()) : (g.ms || 0) };
-    if (g.daily) L.set('dia-' + g.dlv, Object.assign(o, { key: g.daily, status: g.status, start: g.start, boom: g.boom }));
-    else L.set('jogo', g.status === 'play' ? Object.assign(o, { r: g.r, c: g.c, m: g.m, fair: !!g.fair }) : null);
+    L.set('dia-' + g.dlv, Object.assign(o, { key: g.daily, status: g.status, start: g.start, boom: g.boom }));
   }
   // O tempo corre a partir da primeira jogada, só com o jogo na tela.
   clock() {
@@ -92,12 +88,8 @@ class Campo {
   retomar() { const g = this.g; if (g && g.status === 'play') { if (g.pauseAt) { g.t0 += Date.now() - g.pauseAt; g.pauseAt = 0; } this.clock(); } }
   trocar() { this.pausar(); this.salvar(); clearTimeout(this.et); clearTimeout(this.ft); this.drag = null; this.sel = []; this.edit = 0; }
   recEnd(won) {
-    const g = this.g, lv = this.level(); g.ms = g.t0 ? Date.now() - g.t0 : g.time * 1000; g.time = Math.min(5999, Math.floor(g.ms / 1000)); g.newRec = false; this.relogio();
-    if (g.daily) { this.dayEnd(won); this.salvar(); return; }
-    if (!lv || !g.fair) return;
-    const all = this.recs(), o = all[lv] || (all[lv] = { best: null, wins: 0, games: 0 });
-    o.games++; if (won) { o.wins++; if (o.best === null || g.ms < o.best) { o.best = g.ms; g.newRec = true; } }
-    L.set('recordes', all);
+    const g = this.g; g.ms = g.t0 ? Date.now() - g.t0 : g.time * 1000; g.time = Math.min(5999, Math.floor(g.ms / 1000)); this.relogio();
+    this.dayEnd(won); this.salvar();
   }
   dayEnd(won) {
     const g = this.g, s = est(g.dlv), k = g.daily; if (s.hist[k]) return;
@@ -107,7 +99,7 @@ class Campo {
   }
   makeDay(key) {
     const lv = this.dlv, D = DIA_LV[lv], DIA_R = D[0], DIA_C = D[1], DIA_M = D[2];
-    this.modo = 'dia'; this.init(DIA_R, DIA_C, DIA_M, true);
+    this.init(DIA_R, DIA_C, DIA_M, true);
     const g = this.g; g.dlv = lv; let made = null, safe = 0;
     for (let salt = 0; salt < 40; salt++) {
       const rnd = JF.sorteio('minas-facil|' + key + '|' + lv + '|' + salt);
@@ -123,7 +115,7 @@ class Campo {
     const lv = this.dlv, D = DIA_LV[lv], DIA_R = D[0], DIA_C = D[1], DIA_M = D[2];
     const n = DIA_R * DIA_C, str = (s) => typeof s === 'string' && s.length === n;
     if (!str(v.mine) || !str(v.open) || !str(v.mark) || v.mine.split('1').length - 1 !== DIA_M || ['ready', 'play', 'won', 'lost'].indexOf(v.status) < 0) return false;
-    this.modo = 'dia'; this.init(DIA_R, DIA_C, DIA_M, true); const g = this.g; g.dlv = lv;
+    this.init(DIA_R, DIA_C, DIA_M, true); const g = this.g; g.dlv = lv;
     for (let i = 0; i < n; i++) { g.mine[i] = v.mine[i] === '1'; g.open[i] = v.open[i] === '1' && !g.mine[i]; g.mark[i] = g.open[i] ? 0 : (v.mark[i] === '1' ? 1 : (v.mark[i] === '2' ? 2 : 0)); if (g.open[i]) g.nOpen++; }
     for (let i = 0; i < n; i++) g.adj[i] = this.nb(i).filter((j) => g.mine[j]).length;
     g.daily = v.key; g.num = JF.dayNum(v.key); g.start = Math.max(0, Math.min(n - 1, +v.start || 0)); g.placed = true; g.fair = true;
@@ -138,30 +130,13 @@ class Campo {
     if (v.status === 'won') for (let i = 0; i < n; i++) if (g.mine[i]) g.mark[i] = 1;
     this.kf = g.start; return true;
   }
-  bootFree() {
-    const v = L.get('jogo'), lv = L.get('nivel');
-    const okDim = (o) => o && o.r >= 5 && o.r <= 20 && o.c >= 5 && o.c <= 40 && o.m >= 1 && o.m <= (o.r - 1) * (o.c - 1) && o.r === Math.floor(o.r) && o.c === Math.floor(o.c) && o.m === Math.floor(o.m);
-    const n = okDim(v) ? v.r * v.c : 0;
-    if (n && typeof v.mine === 'string' && typeof v.open === 'string' && typeof v.mark === 'string' && v.mine.length === n && v.open.length === n && v.mark.length === n && v.mine.split('1').length - 1 === v.m) {
-      this.init(v.r, v.c, v.m); const g = this.g;
-      for (let i = 0; i < n; i++) { g.mine[i] = v.mine[i] === '1'; g.open[i] = v.open[i] === '1' && !g.mine[i]; g.mark[i] = g.open[i] ? 0 : (v.mark[i] === '1' ? 1 : (v.mark[i] === '2' ? 2 : 0)); if (g.open[i]) g.nOpen++; }
-      for (let i = 0; i < n; i++) g.adj[i] = this.nb(i).filter((j) => g.mine[j]).length;
-      if (g.nOpen > 0 && g.nOpen < n - g.m) {
-        let top = 0;
-        Object.keys(v.areas || {}).forEach((k) => { const a = v.areas[k], id = +k; if (!a || !Array.isArray(a.cells) || !(id > 0)) return; const cells = a.cells.filter((j) => j === Math.floor(j) && j >= 0 && j < n && !g.open[j]); if (!cells.length) return; g.areas[id] = { cells: cells, n: Math.max(1, Math.min(cells.length, +a.n || 1)), col: +a.col || 1, lane: +a.lane || 0, letter: String(a.letter || 'A').slice(0, 1), src: -1 }; if (id > top) top = id; });
-        g.nextA = Math.max(top + 1, +v.nextA || 1); g.time = Math.max(0, Math.min(5999, +v.time || 0)); g.t0 = Date.now() - Math.max(0, +v.ms || 0); g.fair = !!v.fair;
-        g.placed = true; g.status = 'play'; g.pauseAt = Date.now(); return;
-      }
-    }
-    if (okDim(lv)) this.init(lv.r, lv.c, lv.m); else this.init(9, 9, 10);
-  }
   begin() { const g = this.g; if (g.status === 'ready' && g.placed) { g.status = 'play'; g.t0 = Date.now(); g.pauseAt = 0; this.clock(); } }
   init(r, c, m, noLv) {
     clearInterval(this.tm); this.tm = null; clearTimeout(this.ft); clearTimeout(this.et);
     const n = r * c, z = (v) => new Array(n).fill(v);
     this.g = { r: r, c: c, m: m, n: n, mine: z(false), open: z(false), mark: z(0), adj: z(0), areas: {}, nextA: 1, newA: 0, placed: false, status: 'ready', time: 0, fresh: {}, ff: -1, boom: -1, nOpen: 0, shake: false, wave: false, hl: {}, hlk: 0 };
     this.sel = []; this.edit = 0; this.msg = ''; this.drag = null;
-    if (!noLv) L.set('nivel', { r: r, c: c, m: m });
+    if (!noLv) 0;
   }
   nb(i) {
     const g = this.g, r = Math.floor(i / g.c), c = i % g.c, o = [];
@@ -252,12 +227,6 @@ class Campo {
         else break;
       }
     }
-  }
-  // Recordes: guardados neste navegador; sem acesso ao armazenamento, valem só enquanto a página está aberta.
-  level() { const g = this.g, k = g.r + 'x' + g.c + 'x' + g.m; return { '9x9x10': 'facil', '16x16x40': 'medio', '16x30x99': 'dificil', '20x40x200': 'expert' }[k] || ''; }
-  recs() {
-    if (!this.rec) { const v = L.get('recordes'); this.rec = (v && typeof v === 'object') ? v : {}; }
-    return this.rec;
   }
   dist(a, b) { const g = this.g; return Math.max(Math.abs(Math.floor(a / g.c) - Math.floor(b / g.c)), Math.abs(a % g.c - b % g.c)); }
   settle(ms) { clearTimeout(this.ft); this.ft = setTimeout(() => { const g = this.g; g.fresh = {}; g.ff = -1; g.newA = 0; g.shake = false; g.lift = false; g.wave = false; this.forceUpdate(); }, ms); }
@@ -413,12 +382,12 @@ class Campo {
   reveal(list, origin) {
     const g = this.g; let max = 0;
     const hit = list.filter((i) => !g.open[i] && g.mark[i] !== 1 && g.mine[i]);
-    if (hit.length) { const t = this.lose(hit[0]); this.recEnd(false); const w = Math.max(t + 700, g.endAt); this.settle(w + 300); clearTimeout(this.et); this.et = setTimeout(() => { if (this.g === g) { this.msg = g.daily ? 'A bomba explodiu.' : 'A bomba explodiu. ' + (JF.mob() ? 'Toque' : 'Clique') + ' no sonar para outro campo.'; this.showMines(); if (g.daily) JF.fimDoDia(1200); } }, w); return; }
+    if (hit.length) { const t = this.lose(hit[0]); this.recEnd(false); const w = Math.max(t + 700, g.endAt); this.settle(w + 300); clearTimeout(this.et); this.et = setTimeout(() => { if (this.g === g) { this.msg = 'A bomba explodiu.'; this.showMines(); JF.fimDoDia(1200); } }, w); return; }
     list.forEach((i) => { max = Math.max(max, this.flood(i, origin)); });
     if (g.nOpen === g.n - g.m) {
       g.status = 'won'; clearInterval(this.tm); this.recEnd(true);
       for (let j = 0; j < g.n; j++) if (g.mine[j]) g.mark[j] = 1;
-      g.wave = true; this.sel = []; this.edit = 0; max += (g.r + g.c) * 30; clearTimeout(this.et); this.et = setTimeout(() => { if (this.g === g) { this.msg = 'Campo limpo em ' + Math.floor(g.time / 60) + ':' + String(g.time % 60).padStart(2, '0') + '.' + (g.newRec ? ' Novo recorde!' : '') + (g.daily ? '' : ' ' + (JF.mob() ? 'Toque' : 'Clique') + ' no sonar para outro campo.'); this.forceUpdate(); if (g.daily) JF.fimDoDia(1000); } }, max + 500);
+      g.wave = true; this.sel = []; this.edit = 0; max += (g.r + g.c) * 30; clearTimeout(this.et); this.et = setTimeout(() => { if (this.g === g) { this.msg = 'Campo limpo em ' + Math.floor(g.time / 60) + ':' + String(g.time % 60).padStart(2, '0') + '.'; this.forceUpdate(); JF.fimDoDia(1000); } }, max + 500);
     }
     this.settle(max + 900);
   }
@@ -568,37 +537,17 @@ bd.addEventListener('keydown', (e) => {
 
 const aberto = () => { T.montar(); T.stAntes = T.g.status; T.desenhar(); JF.medir(); T.retomar(); };
 const jogo = {
-  id: 'minas', obj: 'campo', garantia: 'Nos quatro níveis, o campo nunca pede chute.', mao: 'open',
+  id: 'minas', obj: 'campo', mao: 'open',
   dica: ['Clique num bloco para abrir e use o botão direito para pôr bandeira. Veja mais em “Como jogar”.', 'Toque num bloco para abrir e segure o dedo para pôr bandeira. Veja mais em “Como jogar”.'],
   sobre: (k) => { const d = DIA_LV[k]; return d[0] + ' × ' + d[1] + ' com ' + bombas(d[2]) + '.'; },
-  nivelLivre() { const g = T.g && !T.g.daily ? T.g : L.get('nivel'); return (g && JF.ORD.find((k) => DIA_LV[k].join() === [g.r, g.c, g.m].join())) || ''; },
   acabou: () => T.over(), andando: () => T.g.status === 'play' && (T.g.nOpen > 0 || T.g.t0 > 0), diaDe: () => T.g && T.g.daily,
   sair() { if (T.g) T.trocar(); }, salvar: () => T.salvar(), pausar: () => T.pausar(), retomar: () => T.retomar(),
   situacao(lv, key) { const v = L.get('dia-' + lv); return v && v.key === key && v.status !== 'ready' ? v.status : ''; },
-  abrirDia(lv, key) { T.modo = 'dia'; T.dlv = lv; const v = L.get('dia-' + lv); if (!(v && v.key === key && T.loadDay(v))) { T.makeDay(key); T.salvar(); } aberto(); },
-  abrirLivre() { T.modo = 'livre'; T.bootFree(); aberto(); },
-  novoLivre(o) { const g = T.g && !T.g.daily ? T.g : null, d = Array.isArray(o) ? o : DIA_LV[o] || (g ? [g.r, g.c, g.m] : DIA_LV.facil); T.modo = 'livre'; T.init(d[0], d[1], d[2]); T.salvar(); aberto(); },
+  abrirDia(lv, key) { T.dlv = lv; const v = L.get('dia-' + lv); if (!(v && v.key === key && T.loadDay(v))) { T.makeDay(key); T.salvar(); } aberto(); },
   grade: () => (T.g ? { cols: T.tp ? T.g.r : T.g.c, lins: T.tp ? T.g.c : T.g.r } : null), mediu(cs, gp) { T.gp = gp; },
   virou() { if (T.g) { T.montar(); T.desenhar(); } },
   barra: [['open', 'Abrir', '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12l2 2 4-4"/></svg>', 1], ['flag', 'Bandeira', '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4"/><path d="M6 4h11l-3 4 3 4H6" fill="#FF5555" stroke="#FF5555"/></svg>', 1], ['area', 'Área', '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" stroke="#FFB86C" stroke-dasharray="3 3"/></svg>', 1]],
   ferramenta(id) { jogo.mao = id; T.setTool(id); },
-  // Linhas, colunas e bombas à escolha, dentro do Novo jogo.
-  medidas(mudou) {
-    const el = document.createElement('div'), v = jogo.nivelLivre() ? DIA_LV[jogo.nivelLivre()].slice() : T.g.daily ? DIA_LV.medio.slice() : [T.g.r, T.g.c, T.g.m];
-    const nomes = [['Linhas', 'uma linha'], ['Colunas', 'uma coluna'], ['Bombas', 'uma bomba']], lim = (k) => (k === 0 ? [5, 20] : k === 1 ? [5, 40] : [1, (v[0] - 1) * (v[1] - 1)]);
-    el.innerHTML = nomes.map((n, k) => '<div class="row"><label for="f-' + k + '"><b>' + n[0] + '</b><small></small></label><div class="qt"><button class="qb" type="button" data-k="' + k + '" data-d="-1" aria-label="Menos ' + n[1] + '">' + JF.IC.menos + '</button><input class="in" id="f-' + k + '" data-k="' + k + '" inputmode="numeric" autocomplete="off" maxlength="3"><button class="qb" type="button" data-k="' + k + '" data-d="1" aria-label="Mais ' + n[1] + '">' + JF.IC.mais + '</button></div></div>').join('');
-    const cx = [0, 1, 2].map((k) => $('#f-' + k, el)), qual = () => JF.ORD.find((k) => DIA_LV[k].join() === v.join()) || '';
-    const pinta = (menos) => { v[2] = Math.min(v[2], lim(2)[1]); cx.forEach((c, k) => { const l = lim(k); if (k !== menos) c.value = v[k]; const n = +c.value; c.classList.toggle('bad', !(n >= l[0] && n <= l[1])); $('small', c.closest('.row')).textContent = 'De ' + l[0] + ' a ' + l[1]; el.querySelectorAll('.qb[data-k="' + k + '"]').forEach((b) => { b.disabled = b.dataset.d < 0 ? v[k] <= l[0] : v[k] >= l[1]; }); }); };
-    const por = (k, n) => { const l = lim(k); v[k] = Math.max(l[0], Math.min(l[1], n || l[0])); };
-    let vez = 0; const passo = (b) => { if (b.disabled) return; por(+b.dataset.k, v[b.dataset.k] + +b.dataset.d); pinta(); mudou(qual()); };
-    el.addEventListener('click', (e) => { const b = e.target.closest('.qb'); if (b && e.detail === 0) passo(b); });
-    // Segurar o botão acelera.
-    el.addEventListener('pointerdown', (e) => { const b = e.target.closest('.qb'); if (!b || e.button) return; passo(b); let t = 380; const mais = () => { passo(b); t = 60; vez = setTimeout(mais, t); }; clearTimeout(vez); vez = setTimeout(mais, t); });
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach((n) => el.addEventListener(n, () => clearTimeout(vez)));
-    el.addEventListener('input', (e) => { const c = e.target; c.value = c.value.replace(/\D/g, ''); const k = +c.dataset.k, l = lim(k), n = +c.value; if (n >= l[0] && n <= l[1]) v[k] = n; pinta(k); mudou(qual()); });
-    el.addEventListener('focusout', (e) => { if (e.target.matches('.in')) { por(+e.target.dataset.k, +e.target.value); pinta(); mudou(qual()); } });
-    pinta(); return { el, valor: () => v.slice(), nivel(k) { DIA_LV[k].forEach((x, j) => { v[j] = x; }); pinta(); } };
-  },
   resultado() {
     const g = T.g; if (!g.daily || !T.over()) return null; const s = est(g.dlv), h = s.hist[g.daily] || {}, won = g.status === 'won', p = h.p !== undefined ? h.p : pct(g), t = fmtMs(h.ms !== undefined ? h.ms : g.ms), k = Math.min(9, Math.floor(p / 10));
     return { key: g.daily, frase: won ? 'Campo limpo em ' + t + '.' : 'A bomba explodiu com ' + p + '% do campo limpo.', seq: won ? JF.sequencia(s) : 0,
@@ -606,10 +555,8 @@ const jogo = {
       quadros: [[s.played, 'Jogados'], [(s.played ? Math.round(s.wins / s.played * 100) : 0) + '%', 'Vitórias'], [JF.sequencia(s), 'Sequência'], [s.best == null ? '—' : fmtMs(s.best), 'Melhor']] };
   },
   recordes() {
-    const r = L.get('recordes') || {};
-    return { nota: 'Seu melhor tempo em cada nível.', fim: 'Campos com medidas à sua escolha não entram nos recordes.',
-      dia: JF.ORD.map((k) => { const s = est(k); return [JF.NOME[k], s.played ? s.played + (s.played === 1 ? ' jogo' : ' jogos') + ', ' + Math.round(s.wins / s.played * 100) + '% de vitórias, sequência ' + JF.sequencia(s) + ' (melhor ' + (s.max || 0) + ')' : 'Ainda não jogado', s.best == null ? null : fmtMs(s.best)]; }),
-      livre: JF.ORD.map((k) => { const o = r[k], b = o && o.best != null; return [JF.NOME[k], jogo.sobre(k).slice(0, -1), b ? fmtMs(o.best) : null, 'Ainda sem recorde']; }) };
+    return { nota: 'Seu melhor tempo em cada nível.',
+      dia: JF.ORD.map((k) => { const s = est(k); return [JF.NOME[k], s.played ? s.played + (s.played === 1 ? ' jogo' : ' jogos') + ', ' + Math.round(s.wins / s.played * 100) + '% de vitórias, sequência ' + JF.sequencia(s) + ' (melhor ' + (s.max || 0) + ')' : 'Ainda não jogado', s.best == null ? null : fmtMs(s.best)]; }) };
   }
 };
 {
@@ -624,13 +571,13 @@ const jogo = {
     [area(1), 'Delimitar uma área', ['Segure o botão direito e arraste sobre os blocos fechados. Ao soltar, nasce uma área laranja com 1 bomba.', 'Sem arrastar: <kbd>Shift</kbd> + clique em cada bloco. No celular, escolha Área na barra de baixo e toque nos blocos.', 'A área é uma anotação sua: não abre nem trava blocos.']],
     [area(2), 'Dizer quantas bombas a área tem', ['Clique no número da área para somar uma bomba. Botão direito (ou segurar o dedo) subtrai uma. Subtrair de 1 remove a área.', 'Com tantas bombas quantos blocos, a área fica vermelha e o número ganha um “=”. Mais uma bomba a dissolve.']],
     ['<div class="g4">' + w('k au1', '', ar('t l tl') + bg(2)) + w('k au2', '', ar('t r tr') + ar('t b l tl bl') + bg(1)) + w('k au1', '', ar('t b')) + w('k au1', '', ar('t r b tr br')) + w('k au1', '', ar('b l bl')) + w('k au1', '', ar('r b br')) + k + k + '</div>', 'Ler as áreas', ['Onde duas áreas se cruzam, a cor fica mais forte. Passe o ponteiro num bloco para acender a área dele.', 'A área se dissolve quando as bombas dela já têm bandeira. Antes de sumir, ela pulsa duas vezes em vermelho.']],
-    [mini('won') + mini('lost'), 'Fim da partida', ['O sonar mostra o resultado: o morcego comemora a vitória, e a caveira avisa a derrota. Na derrota, depois da onda, aparecem as bombas e as bandeiras erradas.', 'No Modo livre, clique no sonar para começar outro campo. No Diário, ele mostra o seu resultado.', 'Se fechar a página no meio, o jogo continua de onde parou.']],
-    ['<span class="btn go">Novo jogo</span>', 'Escolher o nível', ['Use a barra de níveis no alto. Em “Novo jogo”, no menu, dá também para montar um campo com as suas medidas.', JF.ORD.map((n) => JF.NOME[n] + ': ' + jogo.sobre(n)).join('<br>')]],
-    ['<span class="led">#1</span>', 'Jogar o Diário', ['Todo dia tem um campo novo em cada um dos quatro níveis, igual para todo mundo. É uma tentativa por dia.', 'Ele já começa com uma região aberta. O tempo só corre a partir da sua primeira jogada e para quando você sai da tela.', 'Vencer em dias seguidos aumenta a sequência. O campo muda à meia-noite. Para jogar à vontade, use o Modo livre.']]
+    [mini('won') + mini('lost'), 'Fim da partida', ['O sonar mostra o resultado: o morcego comemora a vitória, e a caveira avisa a derrota. Na derrota, depois da onda, aparecem as bombas e as bandeiras erradas.', 'Clique nele para ver o seu resultado de novo.', 'Se fechar a página no meio, o jogo continua de onde parou.']],
+    ['<div class="seg" style="width:100%"><span class="sg" style="display:grid;place-items:center">Fácil</span><span class="sg" style="display:grid;place-items:center;background:var(--seg-on);color:var(--ink)">Médio</span></div>', 'Escolher o nível', ['Use a barra de níveis no alto. Cada nível tem o seu campo do dia.', JF.ORD.map((n) => JF.NOME[n] + ': ' + jogo.sobre(n)).join('<br>')]],
+    ['<span class="led">#1</span>', 'Jogar o Diário', ['Todo dia tem um campo novo em cada um dos quatro níveis, igual para todo mundo. É uma tentativa por dia.', 'Ele já começa com uma região aberta. O tempo só corre a partir da sua primeira jogada e para quando você sai da tela.', 'Vencer em dias seguidos aumenta a sequência. O campo muda à meia-noite.']]
   ];
 }
 JF.ligar(jogo);
 </script>
-<script type="module" src="conta.js?v=20261223e"></script>
+<script type="module" src="conta.js?v=20261223f"></script>
 </body>
 </html>
