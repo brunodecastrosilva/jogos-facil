@@ -5,28 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; connect-src https://*.googleapis.com https://jogos-facil.firebaseapp.com; frame-src https://jogos-facil.firebaseapp.com https://accounts.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.googleusercontent.com; worker-src blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Eco · Jogos Fácil</title>
-<meta name="description" content="Caça a submarinos por pulsos de sonar: cada pulso mostra a distância até o submarino mais próximo. Um mar novo por dia, em quatro níveis.">
-<meta property="og:title" content="Eco · Jogos Fácil"><meta property="og:description" content="Caça a submarinos por pulsos de sonar: cada pulso mostra a distância até o submarino mais próximo. Um mar novo por dia, em quatro níveis."><meta property="og:type" content="website"><meta property="og:image" content="https://brunodecastrosilva.github.io/jogos-facil/icone-512.png">
+<meta name="description" content="Caça a peixes por pulsos de sonar: cada pulso mostra a distância até o peixe mais próximo. Um mar novo por dia, em quatro níveis.">
+<meta property="og:title" content="Eco · Jogos Fácil"><meta property="og:description" content="Caça a peixes por pulsos de sonar: cada pulso mostra a distância até o peixe mais próximo. Um mar novo por dia, em quatro níveis."><meta property="og:type" content="website"><meta property="og:image" content="https://brunodecastrosilva.github.io/jogos-facil/icone-512.png">
 <meta name="theme-color" content="#0E0D11">
 <link rel="preload" href="fontes/dm.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="comum.css?v=20261224f">
-<link rel="icon" href="arte/eco.svg?v=20261224f" type="image/svg+xml">
-<link rel="icon" href="icone-32.png?v=20261224f" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261224f">
+<link rel="stylesheet" href="comum.css?v=20261224g">
+<link rel="icon" href="arte/eco.svg?v=20261224g" type="image/svg+xml">
+<link rel="icon" href="icone-32.png?v=20261224g" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261224g">
 <link rel="manifest" href="site.webmanifest">
 <style>
 .d1{color:#FF6E6E}.d2{color:#FF79C6}.d3{color:#FFB86C}.d4{color:#F1FA8C}.d5{color:#50FA7B}.d6{color:#8BE9FD}.d7{color:#BD93F9}
-/* Anel do eco: onde o submarino mais próximo pode estar */
+/* Anel do eco: onde o peixe mais próximo pode estar */
 .rg{background:#3D3C33}.k.rg{background:#F1FA8C;box-shadow:inset 0 calc(var(--sb)*-1) 0 #BFC75F}
 .an{display:grid;grid-template-columns:repeat(5,24px);gap:2px}.an span{height:24px;border-radius:4px;font:700 13px/24px var(--num);text-align:center}
 </style>
-<script src="comum.js?v=20261224f"></script>
+<script src="comum.js?v=20261224g"></script>
 </head>
 <body>
 <script>
 'use strict';
-const { $ } = JF, L = JF.casca({ id: 'eco', leds: ['Submarinos a achar', 'Pulsos usados'], icones: ['<i class="sbm"></i>', '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg>'] });
-const TENTATIVAS = 2000, AFASTA = 3; // sempre há pelo menos 2 blocos de mar entre dois submarinos
+const { $ } = JF, L = JF.casca({ id: 'eco', leds: ['Peixes a achar', 'Pulsos usados'], icones: ['<i class="sbm"></i>', '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg>'] });
+const TENTATIVAS = 2000, AFASTA = 3; // sempre há pelo menos 2 blocos de mar entre dois peixes
 
 const LV = {
   // Mesmas medidas do Minas Fácil (colunas × linhas).
@@ -88,7 +88,7 @@ function pintar(i, cls, html, lab) {
   if (b._l !== lab) { b._l = lab; b.setAttribute('aria-label', 'Linha ' + (linha(i) + 1) + ', coluna ' + (coluna(i) + 1) + ': ' + lab); }
 }
 function mostradores(faltam) {
-  JF.led('a', faltam, plural(faltam, 'submarino', 'submarinos') + ' a achar'); JF.led('b', G.pings.length, plural(G.pings.length, 'pulso usado', 'pulsos usados'));
+  JF.led('a', faltam, plural(faltam, 'peixe', 'peixes') + ' a achar'); JF.led('b', G.pings.length, plural(G.pings.length, 'pulso usado', 'pulsos usados'));
   JF.encerrou(G.done);
 }
 // Quadrado de raio r em volta do bloco i, encaixado nos vãos.
@@ -120,7 +120,7 @@ const PULSO = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx
 const SUSPEITA = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" transform="rotate(45 12 12)" fill="#FFB86C" stroke="none"/></svg>';
 const jogo = {
   obj: 'mar', mao: 'ping',
-  sobre: (k) => LV[k].w + ' × ' + LV[k].h + ' com ' + LV[k].s + ' submarinos.',
+  sobre: (k) => LV[k].w + ' × ' + LV[k].h + ' com ' + LV[k].s + ' peixes.',
   acabou: () => !!G && G.done, andando: () => !!G && !G.done && G.pings.length > 0, diaDe: () => G && G.daily,
   sair: salvar, salvar, pausar() {}, retomar() {},
   situacao(lv, key) { const v = L.get('dia-' + lv); return v && v.key === key ? (v.done ? 'won' : v.pings && v.pings.length ? 'play' : '') : ''; },
@@ -129,15 +129,11 @@ const jogo = {
   virou() { if (G) { montar(); desenhar(); } },
   resultado() {
     if (!G || !G.daily || !G.done) return null; const s = st(G.lv), p = G.pings.length, t = trilha();
-    return { key: G.daily, numero: p, recorde: p === s.best, rotulo: (p === 1 ? 'pulso' : 'pulsos') + (p === s.best || s.best == null ? ', sua melhor marca' : ', melhor: ' + s.best), seq: JF.sequencia(s), texto: '🔊 ' + G.subs.length + ' submarinos em ' + plural(p, 'pulso', 'pulsos') + '\n' + t };
-  },
-  recordes() {
-    return { nota: 'Menos pulsos é melhor.',
-      dia: JF.ORD.map((k) => { const s = st(k); return [JF.NOME[k], s.played ? plural(s.played, 'jogo', 'jogos') + ', média ' + (s.sum / s.played).toFixed(1).replace('.', ',') + ', sequência ' + JF.sequencia(s) + ' (melhor ' + (s.max || 0) + ')' : 'Ainda não jogado', s.best == null ? null : s.best]; }) };
+    return { key: G.daily, numero: p, recorde: p === s.best, rotulo: (p === 1 ? 'pulso' : 'pulsos') + (p === s.best || s.best == null ? ', sua melhor marca' : ', melhor: ' + s.best), seq: JF.sequencia(s), texto: '🔊 ' + G.subs.length + ' peixes em ' + plural(p, 'pulso', 'pulsos') + '\n' + t };
   }
 };
 
-Object.assign(jogo, { id: 'eco', dica: ['Clique', 'Toque'].map((v) => v + ' num bloco: o número é a distância até o submarino'),
+Object.assign(jogo, { id: 'eco', dica: ['Clique', 'Toque'].map((v) => v + ' num bloco: o número é a distância até o peixe'),
   barra: [['ping', 'Pulso', PULSO, 1], ['mark', 'Suspeita', SUSPEITA, 1]], ferramenta(id) { jogo.mao = id; } });
 // Cada pulso: [bloco, distância, 1 se acertou].
 const pulso = (i) => G.pings.find((p) => p[0] === i), achado = (i) => { const p = pulso(i); return !!p; };
@@ -149,18 +145,18 @@ function clicar(i) {
   G.pings.push([i, d, d === 0 ? 1 : 0]); if (m >= 0) G.marks.splice(m, 1);
   hov = JF.toque() ? i : hov; desenhar(); pulsar(i, d || 1);
   const f = G.subs.length - G.pings.filter((p) => p[2]).length;
-  if (d === 0) { if (f) JF.aviso('Submarino achado! ' + (f === 1 ? 'Falta 1.' : 'Faltam ' + f + '.')); else { vencer(); JF.ferramentas(); return; } }
-  else if (!L.get('visto-eco')) { L.set('visto-eco', 1); JF.aviso('Distância ' + d + ': o submarino mais próximo está em algum bloco do anel amarelo. Dentro do anel é água limpa.', 7000); }
+  if (d === 0) { if (f) JF.aviso('Peixe achado! ' + (f === 1 ? 'Falta 1.' : 'Faltam ' + f + '.')); else { vencer(); JF.ferramentas(); return; } }
+  else if (!L.get('visto-eco')) { L.set('visto-eco', 1); JF.aviso('Distância ' + d + ': o peixe mais próximo está em algum bloco do anel amarelo. Dentro do anel é água limpa.', 7000); }
   salvar(); if (G.pings.length === 1) JF.niveis();
 }
 function passar(i) { if (i === hov) return; const a = hov; hov = i; if (G && ((a >= 0 && pulso(a)) || (i >= 0 && pulso(i)))) desenhar(); }
 function desenhar() {
   const N = G.n * G.h, pm = new Map(G.pings.map((p) => [p[0], p])), subs = new Set(G.subs), mk = new Set(G.marks), anel = hov >= 0 ? pm.get(hov) : null, limpo = new Uint8Array(N);
-  // Água limpa: blocos mais perto de um pulso do que o eco dele. Ali não pode haver submarino.
+  // Água limpa: blocos mais perto de um pulso do que o eco dele. Ali não pode haver peixe.
   G.pings.forEach((p) => { if (p[2]) return; const r0 = linha(p[0]), c0 = coluna(p[0]), d = p[1] - 1; for (let r = Math.max(0, r0 - d); r <= Math.min(G.h - 1, r0 + d); r++) for (let c = Math.max(0, c0 - d); c <= Math.min(G.n - 1, c0 + d); c++) limpo[r * G.n + c] = 1; });
   for (let i = 0; i < N; i++) {
     const p = pm.get(i); let cls, html = '', lab;
-    if ((p && p[2]) || (G.done && subs.has(i))) { cls = 'c hit'; html = JF.SUB; lab = 'submarino achado'; }
+    if ((p && p[2]) || (G.done && subs.has(i))) { cls = 'c hit'; html = JF.SUB; lab = 'peixe achado'; }
     else if (p) { cls = 'c o d' + Math.min(7, p[1]); html = String(p[1]); lab = 'eco ' + p[1]; }
     else if (limpo[i] || G.done) { cls = 'c x'; lab = 'água limpa'; }
     else { cls = 'c k'; lab = 'mar desconhecido'; }
@@ -173,17 +169,17 @@ function desenhar() {
 {
   const k = '<span class="c k"></span>', x = '<span class="c x"></span>', n = (d) => '<span class="c o d' + d + '">' + d + '</span>', h = '<span class="c hit">' + JF.SUB + '</span>', r = '<span class="c k rg"></span>';
   jogo.passos = [
-    [k + k + h, 'Ache os submarinos', 'O mar esconde alguns submarinos, cada um num bloco. Eles nunca ficam colados: sempre há pelo menos dois blocos de mar entre eles.'],
-    [k + n(3) + k, 'Mande um pulso', 'Clique num bloco. Se houver um submarino ali, você o achou. Se não, aparece o eco: a distância até o submarino mais próximo.'],
+    [k + k + h, 'Ache os peixes-lanterna', 'O mar esconde alguns peixes-lanterna, cada um num bloco. Eles nunca ficam colados: sempre há pelo menos dois blocos de mar entre eles.'],
+    [k + n(3) + k, 'Mande um pulso', 'Clique num bloco. Se houver um peixe ali, você o achou. Se não, aparece o eco: a distância até o peixe mais próximo.'],
     ['<span class="an">' + Array.from({ length: 25 }, (_, i) => { const d = Math.max(Math.abs(Math.floor(i / 5) - 2), Math.abs(i % 5 - 2)); return '<span style="background:' + ['#07141D', '#285570', '#1D4259'][d] + ';color:' + (d === 2 ? '#FFE14D' : '#E6F3F5') + '">' + (d || '·') + '</span>'; }).join('') + '</span>', 'Leia o eco em anéis', 'A distância conta em anéis quadrados. Os 8 blocos em volta estão a 1, o anel seguinte a 2, e assim por diante. Diagonal conta igual.'],
-    [n(2) + r + r, 'Veja o anel', 'Passe o ponteiro sobre um eco, ou toque nele no celular: os blocos daquele anel acendem em amarelo. O submarino mais próximo está em algum deles.'],
-    [n(2) + x + x, 'Água limpa', 'Tudo que fica mais perto do pulso do que o eco dele vira água limpa. Ali não há submarino, então não gaste pulsos nesses blocos.'],
-    ['<span class="c k">' + LOSANGO + '</span>' + k, 'Marque suspeitas', ['Botão direito, ou segurar o dedo no celular, marca um losango onde você acha que há um submarino. É só uma anotação.', 'Pelo teclado: setas para andar, <kbd>Enter</kbd> para o pulso e <kbd>M</kbd> para marcar.']],
+    [n(2) + r + r, 'Veja o anel', 'Passe o ponteiro sobre um eco, ou toque nele no celular: os blocos daquele anel acendem em amarelo. O peixe mais próximo está em algum deles.'],
+    [n(2) + x + x, 'Água limpa', 'Tudo que fica mais perto do pulso do que o eco dele vira água limpa. Ali não há peixe, então não gaste pulsos nesses blocos.'],
+    ['<span class="c k">' + LOSANGO + '</span>' + k, 'Marque suspeitas', ['Botão direito, ou segurar o dedo no celular, marca um losango onde você acha que há um peixe. É só uma anotação.', 'Pelo teclado: setas para andar, <kbd>Enter</kbd> para o pulso e <kbd>M</kbd> para marcar.']],
     ['<span style="font-size:22px;letter-spacing:2px">🟦🟦🎯🟦🎯</span>', 'Use poucos pulsos', 'O placar é o número de pulsos, contando os acertos. No Diário, o mar é o mesmo para todo mundo em cada nível: compare com os amigos.']
   ];
 }
 JF.ligar(jogo);
 </script>
-<script type="module" src="conta.js?v=20261224f"></script>
+<script type="module" src="conta.js?v=20261224g"></script>
 </body>
 </html>

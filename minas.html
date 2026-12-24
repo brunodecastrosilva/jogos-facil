@@ -9,10 +9,10 @@
 <meta property="og:title" content="Minas Fácil · Jogos Fácil"><meta property="og:description" content="Campo minado sem chute: abra os blocos, marque bandeiras e delimite áreas com bombas. Um campo novo por dia, em quatro níveis."><meta property="og:type" content="website"><meta property="og:image" content="https://brunodecastrosilva.github.io/jogos-facil/icone-512.png">
 <meta name="theme-color" content="#0E0D11">
 <link rel="preload" href="fontes/dm.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="comum.css?v=20261224f">
-<link rel="icon" href="arte/minas.svg?v=20261224f" type="image/svg+xml">
-<link rel="icon" href="icone-32.png?v=20261224f" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261224f">
+<link rel="stylesheet" href="comum.css?v=20261224g">
+<link rel="icon" href="arte/minas.svg?v=20261224g" type="image/svg+xml">
+<link rel="icon" href="icone-32.png?v=20261224g" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261224g">
 <link rel="manifest" href="site.webmanifest">
 <style>
 .w{position:relative;width:calc(var(--cs) + var(--gp));height:calc(var(--cs) + var(--gp))}
@@ -56,7 +56,7 @@
 .gi .w{--cs:40px;flex:none}.gi .g3{--cs:34px;display:grid;grid-template-columns:repeat(3,auto)}.gi .g4{--cs:36px;display:grid;grid-template-columns:repeat(4,auto)}.gi .g3 .w,.gi .g4 .w{--cs:inherit}
 
 </style>
-<script src="comum.js?v=20261224f"></script>
+<script src="comum.js?v=20261224g"></script>
 </head>
 <body>
 <script>
@@ -552,10 +552,6 @@ const jogo = {
     const g = T.g; if (!g.daily || !T.over()) return null; const s = est(g.dlv), h = s.hist[g.daily] || {}, won = g.status === 'won', p = h.p !== undefined ? h.p : pct(g), t = fmtMs(h.ms !== undefined ? h.ms : g.ms), k = Math.min(9, Math.floor(p / 10));
     return { key: g.daily, perdeu: !won, numero: won ? t : p + '%', recorde: won && h.ms === s.best, rotulo: !won ? 'do campo limpo' : h.ms === s.best ? 'Seu melhor tempo' : 'Melhor: ' + fmtMs(s.best), seq: won ? JF.sequencia(s) : 0,
       texto: won ? '✅ Campo limpo em ' + t : '💥 ' + p + '% do campo limpo\n' + '🟩'.repeat(k) + '💥' + '⬛'.repeat(9 - k) };
-  },
-  recordes() {
-    return { nota: 'Seu melhor tempo em cada nível.',
-      dia: JF.ORD.map((k) => { const s = est(k); return [JF.NOME[k], s.played ? s.played + (s.played === 1 ? ' jogo' : ' jogos') + ', ' + Math.round(s.wins / s.played * 100) + '% de vitórias, sequência ' + JF.sequencia(s) + ' (melhor ' + (s.max || 0) + ')' : 'Ainda não jogado', s.best == null ? null : fmtMs(s.best)]; }) };
   }
 };
 {
@@ -577,6 +573,6 @@ const jogo = {
 }
 JF.ligar(jogo);
 </script>
-<script type="module" src="conta.js?v=20261224f"></script>
+<script type="module" src="conta.js?v=20261224g"></script>
 </body>
 </html>

@@ -198,7 +198,7 @@ function openPanel(anchor) {
   panel = document.createElement('div'); panel.className = 'jf-p'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Conta');
   panel.innerHTML = user
     ? '<div class="u">' + foto() + '<div><b>' + esc(user.displayName || 'Conta Google') + '</b><small>' + esc(user.email) + '</small></div></div><p class="st" role="status">' + STXT[state] + '</p><button type="button" class="btn sec" data-a="sair">Sair da conta</button>'
-    : '<p><b>Seus resultados em todos os aparelhos</b></p><p>Entre para guardar o Diário, as sequências e os recordes na sua conta e continuar no celular ou no computador.</p><button type="button" class="btn jf-g" data-a="entrar">' + G_ICON + 'Entrar com Google</button>';
+    : '<p><b>Seus resultados em todos os aparelhos</b></p><p>Entre para guardar o Diário e as estatísticas na sua conta e continuar no celular ou no computador.</p><button type="button" class="btn jf-g" data-a="entrar">' + G_ICON + 'Entrar com Google</button>';
   if (!user) ligar(); // já deixa o login pronto para abrir no clique
   document.body.appendChild(panel);
   const r = anchor.getBoundingClientRect(), w = panel.offsetWidth;

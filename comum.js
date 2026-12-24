@@ -1,5 +1,5 @@
 /* Jogos Fácil — código comum a todas as páginas: datas do Diário, casca (menu, cabeçalho, mostradores),
-   zoom, tamanho do tabuleiro, janelas, avisos, resultado do Diário, recordes e barra de ferramentas do celular.
+   zoom, tamanho do tabuleiro, janelas, avisos, resultado do Diário e barra de ferramentas do celular.
    Cada jogo entrega um objeto com o que é só dele e chama JF.ligar(jogo). */
 const JF = (() => {
 'use strict';
@@ -54,7 +54,6 @@ const ic = (d, x) => '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"' + 
 const IC = {
   casa: ic('<path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/>'), mais: ic('<path d="M12 5v14M5 12h14"/>'), menos: ic('<path d="M5 12h14"/>'),
   dia: ic('<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/>'),
-  rec: ic('<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7"/>'),
   como: ic('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.5-1.2 1-1.2 1.9M12 17h.01"/>'),
   voltar: ic('<path d="M15 5l-7 7 7 7"/>'), ir: ic('<path d="M9 5l7 7-7 7"/>'), relogio: ic('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
   pontos: ic('<g fill="currentColor" stroke="none"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></g>'),
@@ -132,12 +131,12 @@ function casca(o) {
     '<div class="nv" role="group" aria-label="Nível"><button class="ib" id="nv-a" type="button">' + IC.voltar + '</button><b id="nv-n" aria-live="polite"></b><button class="ib" id="nv-p" type="button">' + IC.ir + '</button><div class="dseg" id="dseg"></div></div>' +
     '<div class="mst" title="' + o.leds[1] + '"><b class="led" id="led-b" role="img"></b>' + o.icones[1] + '</div></div>' +
     '<button class="ib" id="mb-m" type="button" aria-label="Menu" title="Menu" aria-expanded="false" aria-controls="nav">' + IC.pontos + '</button></header>' +
-    '<nav class="nav" id="nav" aria-label="Menu">' + item('como', IC.como, 'Como jogar') + item('rec', IC.rec, 'Recordes') +
+    '<nav class="nav" id="nav" aria-label="Menu">' + item('como', IC.como, 'Como jogar') +
     '<div class="zm" role="group" aria-label="Tamanho dos blocos"><button class="ib" id="z-out" type="button" aria-label="Diminuir os blocos" title="Diminuir">' + IC.menor + '</button><button class="zv" id="z-v" type="button" title="Voltar ao tamanho automático">100%</button><button class="ib" id="z-in" type="button" aria-label="Aumentar os blocos" title="Aumentar">' + IC.maior + '</button></div>' +
     '<button class="rl" id="jf-nav" type="button" data-conta>' + IC.google + '<span>Entrar com Google</span></button></nav>' +
     '<main class="main" id="main"><div class="play" id="v-jogo"><button class="btn sec" id="ver" type="button" hidden>Ver resultado</button>' +
     '<div class="palco" id="palco"><div class="bw" id="bw"><div class="bd" id="bd" role="group" aria-label="Tabuleiro"></div></div></div>' + (o.pe || '') + '<div class="mtb" id="mtb" role="toolbar" aria-label="Ferramentas"></div></div>' +
-    '<div class="page" id="v-rec" hidden></div><div class="page" id="v-como" hidden></div></main></div>' +
+    '<div class="page" id="v-como" hidden></div></main></div>' +
     '<div class="scrim" id="scrim" hidden></div><div class="dgw" id="dgw" hidden><div class="dg" id="dg" role="dialog" aria-modal="true" aria-labelledby="dg-t" tabindex="-1"><div class="dgh"><div><h2 id="dg-t"></h2><p id="dg-s"></p></div><button class="ib" id="dg-x" type="button" aria-label="Fechar">' + IC.fechar + '</button></div><div id="dg-b"></div><div class="dgf" id="dg-f"></div></div></div>' +
     '<p class="toast" id="toast" role="status" hidden></p>');
   return L;
@@ -168,10 +167,9 @@ function ir(v) {
   menu(false);
   if (v === 'dia') { if (!aberto) abrirDia(dlv); v = 'jogo'; }
   const antes = vista; vista = v;
-  $('#v-jogo').hidden = v !== 'jogo'; $('#v-rec').hidden = v !== 'rec'; $('#v-como').hidden = v !== 'como';
+  $('#v-jogo').hidden = v !== 'jogo'; $('#v-como').hidden = v !== 'como';
   const c = v === 'jogo' ? 'dia' : v;
   $$('.rl[data-v]').forEach((b) => { if (b.dataset.v === c) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-  if (v === 'rec') recordes();
   if (v !== 'jogo') $('#main').scrollTop = 0;
   const ini = $('#b-ini'), jg = v === 'jogo'; ini.innerHTML = jg ? IC.casa : IC.voltar; ini.title = jg ? 'Início' : 'Voltar ao jogo'; ini.setAttribute('aria-label', ini.title); $('#guia').classList.toggle('some', !jg); if (jg) verBotao();
   if (antes !== v) aviso('');
@@ -202,11 +200,7 @@ function resultado() {
 // Chamado pelo jogo no fim do Diário: marca o nível e abre o resultado depois da animação.
 function fimDoDia(ms) { niveis(); const k = dlv; setTimeout(() => { if (dlv === k && vista === 'jogo' && J.acabou() && !janelaAberta()) resultado(); }, ms); }
 
-/* ---------- Recordes ---------- */
-function recordes() {
-  const r = J.recordes(), lista = (a) => '<ul class="rec">' + a.map((x) => '<li><div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>' + (x[2] === null ? '<span>' + (x[3] || '—') + '</span>' : '<b class="t">' + x[2] + '</b>') + '</li>').join('') + '</ul>';
-  $('#v-rec').innerHTML = '<div class="tit"><img src="arte/' + J.id + '.svg?v=20261224f" alt=""><div><h1>Recordes</h1><p class="sb">' + r.nota + ' Tudo fica guardado neste navegador e, se você entrar com o Google, também na sua conta.</p></div></div>' + lista(r.dia);
-}
+/* ---------- Como jogar ---------- */
 function passos(a, fim) {
   $('#v-como').innerHTML = '<div class="tit"><img src="arte/' + J.id + '.svg?v=20261224e" alt=""><div><h1>Como jogar</h1><p class="sb">' + a.length + ' passos, na ordem em que você usa.</p></div></div>' + a.map((s, i) => '<section class="gs"><div class="gi" aria-hidden="true">' + s[0] + '</div><div class="gt"><h2><span class="gn" aria-hidden="true">' + (i + 1) + '</span>' + s[1] + '</h2>' + [].concat(s[2]).map((p) => '<p>' + p + '</p>').join('') + '</div></section>').join('') + (fim ? '<p>' + fim + '</p>' : '');
 }
@@ -303,7 +297,7 @@ function ligar(jogo) {
   $('#ver').onclick = resultado;
   passos(J.passos, J.passosFim);
   // Traz logo as peças que só aparecem durante a partida, para não piscarem na primeira vez.
-  (window.requestIdleCallback || setTimeout)(() => ({ minas: ['bandeira', 'mina'], frota: ['onda', 'onda-laranja'], eco: ['sub', 'onda-clara'] }[J.id]).forEach((n) => { new Image().src = 'arte/' + n + '.webp?v=2'; }));
+  (window.requestIdleCallback || setTimeout)(() => ({ minas: ['bandeira', 'mina'], frota: ['onda', 'onda-laranja'], eco: ['peixe', 'onda-clara'] }[J.id]).forEach((n) => { new Image().src = 'arte/' + n + '.webp?v=2'; }));
   const r = rota(), dl = L.get('dia-nivel'); dlv = r || (NOME[dl] ? dl : 'medio');
   setZoom(typeof z === 'number' && z >= .5 && z <= 3 ? z : 1);
   ir('dia'); medirJa();

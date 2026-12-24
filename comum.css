@@ -74,7 +74,7 @@ kbd{margin:0 2px;padding:1px 7px;border-radius:6px;background:var(--raise);font:
 .x{background:#1C1B21 url(arte/onda-clara.webp?v=2) center/52% no-repeat}
 .wvs{width:58%;height:58%;background-image:url(arte/onda.webp?v=2)}
 .hit{background:#1C8DAA;cursor:default}
-.sbm{width:92%;height:92%;background-image:url(arte/sub.webp?v=2)}.hit .sbm{animation:pop .3s cubic-bezier(.2,.8,.3,1.15)}
+.sbm{width:100%;height:100%;border-radius:inherit;background-image:url(arte/peixe.webp?v=2)}.mst .sbm{border-radius:5px}.hit .sbm{animation:pop .3s cubic-bezier(.2,.8,.3,1.15)}
 .mk{position:absolute;width:34%;height:34%;border-radius:20%;background:var(--start);transform:rotate(45deg);box-shadow:0 0 0 2px var(--start-ink)}
 .lid{position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;background:var(--bloco);box-shadow:inset 0 2px 0 var(--luz),inset 0 -4px 0 var(--sombra);animation:lid .26s cubic-bezier(.33,0,.2,1) both}
 /* O anel é recortado na borda do tabuleiro: se passasse dela, surgiria uma barra de rolagem e a tela se mexeria */
@@ -96,7 +96,7 @@ kbd{margin:0 2px;padding:1px 7px;border-radius:6px;background:var(--raise);font:
 .hu{position:absolute;z-index:1;--esc:radial-gradient(circle,#44475A 0 calc(var(--cs)*.1),transparent calc(var(--cs)*.1 + .6px))}
 .hh,.hs{background:var(--esc),var(--aco)}.hv{background:var(--esc),linear-gradient(90deg,#F8F8F2 50%,#C1C3D8 50%)}.hq{background:var(--aco)}
 
-/* ---------- Recordes e Como jogar ---------- */
+/* ---------- Como jogar ---------- */
 .page{width:100%;max-width:820px;margin:0 auto;padding-bottom:16px;display:flex;flex-direction:column;gap:14px}
 .page h1{margin:0;font:700 28px/1.2 var(--font)}
 .page p.sb{margin:2px 0 0}.page>p,.page p.sb{margin:0;color:var(--muted)}
@@ -106,9 +106,6 @@ kbd{margin:0 2px;padding:1px 7px;border-radius:6px;background:var(--raise);font:
 .gi .c{flex:none}
 .gn{flex:none;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:var(--seg-on)}
 .gt{flex:1 1 260px;min-width:0}.gt h2{display:flex;align-items:center;gap:12px;margin:0;font:700 19px/1.25 var(--font)}.gt p{margin:6px 0 0;color:var(--muted)}
-.rec{list-style:none;margin:0;padding:0 18px;border-radius:10px;background:var(--surface)}
-.rec li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px;padding:8px 0;border-top:1px solid var(--line)}.rec li:first-child{border-top:0}
-.rec span{display:block;font-size:14px;color:var(--muted)}.rec b.t{font:700 26px/1 var(--num);color:var(--ink);white-space:nowrap}
 
 /* Medalhões dos personagens */
 .tit{display:flex;align-items:center;gap:16px}.tit img{width:72px;height:72px;flex:none}.tit>div{min-width:0}.mob .tit img{width:60px;height:60px}
