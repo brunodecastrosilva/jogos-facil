@@ -27,7 +27,11 @@
 .pin{position:absolute;left:9%;top:9%;width:max(4px,11%);aspect-ratio:1;border-radius:50%;background:var(--accent);z-index:2}
 .hu.new{animation:pop .24s cubic-bezier(.2,.8,.3,1.15)}.k.rise{animation:rise .22s cubic-bezier(.2,.8,.3,1.1)}@keyframes rise{from{transform:translateY(4px);opacity:.4}}
 /* Hipótese em âmbar, erro em vermelho */
-.hy .hh,.hy .hs{background:var(--esc),linear-gradient(180deg,#FFB86C 50%,#E8934A 50%)}.hy .hv{background:var(--esc),linear-gradient(90deg,#FFB86C 50%,#E8934A 50%)}.hy .hq{background:linear-gradient(180deg,#FFB86C 50%,#E8934A 50%)}.hy .wvs{background-image:url(arte/onda-laranja.webp?v=2)}
+.hy .hh,.hy .hs{background:var(--esc),linear-gradient(180deg,#FFB86C 50%,#E8934A 50%)}.hy .hv{background:var(--esc),linear-gradient(90deg,#FFB86C 50%,#E8934A 50%)}.hy .hq{background:linear-gradient(180deg,#FFB86C 50%,#E8934A 50%)}.cd .hh,.cd .hs{background:var(--esc),linear-gradient(180deg,#F1FA8C 50%,#CDD65F 50%)!important}.cd .hv{background:var(--esc),linear-gradient(90deg,#F1FA8C 50%,#CDD65F 50%)!important}.cd .hq{background:linear-gradient(180deg,#F1FA8C 50%,#CDD65F 50%)!important}
+.sp .pill{background:linear-gradient(180deg,#FFB86C 50%,#E8934A 50%)}
+/* No celular, durante o teste, a barra de baixo vira Desfazer e Confirmar */
+.mtb [data-id=conf],.pe.teste~.mtb [data-t]{display:none}.pe.teste~.mtb [data-id=conf]{display:flex;color:var(--accent)}.mob #hy-cf{display:none}
+.hy .wvs{background-image:url(arte/onda-laranja.webp?v=2)}
 /* Navio na ponta do mouse e o lugar onde ele vai cair */
 .leva{position:fixed;left:0;top:0;z-index:70;pointer-events:none;border-radius:99px;background:radial-gradient(circle at center,#44475A 0 calc(var(--cs)*.1),transparent calc(var(--cs)*.1 + .6px)) center/var(--ps) 100% repeat-x,var(--aco);box-shadow:0 10px 22px rgba(0,0,0,.45);opacity:.94;transition:rotate .14s ease-out}
 .levando,.levando *{cursor:grabbing!important}
@@ -63,7 +67,7 @@
 <body>
 <script>
 'use strict';
-const { $ } = JF, L = JF.casca({ id: 'frota', leds: ['Partes a achar', 'Tempo'], icones: ['<i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F8F8F2" d="M8 7h8a5 5 0 0 1 5 5H3a5 5 0 0 1 5-5Z"/><path fill="#C1C3D8" d="M3 12h18a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5Z"/><circle cx="12" cy="12" r="1.8" fill="#44475A"/></svg></i>', JF.IC.relogio], pe: '<div class="pe" id="pe"><ul class="fleet" id="fl" aria-label="Frota"></ul><p class="warn" id="fl-w" role="status" hidden></p><div class="ac"><button class="btn sec" id="hy-un" type="button">Desfazer</button><div class="hip"><button class="btn sec" id="hy-on" type="button">Testar encaixes</button><button class="ib" id="hy-a" type="button" aria-label="Encaixe anterior" title="Encaixe anterior" hidden></button><p id="hy-s" role="status" hidden></p><button class="ib" id="hy-p" type="button" aria-label="Próximo encaixe" title="Próximo encaixe" hidden></button><button class="btn sec" id="hy-no" type="button" hidden>Eliminar</button><button class="btn go" id="hy-ok" type="button" hidden>É aqui</button><button class="ib" id="hy-x" type="button" aria-label="Sair do teste" title="Sair do teste" hidden></button></div></div></div>' });
+const { $ } = JF, L = JF.casca({ id: 'frota', leds: ['Partes a achar', 'Tempo'], icones: ['<i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F8F8F2" d="M8 7h8a5 5 0 0 1 5 5H3a5 5 0 0 1 5-5Z"/><path fill="#C1C3D8" d="M3 12h18a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5Z"/><circle cx="12" cy="12" r="1.8" fill="#44475A"/></svg></i>', JF.IC.relogio], pe: '<div class="pe" id="pe"><ul class="fleet" id="fl" aria-label="Frota"></ul><p class="warn" id="fl-w" role="status" hidden></p><div class="ac"><button class="btn sec" id="hy-un" type="button">Desfazer</button><div class="hip"><button class="btn sec" id="hy-on" type="button">Testar encaixes</button><button class="ib" id="hy-a" type="button" aria-label="Encaixe anterior" title="Encaixe anterior" hidden></button><p id="hy-s" role="status" hidden></p><button class="ib" id="hy-p" type="button" aria-label="Próximo encaixe" title="Próximo encaixe" hidden></button><button class="btn sec" id="hy-no" type="button" hidden>Eliminar</button><button class="btn go" id="hy-ok" type="button" hidden>Supor</button><button class="btn pri" id="hy-cf" type="button" title="Torna definitivas todas as suposições" hidden>Confirmar</button><button class="ib" id="hy-x" type="button" aria-label="Sair do teste" title="Sair do teste" hidden></button></div></div></div>' });
 /*ENGINE-START*/
 function engine(){
   // Estados de um bloco: 0 desconhecido, 1 água, 2 navio.
@@ -303,11 +307,12 @@ function comecar(p, v, dia) {
   if (G.done) { G.m = G.m.map((x) => x || W); G.h.fill(0); }
   montar(); atualizar(false); $('#pe').style.visibility = '';
   JF.led('b', JF.fmt(G.time)); JF.encerrou(G.done); if (G.time && !G.done) correr();
+  if (v.hip && !G.done) refazer(v.hip);
   JF.medir(); JF.ferramentas();
 }
 const pacote = () => ({ level: G.level, n: G.n, rows: G.rows, cols: G.cols, fleet: G.fleet, sol: G.sol, shape: G.shape, given: G.given });
 function salvar() {
-  if (!G) return; const ms = G.ms + (t0 ? Date.now() - t0 : 0), o = { p: pacote(), m: T ? T.m : G.m, h: T ? G.h.map(() => 0) : G.h, res: G.res, el: G.el, time: Math.min(5999, Math.floor(ms / 1000)), ms };
+  if (!G) return; const ms = G.ms + (t0 ? Date.now() - t0 : 0), o = { p: pacote(), m: T ? T.base : G.m, h: T ? G.h.map(() => 0) : G.h, res: G.res, el: T && T.pilha.length ? T.pilha[0].el : G.el, hip: T && T.pilha.length ? { p: T.pilha.map((x) => ({ len: x.len, k: x.k, el: x.el })), el: G.el, len: T.len } : null, time: Math.min(5999, Math.floor(ms / 1000)), ms };
   L.set('dia-' + G.dlv, Object.assign(o, { key: G.daily, done: G.done }));
 }
 const okv = (v) => v && v.p && TAM[v.p.level] && v.m && v.m.length === v.p.n * v.p.n;
@@ -344,9 +349,9 @@ function atualizar(anim) {
     const v = G.m[i]; let err = false, hl = null;
     if (v === S) { if (!T || !G.h[i]) postas++; const r = Math.floor(i / n), c = i % n; [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach((d) => { const y = r + d[0], x = c + d[1]; if (y >= 0 && y < n && x >= 0 && x < n && G.m[y * n + x] === S) err = true; }); hl = hull(i); }
     const hy = G.h[i] && v !== U; if (err) conflito = true;
-    const sg = v + (hl ? hl[0] + hl[1] : '') + (err ? '!' : '') + (hy ? 'h' : ''); if (sg === sig[i]) continue;
+    const sg = v + (hl ? hl[0] + hl[1] : '') + (err ? '!' : '') + (hy ? 'h' + G.h[i] : ''); if (sg === sig[i]) continue;
     const antes = sig[i] ? +sig[i][0] : -1, b = cells[i], gv = G.given[i];
-    b.className = 'c ' + (v === U ? 'k' : 'o') + (gv ? ' gv' : '') + (hy ? ' hy' : '') + (err ? ' er' : '') + (anim && v === U && antes > 0 ? ' rise' : '');
+    b.className = 'c ' + (v === U ? 'k' : 'o') + (gv ? ' gv' : '') + (hy ? ' hy' + (G.h[i] === 2 ? ' cd' : '') : '') + (err ? ' er' : '') + (anim && v === U && antes > 0 ? ' rise' : '');
     b.innerHTML = (v === S ? '<span class="hu ' + hl[0] + (anim && antes !== S ? ' new' : '') + '" style="' + hl[1] + '"></span>' : v === W ? JF.ONDA : '') + (gv ? '<i class="pin"></i>' : '') + (anim && antes === U && v !== U ? '<span class="lid"></span>' : '');
     b.setAttribute('aria-label', 'Linha ' + (Math.floor(i / n) + 1) + ', coluna ' + (i % n + 1) + ': ' + (v === S ? 'navio' : v === W ? 'água' : 'vazio') + (gv ? ', pista fixa' : '') + (hy ? ', hipótese' : '') + (err ? ', encosta em outro navio' : ''));
     sig[i] = sg;
@@ -382,13 +387,14 @@ function nomeNavio(l){return l===1?'Submarino':'Navio de '+l+' partes';}
 function nomeLinha(k){return (k[0]==='r'?'linha ':'coluna ')+(+k.slice(1)+1);}
 // Frota: cada navio está achado, reservado para uma linha ou coluna, ou livre.
 function frota() {
-  const F = naBase(achados), f = F.n, usados = {}, sobra = [], tem = {}, por = {};
+  const F = T ? comM(T.base, achados) : achados(), f = F.n, fs = T ? naBase(achados).n : f, usados = {}, sobra = [], tem = {}, por = {};
   G.fleet.forEach((l) => { tem[l] = (tem[l] || 0) + 1; });
   if (!T) G.res = G.res.filter((x) => (F.on[x.len + x.line] || 0) <= x.base); G.res.forEach((x, i) => { (por[x.len] = por[x.len] || []).push(i); });
   let armado = false;
   const h = G.fleet.map((l) => {
     usados[l] = (usados[l] || 0) + 1; const k = usados[l], nf = Math.min(f[l] || 0, tem[l]), rs = por[l] || []; let cls = '', fim = '', lab = nomeNavio(l), ri = '', dis = '', pr = 'false';
     if (k <= nf) { cls = 'fd'; lab += ', achado'; dis = ' disabled'; }
+    else if (T && k <= Math.min(fs[l] || 0, tem[l])) { cls = 'sp'; lab += ', suposto'; dis = ' disabled'; }
     else if (k - nf <= rs.length) { ri = rs[k - nf - 1]; cls = 'rs'; const ln = nomeLinha(G.res[ri].line); fim = '<span class="rt">' + ln + '</span>'; lab += ', reservado para a ' + ln + '. Clique para liberar'; }
     else { lab += T ? ', testar os encaixes' : ', livre. Clique para pegar'; if ((T ? T.len : arm) === l && !armado) { armado = true; pr = 'true'; } }
     return '<li class="' + cls + '"><button class="shp" type="button" data-l="' + l + '" data-r="' + ri + '" aria-pressed="' + pr + '" aria-label="' + lab + '" title="' + (dis ? '' : T ? 'Testar os encaixes deste navio' : ri === '' ? 'Pegar este navio' : 'Liberar') + '"' + dis + '><span class="pill" style="--l:' + l + '"></span></button>' + fim + '</li>';
@@ -420,17 +426,26 @@ function fechar(ch) {
   vencer();
 }
 function desfazer() {
-  if (!G || G.done || !hist.length) return; const len = T && T.len; tirar(); T = null; const ch = hist.pop();
-  if (ch.el) G.el = ch.el; else for (let q = ch.length - 3; q >= 0; q -= 3) { G.m[ch[q]] = ch[q + 1]; G.h[ch[q]] = ch[q + 2]; }
-  if (G.h.some(Boolean)) hyp = true;
-  if (len && !hyp) testar(len); else atualizar(true); salvar(); JF.ferramentas();
+  if (!G || G.done || !hist.length) return; const ch = hist.pop();
+  if (ch.sup) { const p = T.pilha.pop(); T.m = p.m; G.el = p.el; testar(p.len, 0, p.k); }
+  else if (ch.el) { G.el = ch.el; if (T) testar(ch.len); }
+  else if (ch.snap) { largar(); const x = ch.snap; hist.push(...x.hist); G.el = x.el; T = { len: x.len, base: G.m, m: x.m, pilha: x.pilha, lista: [], i: -1 }; testar(x.len); }
+  else {
+    const len = T && T.len; largar(); if (ch.antes) G.el = ch.antes;
+    for (let q = ch.length - 3; q >= 0; q -= 3) { G.m[ch[q]] = ch[q + 1]; G.h[ch[q]] = ch[q + 2]; }
+    if (G.h.some(Boolean)) hyp = true; if (len && !hyp) testar(len); else atualizar(true);
+  }
+  salvar(); JF.ferramentas();
 }
 
 /* ---------- testar encaixes ----------
    O jogo marca todos os lugares onde o navio escolhido ainda cabe. A pessoa vê um de cada vez, com a água em volta, e elimina ou confirma.
-   T = { len: tamanho, m: campo sem o teste, lista, i }. Enquanto há teste, G.m e G.h trazem a prévia; T.m guarda o campo de verdade. */
-const naBase = (f) => { if (!T) return f(); const m = G.m; G.m = T.m; const x = f(); G.m = m; return x; };
-function tirar() { if (T) { G.m = T.m; G.h.fill(0); } }
+   É cumulativo: "Supor" deixa o navio no tabuleiro e testa o próximo em cima dele. "Confirmar" torna tudo definitivo.
+   T = { base: campo de verdade, m: campo com as suposições, pilha: uma entrada por suposição, len, lista, i }.
+   Enquanto há teste, G.m e G.h trazem a prévia: h = 1 é suposição, h = 2 é o navio em teste. G.el são os eliminados que valem agora. */
+const comM = (m, f) => { const a = G.m; G.m = m; const x = f(); G.m = a; return x; }, naBase = (f) => (T ? comM(T.m, f) : f());
+// Sai do teste e volta ao campo de verdade, com os eliminados que valiam antes das suposições.
+function largar() { if (!T) return; G.m = T.base; G.h.fill(0); if (T.pilha.length) G.el = T.pilha[0].el; T = null; }
 const volta = (i) => { const n = G.n, r = Math.floor(i / n), c = i % n, o = []; for (let y = Math.max(0, r - 1); y <= Math.min(n - 1, r + 1); y++) for (let x = Math.max(0, c - 1); x <= Math.min(n - 1, c + 1); x++) if (y !== r || x !== c) o.push(y * n + x); return o; };
 // Cabe: não pisa em água, não encosta em outro navio, respeita a forma das pistas e não passa do número da linha e da coluna.
 function encaixes(l) {
@@ -449,38 +464,58 @@ function encaixes(l) {
 }
 // Maior navio que ainda falta achar.
 const falta = () => { const f = naBase(achados).n, t = {}; G.fleet.forEach((l) => { t[l] = (t[l] || 0) + 1; }); return Object.keys(t).map(Number).sort((a, b) => b - a).find((l) => (f[l] || 0) < t[l]) || 0; };
-function testar(len, i) {
-  if (!G || G.done || hyp) return; tirar(); const m = G.m; arm = 0; T = null;
-  const lista = encaixes(len).filter((x) => !G.el.includes(x.k)); T = { len, m, lista, i: lista.length ? ((i || 0) % lista.length + lista.length) % lista.length : -1 };
-  G.m = m.slice(); G.h = m.map(() => 0);
+function testar(len, i, k) {
+  if (!G || G.done || hyp) return; const a = T, m = a ? a.m : G.m, base = a ? a.base : G.m, pilha = a ? a.pilha : []; arm = 0; T = null; G.m = m;
+  const lista = livres(len); if (k) i = Math.max(0, lista.findIndex((x) => x.k === k));
+  T = { len, base, m, pilha, lista, i: lista.length ? ((i || 0) % lista.length + lista.length) % lista.length : -1 };
+  G.m = m.slice(); G.h = m.map((v, j) => (v !== base[j] ? 1 : 0));
   if (T.i >= 0) {
-    const n = G.n, cs = lista[T.i].cs, poe = (j, v) => { if (G.m[j] === U) { G.m[j] = v; G.h[j] = 1; } };
+    const n = G.n, cs = lista[T.i].cs, poe = (j, v) => { if (G.m[j] === U) { G.m[j] = v; G.h[j] = v === S ? 2 : 1; } };
     cs.forEach((j) => poe(j, S)); cs.forEach((j) => volta(j).forEach((q) => poe(q, W)));
     // Linha ou coluna do navio que fechou a conta: o resto dela vira água.
     const ls = new Set(cs.map((j) => Math.floor(j / n))), co = new Set(cs.map((j) => j % n));
-    [...[...ls].map((k) => [G.rows[k], (q) => k * n + q]), ...[...co].map((k) => [G.cols[k], (q) => q * n + k])].forEach(([tot, at]) => { let t = 0; for (let q = 0; q < n; q++) if (G.m[at(q)] === S) t++; if (t === tot) for (let q = 0; q < n; q++) poe(at(q), W); });
-  }
+    [...[...ls].map((q) => [G.rows[q], (x) => q * n + x]), ...[...co].map((q) => [G.cols[q], (x) => x * n + q])].forEach(([tot, at]) => { let t = 0; for (let q = 0; q < n; q++) if (G.m[at(q)] === S) t++; if (t === tot) for (let q = 0; q < n; q++) poe(at(q), W); });
+  } else if (pilha.length) JF.aviso('Não sobrou lugar para este navio: alguma suposição está errada.', 5000);
   correr(); atualizar(false); JF.ferramentas();
 }
 // Com um navio na mão, os lugares onde ele cabe ficam pintados; os eliminados no teste não aparecem.
 const livres = (l) => encaixes(l).filter((x) => !G.el.includes(x.k));
 function pintarEncaixes() { const p = new Set(); if (!T && arm && !G.done && !hyp) livres(arm).forEach((x) => x.cs.forEach((j) => p.add(j))); if (T) T.lista.forEach((x, k) => { if (k !== T.i) x.cs.forEach((j) => p.add(j)); }); cells.forEach((b, j) => b.classList.toggle('cab2', p.has(j) && !G.h[j] && G.m[j] === U)); cells.forEach((b, j) => b.classList.toggle('cab3', p.has(j) && !!G.h[j] && G.m[j] === W)); }
-function sairTeste() { if (!T) return; tirar(); T = null; atualizar(false); salvar(); JF.ferramentas(); }
+// Sair descarta as suposições; o Desfazer traz tudo de volta.
+function sairTeste() {
+  if (!T) return; const p = T.pilha;
+  if (p.length) { const hs = hist.splice(p[0].hi); hist.push({ snap: { len: T.len, m: T.m, pilha: p, el: G.el, hist: hs } }); }
+  largar(); atualizar(false); salvar(); JF.ferramentas();
+}
 function eliminar() {
-  if (!T) return; const len = T.len, i = T.i, x = T.lista[i]; hist.push({ el: G.el.slice() });
-  if (x) G.el.push(x.k); else G.el = G.el.filter((k) => !k.startsWith(len + ':')); // sem nenhum encaixe: devolve os eliminados deste navio
-  testar(len, i < T.lista.length - 1 ? i : 0); salvar(); JF.ferramentas();
+  if (!T) return; const len = T.len, i = T.i, x = T.lista[i], p = T.pilha;
+  if (!x && p.length) { const u = p.pop(); hist.length = u.hi; hist.push({ el: u.el, len: u.len }); T.m = u.m; const j = u.i; G.el = u.el.concat(u.k); testar(u.len, j); } // beco sem saída: a última suposição estava errada
+  else {
+    hist.push({ el: G.el, len }); G.el = x ? G.el.concat(x.k) : G.el.filter((k) => !k.startsWith(len + ':')); // sem nenhum encaixe: devolve os eliminados deste navio
+    testar(len, i < T.lista.length - 1 ? i : 0);
+  }
+  salvar(); JF.ferramentas();
+}
+function supor() {
+  if (!T || T.i < 0 || conflito) return; T.pilha.push({ len: T.len, k: T.lista[T.i].k, i: T.i, m: T.m, el: G.el, hi: hist.length }); hist.push({ sup: 1 }); T.m = G.m;
+  if (G.m.every((v, j) => (v === S) === (G.sol[j] === S))) { confirmar(); return; } // a frota inteira no lugar: acabou
+  testar(falta() || T.len); salvar(); JF.ferramentas();
 }
 function confirmar() {
-  if (!T || T.i < 0 || conflito) return; const len = T.len, novo = G.m, h = G.h, ch = []; tirar(); T = null;
+  if (!T || !T.pilha.length) return; const novo = T.m, el = G.el, ch = []; hist.length = T.pilha[0].hi; largar(); ch.antes = G.el; G.el = el;
   novo.forEach((v, j) => { if (v !== G.m[j]) { ch.push(j, G.m[j], 0); G.m[j] = v; } }); fechar(ch);
-  if (G.done) return; const l = falta(); if (l) testar(l === len ? len : l);
+  if (!G.done) { const l = falta(); if (l) testar(l); }
+}
+// Partida salva no meio de um teste: refaz as suposições na mesma ordem.
+function refazer(h) {
+  const el0 = G.el; for (const x of h.p) { G.el = x.el; testar(x.len, 0, x.k); if (!T || T.i < 0 || T.lista[T.i].k !== x.k || conflito) { largar(); G.el = el0; hist = []; atualizar(false); return; } supor(); if (G.done) return; }
+  G.el = h.el; testar(h.len);
 }
 function barraHipotese() {
   const q = (id) => $('#hy-' + id), vz = T && T.i < 0, ant = hyp && !T; $('#pe').style.visibility = G.done ? 'hidden' : ''; $('#pe').classList.toggle('teste', !!T);
   q('on').hidden = !!T || hyp; q('s').hidden = q('ok').hidden = q('no').hidden = !T && !hyp; q('a').hidden = q('p').hidden = q('x').hidden = !T; q('un').disabled = !hist.length;
-  q('s').className = conflito || vz ? 'bad' : ''; q('ok').disabled = !!T && (vz || conflito); q('ok').textContent = ant ? 'Confirmar' : 'É aqui'; q('a').disabled = q('p').disabled = !!T && T.lista.length < 2;
-  const dev = vz && G.el.some((k) => k.startsWith(T.len + ':')); q('no').textContent = ant ? 'Descartar' : dev ? 'Rever' : 'Eliminar'; q('no').disabled = !!vz && !dev;
+  q('s').className = conflito || vz ? 'bad' : ''; q('ok').disabled = !!T && (vz || conflito); q('ok').textContent = ant ? 'Confirmar' : 'Supor'; q('cf').hidden = !T || !T.pilha.length; q('a').disabled = q('p').disabled = !!T && T.lista.length < 2;
+  const pil = T && T.pilha.length, dev = vz && !pil && G.el.some((k) => k.startsWith(T.len + ':')); q('no').textContent = ant ? 'Descartar' : dev ? 'Rever' : vz && pil ? 'Voltar' : 'Eliminar'; q('no').disabled = !!vz && !dev && !pil; q('no').title = vz && pil ? 'Desfaz e elimina a última suposição' : '';
   if (T) { q('s').textContent = vz ? 'Nenhum' : (T.i + 1) + ' de ' + T.lista.length; q('s').title = vz ? 'Nenhum encaixe: alguma marcação ou eliminação está errada' : conflito ? 'Este encaixe não fecha: algum número fica errado' : 'Encaixes possíveis deste navio'; }
   else if (hyp) q('s').textContent = conflito ? '! Há contradição.' : 'Hipótese antiga';
 }
@@ -491,7 +526,7 @@ function fimHipotese(fica) {
   hyp = false; if (ch.length) fechar(ch); else { atualizar(false); salvar(); }
 }
 $('#hy-un').onclick = desfazer; $('#hy-on').onclick = () => { if (G && !G.done) { const l = falta(); if (l) testar(l); else JF.aviso('A frota inteira já está no tabuleiro. Confira os números em vermelho.'); } };
-$('#hy-ok').onclick = () => (T ? confirmar() : fimHipotese(true)); $('#hy-no').onclick = () => (T ? eliminar() : fimHipotese(false)); $('#hy-x').onclick = sairTeste;
+$('#hy-ok').onclick = () => (T ? supor() : fimHipotese(true)); $('#hy-no').onclick = () => (T ? eliminar() : fimHipotese(false)); $('#hy-x').onclick = sairTeste; $('#hy-cf').onclick = confirmar;
 $('#hy-a').onclick = () => testar(T.len, T.i - 1); $('#hy-p').onclick = () => testar(T.len, T.i + 1); $('#hy-a').innerHTML = JF.IC.voltar; $('#hy-p').innerHTML = JF.IC.ir; $('#hy-x').innerHTML = JF.IC.fechar;
 // Clique num bloco durante o teste: vai para o próximo encaixe que passa por ele.
 function escolher(j) { for (let k = 1; k <= T.lista.length; k++) { const i = (T.i + k) % T.lista.length; if (T.lista[i].cs.includes(j)) { testar(T.len, i); return; } } }
@@ -584,10 +619,10 @@ const jogo = {
     const v = L.get('dia-' + lv); if (okv(v) && v.key === key && v.p.level === lv) { genId++; ocupado = false; comecar(v.p, v, key); return; }
     gerar(lv, 'frota-facil|' + key + '|' + lv, (p) => { comecar(p, null, key); salvar(); });
   },
-  reiniciar() { soltar(); tirar(); T = null; const ms = G.ms + (t0 ? Date.now() - t0 : 0); parar(); G.ms = ms; G.time = Math.max(1, Math.min(5999, Math.floor(ms / 1000))); G.m = G.given.slice(); G.h = G.m.map(() => 0); G.res = []; G.el = []; hist = []; hyp = false; arm = 0; atualizar(false); salvar(); correr(); },
+  reiniciar() { soltar(); largar(); const ms = G.ms + (t0 ? Date.now() - t0 : 0); parar(); G.ms = ms; G.time = Math.max(1, Math.min(5999, Math.floor(ms / 1000))); G.m = G.given.slice(); G.h = G.m.map(() => 0); G.res = []; G.el = []; hist = []; hyp = false; arm = 0; atualizar(false); salvar(); correr(); },
   grade: () => (G ? { cols: G.n + (JF.mob() ? .8 : 1.6), lins: G.n + .8 } : null),
-  barra: [['ship', 'Navio', '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8.5" width="18" height="7" rx="3.5" fill="#A9C0C7" stroke="none"/></svg>', 1], ['water', 'Água', '<svg class="ic" style="color:#4FA6BF" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>', 1], ['erase', 'Apagar', '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20H9L4 15l9-9 7 7-6 6"/></svg>', 1], '|', ['undo', 'Desfazer', JF.IC.desfazer]],
-  ferramenta(id, mao) { if (T && mao) return; if (mao) jogo.mao = id; else desfazer(); }, desligada: (id) => (T && id !== 'undo') || id === 'undo' && (!G || G.done || !hist.length),
+  barra: [['ship', 'Navio', '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8.5" width="18" height="7" rx="3.5" fill="#A9C0C7" stroke="none"/></svg>', 1], ['water', 'Água', '<svg class="ic" style="color:#4FA6BF" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>', 1], ['erase', 'Apagar', '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20H9L4 15l9-9 7 7-6 6"/></svg>', 1], '|', ['undo', 'Desfazer', JF.IC.desfazer], ['conf', 'Confirmar', JF.IC.certo]],
+  ferramenta(id, mao) { if (T && mao) return; if (mao) jogo.mao = id; else if (id === 'conf') confirmar(); else desfazer(); }, desligada: (id) => (id === 'conf' && !(T && T.pilha.length)) || (T && id !== 'undo' && id !== 'conf') || id === 'undo' && (!G || G.done || !hist.length),
   resultado() {
     if (!G || !G.daily || !G.done) return null; const s = est(G.dlv), h = s.hist[G.daily], t = JF.fmt(h ? h.t : G.time);
     return { key: G.daily, numero: t, recorde: !!h && h.t === s.best, rotulo: !h || h.t === s.best ? 'Seu melhor tempo' : 'Melhor: ' + JF.fmt(s.best), seq: JF.sequencia(s), texto: '⚓ Frota localizada em ' + t };
@@ -604,7 +639,8 @@ const jogo = {
     [o(e + '<i class="pin"></i>') + o(g + '<i class="pin"></i>'), 'Use as pistas fixas', 'Blocos com o ponto verde já vêm revelados. A forma mostra se é ponta, meio ou submarino.'],
     [n(2, 'ok') + n(1, 'full') + n(4, 'over'), 'Acompanhe as cores dos números', ['Verde: a conta fechou. Apagado: linha resolvida. Vermelho ondulado: passou do número ou não dá mais para chegar nele.', 'Clique no número para completar a linha com água.']],
     ['<span class="pill" style="width:66px"></span><span class="pill" style="width:44px;margin-left:12px;background:var(--accent);opacity:.5"></span>', 'Confira a frota', 'Os navios embaixo do tabuleiro ficam verdes quando estão completos e cercados por água nas pontas.'],
-    ['<span class="c o hy">' + e + '</span><span class="c o hy">' + d + '</span><span class="c k cab2"></span><span class="c k cab2"></span>', 'Teste os encaixes', ['Clique em Testar encaixes. O jogo pinta todos os lugares onde o maior navio que falta ainda cabe e mostra um por vez, já com a água em volta.', 'Não serve? Elimine, e ele some da lista. Achou o lugar certo? Clique em É aqui. Se um número ficar vermelho, aquele encaixe não fecha.', 'Clique num bloco pintado para ir direto a ele, ou num navio da frota para testar outro tamanho. No teclado: <kbd>H</kbd> liga, as setas trocam e <kbd>Delete</kbd> elimina.']],
+    ['<span class="c o hy cd">' + e + '</span><span class="c o hy cd">' + d + '</span><span class="c k cab2"></span><span class="c k cab2"></span>', 'Teste os encaixes', ['Clique em Testar encaixes. O jogo pinta todos os lugares onde o maior navio que falta ainda cabe e mostra um por vez, em amarelo, já com a água em volta.', 'Não serve? Elimine, e ele some da lista. Se um número ficar vermelho, aquele encaixe não fecha.', 'Clique num bloco pintado para ir direto a ele, ou num navio da frota para testar outro tamanho. No teclado: <kbd>H</kbd> liga, as setas trocam e <kbd>Delete</kbd> elimina.']],
+    ['<span class="c o hy">' + e + '</span><span class="c o hy">' + d + '</span><span class="c o hy cd">' + s + '</span>', 'Some suposições', ['Supor deixa o navio no tabuleiro, em laranja, e passa ao próximo, testado em cima dele. Dá para somar quantas quiser.', 'Não sobrou lugar para um navio? Alguma suposição está errada: Voltar tira a última e já a elimina.', 'Confirmar torna tudo definitivo. O × descarta as suposições, e o Desfazer volta um passo.']],
     ['<span class="pill" style="width:78px"></span><kbd style="margin-left:14px">Tab</kbd>', 'Pegue o navio com o mouse', ['No computador, clique num navio da frota: ele acompanha o ponteiro, e todos os lugares onde cabe ficam pintados de laranja. <kbd>Tab</kbd> gira. Clique no tabuleiro para colocar, já com a água em volta.', 'Verde é onde ele cabe, vermelho é onde não cabe. Botão direito ou <kbd>Esc</kbd> solta o navio.']],
     ['<span class="pill" style="background:var(--res)"></span><span class="cl" style="margin-left:14px">1<span class="tg"><i style="width:9px"></i></span></span>', 'Reserve um navio', 'Sabe que uma linha tem um submarino, mas não onde? Clique no navio, embaixo do tabuleiro, e depois no número da linha. Clique no navio reservado para liberar.'],
     ['<span class="led" style="min-width:64px;font-size:22px">#1</span>', 'Jogue o Diário', ['Todo dia tem um tabuleiro novo em cada nível, igual para todo mundo. O tempo só corre a partir da sua primeira marcação e para quando você sai da tela.', 'Resolver em dias seguidos aumenta a sequência.', 'Para recomeçar do zero, use ⋯ e Reiniciar jogo. O tempo continua contando.']],
